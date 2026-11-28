@@ -10,10 +10,10 @@
   },
   {
     "label": "dotnet:build",
-    "command": "dotnet build",
+    "command": "dotnet build --no-restore",
   },
   {
     "label": "dotnet:run",
-    "command": "dotnet run --project src/Formix.csproj",
+    "command": "dotnet run --no-restore --project src/Formix.csproj",
   },
 ]
