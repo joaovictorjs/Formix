@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Formix.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="260" d:DesignHeight="450"
+             x:Class="Formix.Views.FieldParametersPanelView"
+             x:DataType="vm:MainViewModel"
+             MinWidth="260">
+
+    <Border BorderThickness="{StaticResource RightBorderThicknessDefault}"
+            BorderBrush="{StaticResource BorderColorDefault}">
+        <Grid RowDefinitions="Auto,*">
+            <Border Grid.Row="0"
+                    Height="{StaticResource PanelHeaderHeightDefault}"
+                    Padding="8,0"
+                    BorderThickness="0,0,0,1"
+                    BorderBrush="{StaticResource BorderColorDefault}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="Parâmentros do campo"
+                               VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+
+</UserControl>
