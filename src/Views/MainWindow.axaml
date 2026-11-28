@@ -28,10 +28,7 @@
         <GridSplitter Grid.Column="1"
                       ResizeDirection="Columns" />
 
-        <TextBox Grid.Column="2"
-                 Text="{Binding Greeting}"
-                 HorizontalAlignment="Center"
-                 VerticalAlignment="Center" />
+        <views:PreviewView Grid.Column="2" />
     </Grid>
 
 </Window>
