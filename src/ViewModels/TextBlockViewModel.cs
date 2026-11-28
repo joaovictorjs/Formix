@@ -4,6 +4,11 @@ namespace Formix.ViewModels;
 
 public partial class TextBlockViewModel : NodeViewModel
 {
+    public TextBlockViewModel()
+    {
+        Name = "Texto";
+    }
+
     [ObservableProperty]
     public partial string Text { get; set; } = "Texto";
 

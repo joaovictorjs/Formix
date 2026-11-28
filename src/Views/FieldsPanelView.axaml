@@ -1,9 +1,11 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Formix.ViewModels"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="260" d:DesignHeight="450"
              x:Class="Formix.Views.FieldsPanelView"
+             x:DataType="vm:MainViewModel"
              MinWidth="260">
 
     <Border BorderThickness="{StaticResource LeftBorderThicknessDefault}"
@@ -24,18 +26,29 @@
                         <Button>
                             <Button.Flyout>
                                 <MenuFlyout>
-                                    <MenuItem Header="Texto" />
+                                    <MenuItem Header="Texto"
+                                              Command="{Binding AddTextFieldCommand}" />
                                 </MenuFlyout>
                             </Button.Flyout>
                             <LucideIcon Kind="Plus" />
                         </Button>
 
-                        <Button>
+                        <Button Command="{Binding RemoveFieldCommand}">
                             <LucideIcon Kind="Trash" />
                         </Button>
                     </StackPanel>
                 </Grid>
             </Border>
+
+            <ListBox Grid.Row="1"
+                     ItemsSource="{Binding Fields}"
+                     SelectedItem="{Binding SelectedField}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:NodeViewModel">
+                        <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
         </Grid>
     </Border>
 
