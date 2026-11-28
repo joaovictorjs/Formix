@@ -1,0 +1,12 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <x:Double x:Key="PanelHeaderHeightDefault">40</x:Double>
+
+    <!-- Border thickness for panels docked on each side, facing the content area. -->
+    <Thickness x:Key="LeftBorderThicknessDefault">0,0,1,0</Thickness>
+    <Thickness x:Key="RightBorderThicknessDefault">1,0,0,0</Thickness>
+    <Thickness x:Key="TopBorderThicknessDefault">0,0,0,1</Thickness>
+    <Thickness x:Key="BottomBorderThicknessDefault">0,1,0,0</Thickness>
+
+</ResourceDictionary>
