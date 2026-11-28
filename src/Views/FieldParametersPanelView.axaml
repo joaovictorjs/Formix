@@ -56,7 +56,8 @@
                             </StackPanel>
                             <StackPanel Spacing="4">
                                 <TextBlock Text="Cor da fonte" />
-                                <ColorPicker HorizontalAlignment="Stretch" />
+                                <ColorPicker Color="{Binding Color, Mode=TwoWay}"
+                                             HorizontalAlignment="Stretch" />
                             </StackPanel>
                         </StackPanel>
                     </DataTemplate>

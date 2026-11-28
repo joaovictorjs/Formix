@@ -23,7 +23,11 @@
                                FontSize="{Binding FontSize}"
                                TextAlignment="{Binding TextAlignment, Converter={StaticResource TextAlignmentConverter}}"
                                FontWeight="{Binding FontWeight, Converter={StaticResource FontWeightConverter}}"
-                               HorizontalAlignment="Stretch" />
+                               HorizontalAlignment="Stretch">
+                        <TextBlock.Foreground>
+                            <SolidColorBrush Color="{Binding Color}" />
+                        </TextBlock.Foreground>
+                    </TextBlock>
                 </DataTemplate>
             </ItemsControl.DataTemplates>
         </ItemsControl>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Formix.ViewModels;
@@ -31,4 +32,7 @@ public partial class TextBlockViewModel : NodeViewModel
 
     [ObservableProperty]
     public partial string FontWeight { get; set; } = DefaultFontWeight;
+
+    [ObservableProperty]
+    public partial Color Color { get; set; } = Colors.Black;
 }
