@@ -10,6 +10,7 @@
 
     <UserControl.Resources>
         <converters:TextAlignmentConverter x:Key="TextAlignmentConverter" />
+        <converters:FontWeightConverter x:Key="FontWeightConverter" />
     </UserControl.Resources>
 
     <Grid ColumnDefinitions="25*,50*,25*">
@@ -21,6 +22,7 @@
                     <TextBlock Text="{Binding Text}"
                                FontSize="{Binding FontSize}"
                                TextAlignment="{Binding TextAlignment, Converter={StaticResource TextAlignmentConverter}}"
+                               FontWeight="{Binding FontWeight, Converter={StaticResource FontWeightConverter}}"
                                HorizontalAlignment="Stretch" />
                 </DataTemplate>
             </ItemsControl.DataTemplates>

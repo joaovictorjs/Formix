@@ -10,6 +10,11 @@ public partial class TextBlockViewModel : NodeViewModel
     public static IReadOnlyList<string> TextAlignments { get; } =
         ["Esquerda", "Direita", "Centralizado"];
 
+    public const string DefaultFontWeight = "Normal";
+
+    public static IReadOnlyList<string> FontWeights { get; } =
+        ["Normal", "Negrito", "Fino"];
+
     public TextBlockViewModel()
     {
         Name = "Texto";
@@ -23,4 +28,7 @@ public partial class TextBlockViewModel : NodeViewModel
 
     [ObservableProperty]
     public partial string TextAlignment { get; set; } = DefaultTextAlignment;
+
+    [ObservableProperty]
+    public partial string FontWeight { get; set; } = DefaultFontWeight;
 }

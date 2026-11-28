@@ -48,6 +48,12 @@
                                           SelectedItem="{Binding TextAlignment, Mode=TwoWay}"
                                           HorizontalAlignment="Stretch" />
                             </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Peso da fonte" />
+                                <ComboBox ItemsSource="{x:Static vm:TextBlockViewModel.FontWeights}"
+                                          SelectedItem="{Binding FontWeight, Mode=TwoWay}"
+                                          HorizontalAlignment="Stretch" />
+                            </StackPanel>
                         </StackPanel>
                     </DataTemplate>
                 </ContentControl.DataTemplates>
