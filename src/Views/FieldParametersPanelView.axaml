@@ -21,6 +21,24 @@
                                VerticalAlignment="Center" />
                 </Grid>
             </Border>
+            <ContentControl Grid.Row="1"
+                            Content="{Binding SelectedField}"
+                            Margin="8">
+                <ContentControl.DataTemplates>
+                    <DataTemplate x:DataType="vm:TextBlockViewModel">
+                        <StackPanel Spacing="8">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Nome do campo" />
+                                <TextBox Text="{Binding Name, Mode=TwoWay}" />
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Texto" />
+                                <TextBox Text="{Binding Text, Mode=TwoWay}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                </ContentControl.DataTemplates>
+            </ContentControl>
         </Grid>
     </Border>
 
