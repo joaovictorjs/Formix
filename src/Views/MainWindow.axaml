@@ -20,7 +20,9 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="25*" MinWidth="260" />
             <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="75*" />
+            <ColumnDefinition Width="50*" MinWidth="520" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="25*" MinWidth="260" />
         </Grid.ColumnDefinitions>
 
         <views:FieldsPanelView Grid.Column="0" />
@@ -29,6 +31,11 @@
                       ResizeDirection="Columns" />
 
         <views:PreviewView Grid.Column="2" />
+
+        <GridSplitter Grid.Column="3"
+                      ResizeDirection="Columns" />
+
+        <views:FieldParametersPanelView Grid.Column="4" />
     </Grid>
 
 </Window>
