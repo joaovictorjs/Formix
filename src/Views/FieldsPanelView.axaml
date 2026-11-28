@@ -14,8 +14,27 @@
                     Padding="8,0"
                     BorderThickness="0,0,0,1"
                     BorderBrush="{StaticResource BorderColorDefault}">
-                <TextBlock Text="Campos"
-                           VerticalAlignment="Center" />
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="Campos"
+                               VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                Spacing="8"
+                                VerticalAlignment="Center">
+                        <Button>
+                            <Button.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem Header="Texto" />
+                                </MenuFlyout>
+                            </Button.Flyout>
+                            <LucideIcon Kind="Plus" />
+                        </Button>
+
+                        <Button>
+                            <LucideIcon Kind="Trash" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
             </Border>
         </Grid>
     </Border>
