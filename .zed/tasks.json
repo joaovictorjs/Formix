@@ -1,0 +1,19 @@
+// Project tasks configuration. See https://zed.dev/docs/tasks for documentation.
+[
+  {
+    "label": "dotnet:clean",
+    "command": "dotnet clean",
+  },
+  {
+    "label": "dotnet:restore",
+    "command": "dotnet restore",
+  },
+  {
+    "label": "dotnet:build",
+    "command": "dotnet build",
+  },
+  {
+    "label": "dotnet:run",
+    "command": "dotnet run --project src/Formix.csproj",
+  },
+]
