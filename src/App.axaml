@@ -6,6 +6,7 @@
 
     <Application.Styles>
         <Fluent2Theme />
+        <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml" />
     </Application.Styles>
 
     <Application.Resources>

@@ -54,6 +54,10 @@
                                           SelectedItem="{Binding FontWeight, Mode=TwoWay}"
                                           HorizontalAlignment="Stretch" />
                             </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Cor da fonte" />
+                                <ColorPicker x:Name="FontColorPicker" />
+                            </StackPanel>
                         </StackPanel>
                     </DataTemplate>
                 </ContentControl.DataTemplates>
