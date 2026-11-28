@@ -14,6 +14,7 @@
             <ItemsControl.DataTemplates>
                 <DataTemplate x:DataType="vm:TextBlockViewModel">
                     <TextBlock Text="{Binding Text}"
+                               FontSize="{Binding FontSize}"
                                HorizontalAlignment="Stretch" />
                 </DataTemplate>
             </ItemsControl.DataTemplates>

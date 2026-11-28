@@ -35,6 +35,13 @@
                                 <TextBlock Text="Texto" />
                                 <TextBox Text="{Binding Text, Mode=TwoWay}" />
                             </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Tamanho da fonte" />
+                                <NumericUpDown Value="{Binding FontSize, Mode=TwoWay}"
+                                               Minimum="12"
+                                               Maximum="48"
+                                               Increment="1" />
+                            </StackPanel>
                         </StackPanel>
                     </DataTemplate>
                 </ContentControl.DataTemplates>
