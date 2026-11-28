@@ -42,6 +42,12 @@
                                                Maximum="48"
                                                Increment="1" />
                             </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Alinhamento" />
+                                <ComboBox ItemsSource="{x:Static vm:TextBlockViewModel.TextAlignments}"
+                                          SelectedItem="{Binding TextAlignment, Mode=TwoWay}"
+                                          HorizontalAlignment="Stretch" />
+                            </StackPanel>
                         </StackPanel>
                     </DataTemplate>
                 </ContentControl.DataTemplates>

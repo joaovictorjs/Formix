@@ -1,11 +1,16 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Formix.ViewModels"
+             xmlns:converters="using:Formix.Converters"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="450"
              x:Class="Formix.Views.PreviewView"
              x:DataType="vm:MainViewModel">
+
+    <UserControl.Resources>
+        <converters:TextAlignmentConverter x:Key="TextAlignmentConverter" />
+    </UserControl.Resources>
 
     <Grid ColumnDefinitions="25*,50*,25*">
         <ItemsControl Grid.Column="1"
@@ -15,6 +20,7 @@
                 <DataTemplate x:DataType="vm:TextBlockViewModel">
                     <TextBlock Text="{Binding Text}"
                                FontSize="{Binding FontSize}"
+                               TextAlignment="{Binding TextAlignment, Converter={StaticResource TextAlignmentConverter}}"
                                HorizontalAlignment="Stretch" />
                 </DataTemplate>
             </ItemsControl.DataTemplates>
