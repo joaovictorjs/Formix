@@ -10,3 +10,6 @@
 ## Views
 - Always provide a parameterless constructor
 - Call InitializeComponent in the constructor that receives the injected ViewModel
+
+## Testing
+- Do not create automated tests or UI automation tests unless the developer requests them
