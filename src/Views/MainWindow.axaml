@@ -19,12 +19,16 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="25*" MinWidth="260" />
+            <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="75*" />
         </Grid.ColumnDefinitions>
 
         <views:FieldsPanelView Grid.Column="0" />
 
-        <TextBox Grid.Column="1"
+        <GridSplitter Grid.Column="1"
+                      ResizeDirection="Columns" />
+
+        <TextBox Grid.Column="2"
                  Text="{Binding Greeting}"
                  HorizontalAlignment="Center"
                  VerticalAlignment="Center" />
