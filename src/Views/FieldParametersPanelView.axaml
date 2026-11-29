@@ -66,6 +66,20 @@
                             </StackPanel>
                         </StackPanel>
                     </DataTemplate>
+                    <DataTemplate x:DataType="vm:SpacingViewModel">
+                        <StackPanel Spacing="8">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{x:Static res:Strings.FieldName_Label}" />
+                                <TextBox Text="{Binding Name, Mode=TwoWay}" />
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{x:Static res:Strings.Height_Label}" />
+                                <NumericUpDown Value="{Binding Height, Mode=TwoWay}"
+                                               Minimum="0"
+                                               Increment="1" />
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
                 </ContentControl.DataTemplates>
             </ContentControl>
         </Grid>

@@ -23,6 +23,10 @@
                         </TextBlock.Foreground>
                     </TextBlock>
                 </DataTemplate>
+                <DataTemplate x:DataType="vm:SpacingViewModel">
+                    <Border Height="{Binding Height}"
+                            HorizontalAlignment="Stretch" />
+                </DataTemplate>
             </ItemsControl.DataTemplates>
         </ItemsControl>
     </Grid>
