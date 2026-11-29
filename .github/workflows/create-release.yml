@@ -1,0 +1,69 @@
+name: create-release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Compute version
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Test
+        run: dotnet test --configuration Release
+
+      - name: Publish linux-x64
+        run: >
+          dotnet publish src/Formix.csproj
+          --configuration Release
+          --runtime linux-x64
+          --output publish-linux
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:PublishReadyToRun=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:Version=${{ steps.version.outputs.version }}
+
+      - name: Publish win-x64
+        run: >
+          dotnet publish src/Formix.csproj
+          --configuration Release
+          --runtime win-x64
+          --output publish-windows
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:PublishReadyToRun=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:Version=${{ steps.version.outputs.version }}
+
+      - name: Package linux-x64
+        run: tar -czf "formix-linux-${{ github.ref_name }}.tar.gz" -C publish-linux .
+
+      - name: Package win-x64
+        run: cd publish-windows && zip -r -q "../formix-windows-${{ github.ref_name }}.zip" .
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          prerelease: ${{ contains(github.ref_name, '-dev') }}
+          make_latest: ${{ contains(github.ref_name, '-dev') && 'false' || 'true' }}
+          files: |
+            formix-linux-${{ github.ref_name }}.tar.gz
+            formix-windows-${{ github.ref_name }}.zip
