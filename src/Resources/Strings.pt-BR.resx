@@ -110,6 +110,9 @@
 	<data name="ComponentsPanel_Title">
 		<value>Componentes</value>
 	</data>
+	<data name="ComponentType_DateSelector">
+		<value>Seletor de data</value>
+	</data>
 	<data name="ComponentType_InputText">
 		<value>Entrada de texto</value>
 	</data>
@@ -118,6 +121,12 @@
 	</data>
 	<data name="ComponentType_Text">
 		<value>Texto</value>
+	</data>
+	<data name="DateSelector_DefaultLabel">
+		<value>Data</value>
+	</data>
+	<data name="DateSelector_DefaultName">
+		<value>Seletor de data</value>
 	</data>
 	<data name="FontColor_Label">
 		<value>Cor da fonte</value>

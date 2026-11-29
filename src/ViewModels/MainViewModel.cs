@@ -24,6 +24,14 @@ public partial class MainViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    private void AddDateSelector()
+    {
+        var component = new DateSelectorViewModel();
+        Components.Add(component);
+        SelectedComponent = component;
+    }
+
+    [RelayCommand]
     private void AddTextInput()
     {
         var component = new TextInputViewModel();

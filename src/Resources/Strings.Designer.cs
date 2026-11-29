@@ -97,6 +97,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Date selector.
+        /// </summary>
+        public static string ComponentType_DateSelector {
+            get {
+                return ResourceManager.GetString("ComponentType_DateSelector", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Text input.
         /// </summary>
         public static string ComponentType_InputText {
@@ -120,6 +129,24 @@ namespace Formix.Resources {
         public static string ComponentType_Text {
             get {
                 return ResourceManager.GetString("ComponentType_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Date.
+        /// </summary>
+        public static string DateSelector_DefaultLabel {
+            get {
+                return ResourceManager.GetString("DateSelector_DefaultLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Date selector.
+        /// </summary>
+        public static string DateSelector_DefaultName {
+            get {
+                return ResourceManager.GetString("DateSelector_DefaultName", resourceCulture);
             }
         }
         
