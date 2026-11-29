@@ -46,13 +46,17 @@
                             <StackPanel Spacing="4">
                                 <TextBlock Text="{x:Static res:Strings.Alignment_Label}" />
                                 <ComboBox ItemsSource="{x:Static vm:TextBlockViewModel.TextAlignments}"
-                                          SelectedItem="{Binding TextAlignment, Mode=TwoWay}"
+                                          DisplayMemberBinding="{Binding Value}"
+                                          SelectedValueBinding="{Binding Key}"
+                                          SelectedValue="{Binding TextAlignment, Mode=TwoWay}"
                                           HorizontalAlignment="Stretch" />
                             </StackPanel>
                             <StackPanel Spacing="4">
                                 <TextBlock Text="{x:Static res:Strings.FontWeight_Label}" />
                                 <ComboBox ItemsSource="{x:Static vm:TextBlockViewModel.FontWeights}"
-                                          SelectedItem="{Binding FontWeight, Mode=TwoWay}"
+                                          DisplayMemberBinding="{Binding Value}"
+                                          SelectedValueBinding="{Binding Key}"
+                                          SelectedValue="{Binding FontWeight, Mode=TwoWay}"
                                           HorizontalAlignment="Stretch" />
                             </StackPanel>
                             <StackPanel Spacing="4">

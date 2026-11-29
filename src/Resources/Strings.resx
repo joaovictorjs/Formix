@@ -119,8 +119,26 @@
 	<data name="FontSize_Label">
 		<value>Font size</value>
 	</data>
+	<data name="FontWeight_Bold">
+		<value>Bold</value>
+	</data>
 	<data name="FontWeight_Label">
 		<value>Font weight</value>
+	</data>
+	<data name="FontWeight_Normal">
+		<value>Normal</value>
+	</data>
+	<data name="FontWeight_Thin">
+		<value>Thin</value>
+	</data>
+	<data name="TextAlignment_Center">
+		<value>Center</value>
+	</data>
+	<data name="TextAlignment_Left">
+		<value>Left</value>
+	</data>
+	<data name="TextAlignment_Right">
+		<value>Right</value>
 	</data>
 	<data name="TextBlock_DefaultName">
 		<value>Text</value>

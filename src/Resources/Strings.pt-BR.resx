@@ -119,8 +119,26 @@
 	<data name="FontSize_Label">
 		<value>Tamanho da fonte</value>
 	</data>
+	<data name="FontWeight_Bold">
+		<value>Negrito</value>
+	</data>
 	<data name="FontWeight_Label">
 		<value>Peso da fonte</value>
+	</data>
+	<data name="FontWeight_Normal">
+		<value>Normal</value>
+	</data>
+	<data name="FontWeight_Thin">
+		<value>Fino</value>
+	</data>
+	<data name="TextAlignment_Center">
+		<value>Centralizado</value>
+	</data>
+	<data name="TextAlignment_Left">
+		<value>Esquerda</value>
+	</data>
+	<data name="TextAlignment_Right">
+		<value>Direita</value>
 	</data>
 	<data name="TextBlock_DefaultName">
 		<value>Texto</value>

@@ -8,15 +8,19 @@ namespace Formix.ViewModels;
 
 public partial class TextBlockViewModel : NodeViewModel
 {
-    public const string DefaultTextAlignment = "Esquerda";
+    public static IReadOnlyList<KeyValuePair<Avalonia.Media.TextAlignment, string>> TextAlignments { get; } =
+    [
+        new(Avalonia.Media.TextAlignment.Left, Strings.TextAlignment_Left),
+        new(Avalonia.Media.TextAlignment.Right, Strings.TextAlignment_Right),
+        new(Avalonia.Media.TextAlignment.Center, Strings.TextAlignment_Center),
+    ];
 
-    public static IReadOnlyList<string> TextAlignments { get; } =
-        ["Esquerda", "Direita", "Centralizado"];
-
-    public const string DefaultFontWeight = "Normal";
-
-    public static IReadOnlyList<string> FontWeights { get; } =
-        ["Normal", "Negrito", "Fino"];
+    public static IReadOnlyList<KeyValuePair<Avalonia.Media.FontWeight, string>> FontWeights { get; } =
+    [
+        new(Avalonia.Media.FontWeight.Thin, Strings.FontWeight_Thin),
+        new(Avalonia.Media.FontWeight.Normal, Strings.FontWeight_Normal),
+        new(Avalonia.Media.FontWeight.Bold, Strings.FontWeight_Bold),
+    ];
 
     public TextBlockViewModel()
     {
@@ -30,10 +34,10 @@ public partial class TextBlockViewModel : NodeViewModel
     public partial double FontSize { get; set; } = 14;
 
     [ObservableProperty]
-    public partial string TextAlignment { get; set; } = DefaultTextAlignment;
+    public partial TextAlignment TextAlignment { get; set; } = Avalonia.Media.TextAlignment.Left;
 
     [ObservableProperty]
-    public partial string FontWeight { get; set; } = DefaultFontWeight;
+    public partial FontWeight FontWeight { get; set; } = Avalonia.Media.FontWeight.Normal;
 
     [ObservableProperty]
     public partial Color Color { get; set; } = GetDefaultColor();

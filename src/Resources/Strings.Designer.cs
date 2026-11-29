@@ -124,11 +124,65 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bold.
+        /// </summary>
+        public static string FontWeight_Bold {
+            get {
+                return ResourceManager.GetString("FontWeight_Bold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Font weight.
         /// </summary>
         public static string FontWeight_Label {
             get {
                 return ResourceManager.GetString("FontWeight_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Normal.
+        /// </summary>
+        public static string FontWeight_Normal {
+            get {
+                return ResourceManager.GetString("FontWeight_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Thin.
+        /// </summary>
+        public static string FontWeight_Thin {
+            get {
+                return ResourceManager.GetString("FontWeight_Thin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Center.
+        /// </summary>
+        public static string TextAlignment_Center {
+            get {
+                return ResourceManager.GetString("TextAlignment_Center", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Left.
+        /// </summary>
+        public static string TextAlignment_Left {
+            get {
+                return ResourceManager.GetString("TextAlignment_Left", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Right.
+        /// </summary>
+        public static string TextAlignment_Right {
+            get {
+                return ResourceManager.GetString("TextAlignment_Right", resourceCulture);
             }
         }
         
