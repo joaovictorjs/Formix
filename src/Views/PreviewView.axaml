@@ -23,6 +23,16 @@
                         </TextBlock.Foreground>
                     </TextBlock>
                 </DataTemplate>
+                <DataTemplate x:DataType="vm:TextInputViewModel">
+                    <StackPanel Spacing="4"
+                                HorizontalAlignment="Stretch">
+                        <TextBlock Text="{Binding Label}"
+                                   HorizontalAlignment="Stretch" />
+                        <TextBox Text="{Binding Text}"
+                                 PlaceholderText="{Binding Placeholder}"
+                                 HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                </DataTemplate>
                 <DataTemplate x:DataType="vm:SpacingViewModel">
                     <Border Height="{Binding Height}"
                             HorizontalAlignment="Stretch" />

@@ -97,6 +97,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Text input.
+        /// </summary>
+        public static string ComponentType_InputText {
+            get {
+                return ResourceManager.GetString("ComponentType_InputText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Spacing.
         /// </summary>
         public static string ComponentType_Spacing {
@@ -178,11 +187,38 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Label.
+        /// </summary>
+        public static string Label_Label {
+            get {
+                return ResourceManager.GetString("Label_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Placeholder.
+        /// </summary>
+        public static string Placeholder_Label {
+            get {
+                return ResourceManager.GetString("Placeholder_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Spacing.
         /// </summary>
         public static string Spacing_DefaultName {
             get {
                 return ResourceManager.GetString("Spacing_DefaultName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SQL target.
+        /// </summary>
+        public static string SqlTarget_Label {
+            get {
+                return ResourceManager.GetString("SqlTarget_Label", resourceCulture);
             }
         }
         
@@ -228,6 +264,24 @@ namespace Formix.Resources {
         public static string TextBlock_DefaultText {
             get {
                 return ResourceManager.GetString("TextBlock_DefaultText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Label.
+        /// </summary>
+        public static string TextInput_DefaultLabel {
+            get {
+                return ResourceManager.GetString("TextInput_DefaultLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text input.
+        /// </summary>
+        public static string TextInput_DefaultName {
+            get {
+                return ResourceManager.GetString("TextInput_DefaultName", resourceCulture);
             }
         }
         

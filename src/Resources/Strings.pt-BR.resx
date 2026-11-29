@@ -110,6 +110,9 @@
 	<data name="ComponentsPanel_Title">
 		<value>Componentes</value>
 	</data>
+	<data name="ComponentType_InputText">
+		<value>Entrada de texto</value>
+	</data>
 	<data name="ComponentType_Spacing">
 		<value>Espaçamento</value>
 	</data>
@@ -137,8 +140,17 @@
 	<data name="Height_Label">
 		<value>Altura</value>
 	</data>
+	<data name="Label_Label">
+		<value>Rótulo</value>
+	</data>
+	<data name="Placeholder_Label">
+		<value>Placeholder</value>
+	</data>
 	<data name="Spacing_DefaultName">
 		<value>Espaçamento</value>
+	</data>
+	<data name="SqlTarget_Label">
+		<value>Destino SQL</value>
 	</data>
 	<data name="TextAlignment_Center">
 		<value>Centralizado</value>
@@ -154,6 +166,12 @@
 	</data>
 	<data name="TextBlock_DefaultText">
 		<value>Texto</value>
+	</data>
+	<data name="TextInput_DefaultLabel">
+		<value>Rótulo</value>
+	</data>
+	<data name="TextInput_DefaultName">
+		<value>Entrada de texto</value>
 	</data>
 	<data name="Text_Label">
 		<value>Texto</value>

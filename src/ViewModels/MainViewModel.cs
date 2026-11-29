@@ -24,6 +24,14 @@ public partial class MainViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    private void AddTextInput()
+    {
+        var component = new TextInputViewModel();
+        Components.Add(component);
+        SelectedComponent = component;
+    }
+
+    [RelayCommand]
     private void AddSpacing()
     {
         var component = new SpacingViewModel();

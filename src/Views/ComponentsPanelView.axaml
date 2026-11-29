@@ -29,6 +29,8 @@
                                 <MenuFlyout>
                                     <MenuItem Header="{x:Static res:Strings.ComponentType_Text}"
                                               Command="{Binding AddTextComponentCommand}" />
+                                    <MenuItem Header="{x:Static res:Strings.ComponentType_InputText}"
+                                              Command="{Binding AddTextInputCommand}" />
                                     <MenuItem Header="{x:Static res:Strings.ComponentType_Spacing}"
                                               Command="{Binding AddSpacingCommand}" />
                                 </MenuFlyout>
