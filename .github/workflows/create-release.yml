@@ -57,6 +57,9 @@ jobs:
           -p:CopyOutputSymbolsToPublishDirectory=false
           -p:Version=${{ steps.version.outputs.version }}
 
+      - name: Remove debug symbols
+        run: find publish-linux publish-windows -type f -name '*.pdb' -delete
+
       - name: Package linux-x64
         run: tar -czf "formix-linux-${{ github.ref_name }}.tar.gz" -C publish-linux .
 
