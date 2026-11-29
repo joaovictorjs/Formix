@@ -2,9 +2,9 @@ using Avalonia.Controls;
 
 namespace Formix.Views;
 
-public partial class FieldsPanelView : UserControl
+public partial class ComponentsPanelView : UserControl
 {
-    public FieldsPanelView()
+    public ComponentsPanelView()
     {
         InitializeComponent();
     }

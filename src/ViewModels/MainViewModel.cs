@@ -9,37 +9,37 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     public partial string Greeting { get; set; } = "Welcome to Avalonia!";
 
-    public ObservableCollection<NodeViewModel> Fields { get; } = [];
+    public ObservableCollection<NodeViewModel> Components { get; } = [];
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(RemoveFieldCommand))]
-    public partial NodeViewModel? SelectedField { get; set; }
+    [NotifyCanExecuteChangedFor(nameof(RemoveComponentCommand))]
+    public partial NodeViewModel? SelectedComponent { get; set; }
 
     [RelayCommand]
-    private void AddTextField()
+    private void AddTextComponent()
     {
-        var field = new TextBlockViewModel();
-        Fields.Add(field);
-        SelectedField = field;
+        var component = new TextBlockViewModel();
+        Components.Add(component);
+        SelectedComponent = component;
     }
 
     [RelayCommand]
     private void AddSpacing()
     {
-        var field = new SpacingViewModel();
-        Fields.Add(field);
-        SelectedField = field;
+        var component = new SpacingViewModel();
+        Components.Add(component);
+        SelectedComponent = component;
     }
 
-    [RelayCommand(CanExecute = nameof(CanRemoveField))]
-    private void RemoveField()
+    [RelayCommand(CanExecute = nameof(CanRemoveComponent))]
+    private void RemoveComponent()
     {
-        if (SelectedField is null)
+        if (SelectedComponent is null)
             return;
 
-        Fields.Remove(SelectedField);
-        SelectedField = null;
+        Components.Remove(SelectedComponent);
+        SelectedComponent = null;
     }
 
-    private bool CanRemoveField() => SelectedField is not null;
+    private bool CanRemoveComponent() => SelectedComponent is not null;
 }

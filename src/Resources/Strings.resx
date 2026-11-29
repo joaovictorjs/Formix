@@ -101,19 +101,19 @@
 	<data name="Alignment_Label">
 		<value>Alignment</value>
 	</data>
-	<data name="FieldName_Label">
-		<value>Field name</value>
+	<data name="ComponentName_Label">
+		<value>Component name</value>
 	</data>
-	<data name="FieldParameters_Title">
-		<value>Field parameters</value>
+	<data name="ComponentParameters_Title">
+		<value>Component parameters</value>
 	</data>
-	<data name="FieldsPanel_Title">
-		<value>Fields</value>
+	<data name="ComponentsPanel_Title">
+		<value>Components</value>
 	</data>
-	<data name="FieldType_Spacing">
+	<data name="ComponentType_Spacing">
 		<value>Spacing</value>
 	</data>
-	<data name="FieldType_Text">
+	<data name="ComponentType_Text">
 		<value>Text</value>
 	</data>
 	<data name="FontColor_Label">

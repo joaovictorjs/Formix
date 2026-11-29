@@ -10,7 +10,7 @@
     <Grid ColumnDefinitions="25*,50*,25*">
         <ItemsControl Grid.Column="1"
                       VerticalAlignment="Center"
-                      ItemsSource="{Binding Fields}">
+                      ItemsSource="{Binding Components}">
             <ItemsControl.DataTemplates>
                 <DataTemplate x:DataType="vm:TextBlockViewModel">
                     <TextBlock Text="{Binding Text}"
