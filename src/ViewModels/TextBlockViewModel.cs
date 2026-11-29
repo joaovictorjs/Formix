@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Avalonia.Media;
 using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Formix.Resources;
 
 namespace Formix.ViewModels;
 
@@ -19,11 +20,11 @@ public partial class TextBlockViewModel : NodeViewModel
 
     public TextBlockViewModel()
     {
-        Name = "Texto";
+        Name = Strings.TextBlock_DefaultName;
     }
 
     [ObservableProperty]
-    public partial string Text { get; set; } = "Texto";
+    public partial string Text { get; set; } = Strings.TextBlock_DefaultText;
 
     [ObservableProperty]
     public partial double FontSize { get; set; } = 14;
