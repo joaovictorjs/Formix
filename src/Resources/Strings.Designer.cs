@@ -97,6 +97,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Spacing.
+        /// </summary>
+        public static string FieldType_Spacing {
+            get {
+                return ResourceManager.GetString("FieldType_Spacing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Text.
         /// </summary>
         public static string FieldType_Text {
@@ -156,6 +165,24 @@ namespace Formix.Resources {
         public static string FontWeight_Thin {
             get {
                 return ResourceManager.GetString("FontWeight_Thin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Height.
+        /// </summary>
+        public static string Height_Label {
+            get {
+                return ResourceManager.GetString("Height_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spacing.
+        /// </summary>
+        public static string Spacing_DefaultName {
+            get {
+                return ResourceManager.GetString("Spacing_DefaultName", resourceCulture);
             }
         }
         

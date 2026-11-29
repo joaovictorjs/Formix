@@ -110,6 +110,9 @@
 	<data name="FieldsPanel_Title">
 		<value>Fields</value>
 	</data>
+	<data name="FieldType_Spacing">
+		<value>Spacing</value>
+	</data>
 	<data name="FieldType_Text">
 		<value>Text</value>
 	</data>
@@ -130,6 +133,12 @@
 	</data>
 	<data name="FontWeight_Thin">
 		<value>Thin</value>
+	</data>
+	<data name="Height_Label">
+		<value>Height</value>
+	</data>
+	<data name="Spacing_DefaultName">
+		<value>Spacing</value>
 	</data>
 	<data name="TextAlignment_Center">
 		<value>Center</value>

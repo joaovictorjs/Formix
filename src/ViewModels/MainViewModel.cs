@@ -23,6 +23,14 @@ public partial class MainViewModel : ViewModelBase
         SelectedField = field;
     }
 
+    [RelayCommand]
+    private void AddSpacing()
+    {
+        var field = new SpacingViewModel();
+        Fields.Add(field);
+        SelectedField = field;
+    }
+
     [RelayCommand(CanExecute = nameof(CanRemoveField))]
     private void RemoveField()
     {

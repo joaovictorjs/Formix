@@ -29,6 +29,8 @@
                                 <MenuFlyout>
                                     <MenuItem Header="{x:Static res:Strings.FieldType_Text}"
                                               Command="{Binding AddTextFieldCommand}" />
+                                    <MenuItem Header="{x:Static res:Strings.FieldType_Spacing}"
+                                              Command="{Binding AddSpacingCommand}" />
                                 </MenuFlyout>
                             </Button.Flyout>
                             <LucideIcon Kind="Plus" />
