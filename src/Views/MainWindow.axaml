@@ -30,7 +30,7 @@
             <ColumnDefinition Width="25*" MinWidth="260" />
         </Grid.ColumnDefinitions>
 
-        <views:FieldsPanelView Grid.Column="0" />
+        <views:ComponentsPanelView Grid.Column="0" />
 
         <GridSplitter Grid.Column="1"
                       ResizeDirection="Columns" />
@@ -40,7 +40,7 @@
         <GridSplitter Grid.Column="3"
                       ResizeDirection="Columns" />
 
-        <views:FieldParametersPanelView Grid.Column="4" />
+        <views:ComponentParametersPanelView Grid.Column="4" />
     </Grid>
 
 </Window>

@@ -70,47 +70,47 @@ namespace Formix.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Field name.
+        ///   Looks up a localized string similar to Component name.
         /// </summary>
-        public static string FieldName_Label {
+        public static string ComponentName_Label {
             get {
-                return ResourceManager.GetString("FieldName_Label", resourceCulture);
+                return ResourceManager.GetString("ComponentName_Label", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Field parameters.
+        ///   Looks up a localized string similar to Component parameters.
         /// </summary>
-        public static string FieldParameters_Title {
+        public static string ComponentParameters_Title {
             get {
-                return ResourceManager.GetString("FieldParameters_Title", resourceCulture);
+                return ResourceManager.GetString("ComponentParameters_Title", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Fields.
+        ///   Looks up a localized string similar to Components.
         /// </summary>
-        public static string FieldsPanel_Title {
+        public static string ComponentsPanel_Title {
             get {
-                return ResourceManager.GetString("FieldsPanel_Title", resourceCulture);
+                return ResourceManager.GetString("ComponentsPanel_Title", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Spacing.
         /// </summary>
-        public static string FieldType_Spacing {
+        public static string ComponentType_Spacing {
             get {
-                return ResourceManager.GetString("FieldType_Spacing", resourceCulture);
+                return ResourceManager.GetString("ComponentType_Spacing", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Text.
         /// </summary>
-        public static string FieldType_Text {
+        public static string ComponentType_Text {
             get {
-                return ResourceManager.GetString("FieldType_Text", resourceCulture);
+                return ResourceManager.GetString("ComponentType_Text", resourceCulture);
             }
         }
         

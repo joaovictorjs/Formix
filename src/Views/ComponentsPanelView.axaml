@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="260" d:DesignHeight="450"
-             x:Class="Formix.Views.FieldsPanelView"
+             x:Class="Formix.Views.ComponentsPanelView"
              x:DataType="vm:MainViewModel"
              MinWidth="260">
 
@@ -18,7 +18,7 @@
                     BorderThickness="0,0,0,1"
                     BorderBrush="{StaticResource BorderColorDefault}">
                 <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock Text="{x:Static res:Strings.FieldsPanel_Title}"
+                    <TextBlock Text="{x:Static res:Strings.ComponentsPanel_Title}"
                                VerticalAlignment="Center" />
                     <StackPanel Grid.Column="1"
                                 Orientation="Horizontal"
@@ -27,16 +27,16 @@
                         <Button>
                             <Button.Flyout>
                                 <MenuFlyout>
-                                    <MenuItem Header="{x:Static res:Strings.FieldType_Text}"
-                                              Command="{Binding AddTextFieldCommand}" />
-                                    <MenuItem Header="{x:Static res:Strings.FieldType_Spacing}"
+                                    <MenuItem Header="{x:Static res:Strings.ComponentType_Text}"
+                                              Command="{Binding AddTextComponentCommand}" />
+                                    <MenuItem Header="{x:Static res:Strings.ComponentType_Spacing}"
                                               Command="{Binding AddSpacingCommand}" />
                                 </MenuFlyout>
                             </Button.Flyout>
                             <LucideIcon Kind="Plus" />
                         </Button>
 
-                        <Button Command="{Binding RemoveFieldCommand}">
+                        <Button Command="{Binding RemoveComponentCommand}">
                             <LucideIcon Kind="Trash" />
                         </Button>
                     </StackPanel>
@@ -44,8 +44,8 @@
             </Border>
 
             <ListBox Grid.Row="1"
-                     ItemsSource="{Binding Fields}"
-                     SelectedItem="{Binding SelectedField}">
+                     ItemsSource="{Binding Components}"
+                     SelectedItem="{Binding SelectedComponent}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:NodeViewModel">
                         <TextBlock Text="{Binding Name}" />
