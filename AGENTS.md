@@ -1,7 +1,8 @@
 ## Commit instructions
 - Use conventional commits
 - 1 logical change = 1 commit. If a commit needs an "and", then it should be 2 commits
-- Don't auto-commit a change
+- Don't auto-commit a change. Only run `git commit` when the user explicitly requests it in the current message
+- An explicit commit request applies only to the changes requested in that same message. A "commit" request in an earlier message does NOT authorize committing later changes — wait for a new explicit request
 - Don't mix style changes (formatting) with functional commits
 
 ## Dependency injection
