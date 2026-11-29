@@ -12,5 +12,9 @@
 - Always provide a parameterless constructor
 - Call InitializeComponent in the constructor that receives the injected ViewModel
 
+## Localization
+- Prefer using localized strings through the designer class (`Formix.Resources.Strings` in `src/Resources/Strings.Designer.cs`) instead of hardcoded literals
+- Add new keys to `src/Resources/Strings.resx`, `src/Resources/Strings.pt-BR.resx` and the matching properties to `Strings.Designer.cs`
+
 ## Testing
 - Do not create automated tests or UI automation tests unless the developer requests them

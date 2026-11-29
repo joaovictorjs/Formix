@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Formix.ViewModels"
+             xmlns:res="using:Formix.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="260" d:DesignHeight="450"
@@ -17,7 +18,7 @@
                     BorderThickness="0,0,0,1"
                     BorderBrush="{StaticResource BorderColorDefault}">
                 <Grid ColumnDefinitions="*,Auto">
-                    <TextBlock Text="Parâmentros do campo"
+                    <TextBlock Text="{x:Static res:Strings.FieldParameters_Title}"
                                VerticalAlignment="Center" />
                 </Grid>
             </Border>
@@ -28,34 +29,38 @@
                     <DataTemplate x:DataType="vm:TextBlockViewModel">
                         <StackPanel Spacing="8">
                             <StackPanel Spacing="4">
-                                <TextBlock Text="Nome do campo" />
+                                <TextBlock Text="{x:Static res:Strings.FieldName_Label}" />
                                 <TextBox Text="{Binding Name, Mode=TwoWay}" />
                             </StackPanel>
                             <StackPanel Spacing="4">
-                                <TextBlock Text="Texto" />
+                                <TextBlock Text="{x:Static res:Strings.Text_Label}" />
                                 <TextBox Text="{Binding Text, Mode=TwoWay}" />
                             </StackPanel>
                             <StackPanel Spacing="4">
-                                <TextBlock Text="Tamanho da fonte" />
+                                <TextBlock Text="{x:Static res:Strings.FontSize_Label}" />
                                 <NumericUpDown Value="{Binding FontSize, Mode=TwoWay}"
                                                Minimum="12"
                                                Maximum="48"
                                                Increment="1" />
                             </StackPanel>
                             <StackPanel Spacing="4">
-                                <TextBlock Text="Alinhamento" />
+                                <TextBlock Text="{x:Static res:Strings.Alignment_Label}" />
                                 <ComboBox ItemsSource="{x:Static vm:TextBlockViewModel.TextAlignments}"
-                                          SelectedItem="{Binding TextAlignment, Mode=TwoWay}"
+                                          DisplayMemberBinding="{Binding Value}"
+                                          SelectedValueBinding="{Binding Key}"
+                                          SelectedValue="{Binding TextAlignment, Mode=TwoWay}"
                                           HorizontalAlignment="Stretch" />
                             </StackPanel>
                             <StackPanel Spacing="4">
-                                <TextBlock Text="Peso da fonte" />
+                                <TextBlock Text="{x:Static res:Strings.FontWeight_Label}" />
                                 <ComboBox ItemsSource="{x:Static vm:TextBlockViewModel.FontWeights}"
-                                          SelectedItem="{Binding FontWeight, Mode=TwoWay}"
+                                          DisplayMemberBinding="{Binding Value}"
+                                          SelectedValueBinding="{Binding Key}"
+                                          SelectedValue="{Binding FontWeight, Mode=TwoWay}"
                                           HorizontalAlignment="Stretch" />
                             </StackPanel>
                             <StackPanel Spacing="4">
-                                <TextBlock Text="Cor da fonte" />
+                                <TextBlock Text="{x:Static res:Strings.FontColor_Label}" />
                                 <ColorPicker Color="{Binding Color, Mode=TwoWay}"
                                              HorizontalAlignment="Stretch" />
                             </StackPanel>
