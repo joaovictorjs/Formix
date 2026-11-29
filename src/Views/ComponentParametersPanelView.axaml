@@ -76,6 +76,10 @@
                                 <TextBlock Text="{x:Static res:Strings.Label_Label}" />
                                 <TextBox Text="{Binding Label, Mode=TwoWay}" />
                             </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{x:Static res:Strings.SqlTarget_Label}" />
+                                <TextBox Text="{Binding SqlTarget, Mode=TwoWay}" />
+                            </StackPanel>
                         </StackPanel>
                     </DataTemplate>
                     <DataTemplate x:DataType="vm:TextInputViewModel">

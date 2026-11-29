@@ -16,4 +16,7 @@ public partial class DateSelectorViewModel : NodeViewModel
 
     [ObservableProperty]
     public partial DateTime? SelectedDate { get; set; }
+
+    [ObservableProperty]
+    public partial string SqlTarget { get; set; } = string.Empty;
 }
