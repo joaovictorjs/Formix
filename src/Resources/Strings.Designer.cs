@@ -59,5 +59,104 @@ namespace Formix.Resources {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alignment.
+        /// </summary>
+        public static string Alignment_Label {
+            get {
+                return ResourceManager.GetString("Alignment_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Field name.
+        /// </summary>
+        public static string FieldName_Label {
+            get {
+                return ResourceManager.GetString("FieldName_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Field parameters.
+        /// </summary>
+        public static string FieldParameters_Title {
+            get {
+                return ResourceManager.GetString("FieldParameters_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fields.
+        /// </summary>
+        public static string FieldsPanel_Title {
+            get {
+                return ResourceManager.GetString("FieldsPanel_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text.
+        /// </summary>
+        public static string FieldType_Text {
+            get {
+                return ResourceManager.GetString("FieldType_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Font color.
+        /// </summary>
+        public static string FontColor_Label {
+            get {
+                return ResourceManager.GetString("FontColor_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Font size.
+        /// </summary>
+        public static string FontSize_Label {
+            get {
+                return ResourceManager.GetString("FontSize_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Font weight.
+        /// </summary>
+        public static string FontWeight_Label {
+            get {
+                return ResourceManager.GetString("FontWeight_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text.
+        /// </summary>
+        public static string TextBlock_DefaultName {
+            get {
+                return ResourceManager.GetString("TextBlock_DefaultName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text.
+        /// </summary>
+        public static string TextBlock_DefaultText {
+            get {
+                return ResourceManager.GetString("TextBlock_DefaultText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text.
+        /// </summary>
+        public static string Text_Label {
+            get {
+                return ResourceManager.GetString("Text_Label", resourceCulture);
+            }
+        }
     }
 }

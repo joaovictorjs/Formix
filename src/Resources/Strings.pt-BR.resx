@@ -98,4 +98,37 @@
 	<resheader name="writer">
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
+	<data name="Alignment_Label">
+		<value>Alinhamento</value>
+	</data>
+	<data name="FieldName_Label">
+		<value>Nome do campo</value>
+	</data>
+	<data name="FieldParameters_Title">
+		<value>Parâmetros do campo</value>
+	</data>
+	<data name="FieldsPanel_Title">
+		<value>Campos</value>
+	</data>
+	<data name="FieldType_Text">
+		<value>Texto</value>
+	</data>
+	<data name="FontColor_Label">
+		<value>Cor da fonte</value>
+	</data>
+	<data name="FontSize_Label">
+		<value>Tamanho da fonte</value>
+	</data>
+	<data name="FontWeight_Label">
+		<value>Peso da fonte</value>
+	</data>
+	<data name="TextBlock_DefaultName">
+		<value>Texto</value>
+	</data>
+	<data name="TextBlock_DefaultText">
+		<value>Texto</value>
+	</data>
+	<data name="Text_Label">
+		<value>Texto</value>
+	</data>
 </root>
