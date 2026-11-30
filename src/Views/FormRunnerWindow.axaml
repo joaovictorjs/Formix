@@ -25,5 +25,46 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="{Binding WindowConfiguration.BottomMargin}" />
         </Grid.RowDefinitions>
+
+        <ItemsControl Grid.Row="1"
+                      Grid.Column="1"
+                      ItemsSource="{Binding Components}">
+            <ItemsControl.DataTemplates>
+                <DataTemplate x:DataType="vm:TextBlockViewModel">
+                    <TextBlock Text="{Binding Text}"
+                               FontSize="{Binding FontSize}"
+                               TextAlignment="{Binding TextAlignment}"
+                               FontWeight="{Binding FontWeight}"
+                               HorizontalAlignment="Stretch">
+                        <TextBlock.Foreground>
+                            <SolidColorBrush Color="{Binding Color}" />
+                        </TextBlock.Foreground>
+                    </TextBlock>
+                </DataTemplate>
+                <DataTemplate x:DataType="vm:DateSelectorViewModel">
+                    <StackPanel Spacing="4"
+                                HorizontalAlignment="Stretch">
+                        <TextBlock Text="{Binding Label}"
+                                   HorizontalAlignment="Stretch" />
+                        <CalendarDatePicker SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                                            HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                </DataTemplate>
+                <DataTemplate x:DataType="vm:TextInputViewModel">
+                    <StackPanel Spacing="4"
+                                HorizontalAlignment="Stretch">
+                        <TextBlock Text="{Binding Label}"
+                                   HorizontalAlignment="Stretch" />
+                        <TextBox Text="{Binding Text}"
+                                 PlaceholderText="{Binding Placeholder}"
+                                 HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                </DataTemplate>
+                <DataTemplate x:DataType="vm:SpacingViewModel">
+                    <Border Height="{Binding Height}"
+                            HorizontalAlignment="Stretch" />
+                </DataTemplate>
+            </ItemsControl.DataTemplates>
+        </ItemsControl>
     </Grid>
 </Window>
