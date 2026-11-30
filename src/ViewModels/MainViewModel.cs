@@ -79,6 +79,6 @@ public partial class MainViewModel : ViewModelBase
         if (_formRunnerService is null)
             return;
 
-        _formRunnerService.ShowDialog(WindowConfiguration);
+        _formRunnerService.ShowDialog(WindowConfiguration, Components);
     }
 }

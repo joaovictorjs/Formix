@@ -4,6 +4,7 @@ using Formix.ViewModels;
 using Formix.Views;
 using Microsoft.Extensions.DependencyInjection;
 using System;
+using System.Collections.Generic;
 
 namespace Formix.Services;
 
@@ -16,10 +17,10 @@ public class FormRunnerService : IFormRunnerService
         _serviceProvider = serviceProvider;
     }
 
-    public void ShowDialog(WindowConfigurationViewModel configuration)
+    public void ShowDialog(WindowConfigurationViewModel configuration, IReadOnlyList<NodeViewModel> components)
     {
         var viewModel = _serviceProvider.GetRequiredService<FormRunnerViewModel>();
-        viewModel.Initialize(configuration);
+        viewModel.Initialize(configuration, components);
 
         var window = ActivatorUtilities.CreateInstance<FormRunnerWindow>(_serviceProvider, viewModel);
 
