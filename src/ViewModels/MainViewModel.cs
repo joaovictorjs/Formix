@@ -1,11 +1,23 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Formix.Services;
 
 namespace Formix.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
+    private readonly IFormRunnerService? _formRunnerService;
+
+    public MainViewModel()
+    {
+    }
+
+    public MainViewModel(IFormRunnerService formRunnerService)
+    {
+        _formRunnerService = formRunnerService;
+    }
+
     [ObservableProperty]
     public partial string Greeting { get; set; } = "Welcome to Avalonia!";
 
@@ -60,4 +72,13 @@ public partial class MainViewModel : ViewModelBase
     }
 
     private bool CanRemoveComponent() => SelectedComponent is not null;
+
+    [RelayCommand]
+    private void Play()
+    {
+        if (_formRunnerService is null)
+            return;
+
+        _formRunnerService.ShowDialog(WindowConfiguration);
+    }
 }

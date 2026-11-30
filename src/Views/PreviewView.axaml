@@ -26,7 +26,7 @@
                         <LucideIcon Kind="AppWindow" />
                     </Button>
 
-                    <Button>
+                    <Button Command="{Binding PlayCommand}">
                         <LucideIcon Kind="Play" />
                     </Button>
                 </StackPanel>
