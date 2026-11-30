@@ -47,39 +47,6 @@
                                 <TextBox Text="{Binding WindowConfiguration.Title, Mode=TwoWay}" />
                             </StackPanel>
 
-                            <StackPanel Spacing="4">
-                                <TextBlock Text="{x:Static res:Strings.WindowMargins_Label}" />
-                                <Grid ColumnDefinitions="*,*"
-                                      RowDefinitions="Auto,Auto"
-                                      ColumnSpacing="8"
-                                      RowSpacing="4">
-                                    <NumericUpDown Minimum="0"
-                                                   Increment="1"
-                                                   Value="{Binding WindowConfiguration.LeftMargin, Mode=TwoWay}"
-                                                   PlaceholderText="{x:Static res:Strings.MarginLeft_Label}"
-                                                   HorizontalAlignment="Stretch" />
-                                    <NumericUpDown Grid.Column="1"
-                                                   Minimum="0"
-                                                   Increment="1"
-                                                   Value="{Binding WindowConfiguration.RightMargin, Mode=TwoWay}"
-                                                   PlaceholderText="{x:Static res:Strings.MarginRight_Label}"
-                                                   HorizontalAlignment="Stretch" />
-                                    <NumericUpDown Grid.Row="1"
-                                                   Minimum="0"
-                                                   Increment="1"
-                                                   Value="{Binding WindowConfiguration.TopMargin, Mode=TwoWay}"
-                                                   PlaceholderText="{x:Static res:Strings.MarginTop_Label}"
-                                                   HorizontalAlignment="Stretch" />
-                                    <NumericUpDown Grid.Row="1"
-                                                   Grid.Column="1"
-                                                   Minimum="0"
-                                                   Increment="1"
-                                                   Value="{Binding WindowConfiguration.BottomMargin, Mode=TwoWay}"
-                                                   PlaceholderText="{x:Static res:Strings.MarginBottom_Label}"
-                                                   HorizontalAlignment="Stretch" />
-                                </Grid>
-                            </StackPanel>
-
                             <CheckBox Content="{x:Static res:Strings.WindowResizable_Label}"
                                       IsChecked="{Binding WindowConfiguration.Resizable, Mode=TwoWay}" />
                         </StackPanel>

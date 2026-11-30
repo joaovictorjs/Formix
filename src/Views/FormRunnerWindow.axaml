@@ -14,21 +14,8 @@
         <vm:FormRunnerViewModel />
     </Design.DataContext>
 
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="{Binding WindowConfiguration.LeftMargin}" />
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="{Binding WindowConfiguration.RightMargin}" />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="{Binding WindowConfiguration.TopMargin}" />
-            <RowDefinition Height="*" />
-            <RowDefinition Height="{Binding WindowConfiguration.BottomMargin}" />
-        </Grid.RowDefinitions>
-
-        <ItemsControl Grid.Row="1"
-                      Grid.Column="1"
-                      ItemsSource="{Binding Components}">
+    <Border Padding="32">
+        <ItemsControl ItemsSource="{Binding Components}">
             <ItemsControl.DataTemplates>
                 <DataTemplate x:DataType="vm:TextBlockViewModel">
                     <TextBlock Text="{Binding Text}"
@@ -66,5 +53,5 @@
                 </DataTemplate>
             </ItemsControl.DataTemplates>
         </ItemsControl>
-    </Grid>
+    </Border>
 </Window>

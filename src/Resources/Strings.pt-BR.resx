@@ -152,18 +152,6 @@
 	<data name="Label_Label">
 		<value>Rótulo</value>
 	</data>
-	<data name="MarginBottom_Label">
-		<value>Inferior</value>
-	</data>
-	<data name="MarginLeft_Label">
-		<value>Esquerda</value>
-	</data>
-	<data name="MarginRight_Label">
-		<value>Direita</value>
-	</data>
-	<data name="MarginTop_Label">
-		<value>Superior</value>
-	</data>
 	<data name="Placeholder_Label">
 		<value>Placeholder</value>
 	</data>
@@ -199,9 +187,6 @@
 	</data>
 	<data name="Text_Label">
 		<value>Texto</value>
-	</data>
-	<data name="WindowMargins_Label">
-		<value>Margens</value>
 	</data>
 	<data name="WindowResizable_Label">
 		<value>Redimensionável</value>
