@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Formix.ViewModels"
+        xmlns:res="using:Formix.Resources"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="600"
@@ -17,43 +18,50 @@
     </Design.DataContext>
 
     <Border Padding="32">
-        <ItemsControl ItemsSource="{Binding Components}">
-            <ItemsControl.DataTemplates>
-                <DataTemplate x:DataType="vm:TextBlockViewModel">
-                    <TextBlock Text="{Binding Text}"
-                               FontSize="{Binding FontSize}"
-                               TextAlignment="{Binding TextAlignment}"
-                               FontWeight="{Binding FontWeight}"
-                               HorizontalAlignment="Stretch">
-                        <TextBlock.Foreground>
-                            <SolidColorBrush Color="{Binding Color}" />
-                        </TextBlock.Foreground>
-                    </TextBlock>
-                </DataTemplate>
-                <DataTemplate x:DataType="vm:DateSelectorViewModel">
-                    <StackPanel Spacing="4"
-                                HorizontalAlignment="Stretch">
-                        <TextBlock Text="{Binding Label}"
-                                   HorizontalAlignment="Stretch" />
-                        <CalendarDatePicker SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
-                                            HorizontalAlignment="Stretch" />
-                    </StackPanel>
-                </DataTemplate>
-                <DataTemplate x:DataType="vm:TextInputViewModel">
-                    <StackPanel Spacing="4"
-                                HorizontalAlignment="Stretch">
-                        <TextBlock Text="{Binding Label}"
-                                   HorizontalAlignment="Stretch" />
-                        <TextBox Text="{Binding Text}"
-                                 PlaceholderText="{Binding Placeholder}"
-                                 HorizontalAlignment="Stretch" />
-                    </StackPanel>
-                </DataTemplate>
-                <DataTemplate x:DataType="vm:SpacingViewModel">
-                    <Border Height="{Binding Height}"
-                            HorizontalAlignment="Stretch" />
-                </DataTemplate>
-            </ItemsControl.DataTemplates>
-        </ItemsControl>
+        <StackPanel Spacing="16">
+            <ItemsControl ItemsSource="{Binding Components}">
+                <ItemsControl.DataTemplates>
+                    <DataTemplate x:DataType="vm:TextBlockViewModel">
+                        <TextBlock Text="{Binding Text}"
+                                   FontSize="{Binding FontSize}"
+                                   TextAlignment="{Binding TextAlignment}"
+                                   FontWeight="{Binding FontWeight}"
+                                   HorizontalAlignment="Stretch">
+                            <TextBlock.Foreground>
+                                <SolidColorBrush Color="{Binding Color}" />
+                            </TextBlock.Foreground>
+                        </TextBlock>
+                    </DataTemplate>
+                    <DataTemplate x:DataType="vm:DateSelectorViewModel">
+                        <StackPanel Spacing="4"
+                                    HorizontalAlignment="Stretch">
+                            <TextBlock Text="{Binding Label}"
+                                       HorizontalAlignment="Stretch" />
+                            <CalendarDatePicker SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                                                HorizontalAlignment="Stretch" />
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate x:DataType="vm:TextInputViewModel">
+                        <StackPanel Spacing="4"
+                                    HorizontalAlignment="Stretch">
+                            <TextBlock Text="{Binding Label}"
+                                       HorizontalAlignment="Stretch" />
+                            <TextBox Text="{Binding Text}"
+                                     PlaceholderText="{Binding Placeholder}"
+                                     HorizontalAlignment="Stretch" />
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate x:DataType="vm:SpacingViewModel">
+                        <Border Height="{Binding Height}"
+                                HorizontalAlignment="Stretch" />
+                    </DataTemplate>
+                </ItemsControl.DataTemplates>
+            </ItemsControl>
+
+            <Button Classes="accent"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Content="{x:Static res:Strings.RunQuery_Button}" />
+        </StackPanel>
     </Border>
 </Window>

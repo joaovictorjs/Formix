@@ -158,6 +158,9 @@
 	<data name="PreviewPanel_Title">
 		<value>Pré-visualização</value>
 	</data>
+	<data name="RunQuery_Button">
+		<value>Executar consulta</value>
+	</data>
 	<data name="Spacing_DefaultName">
 		<value>Espaçamento</value>
 	</data>

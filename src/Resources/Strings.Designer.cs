@@ -241,6 +241,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Run query.
+        /// </summary>
+        public static string RunQuery_Button {
+            get {
+                return ResourceManager.GetString("RunQuery_Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Spacing.
         /// </summary>
         public static string Spacing_DefaultName {
