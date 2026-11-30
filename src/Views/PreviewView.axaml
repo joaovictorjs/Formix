@@ -1,53 +1,79 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Formix.ViewModels"
+             xmlns:res="using:Formix.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="450"
              x:Class="Formix.Views.PreviewView"
              x:DataType="vm:MainViewModel">
 
-    <Grid ColumnDefinitions="25*,50*,25*">
-        <ItemsControl Grid.Column="1"
-                      VerticalAlignment="Center"
-                      ItemsSource="{Binding Components}">
-            <ItemsControl.DataTemplates>
-                <DataTemplate x:DataType="vm:TextBlockViewModel">
-                    <TextBlock Text="{Binding Text}"
-                               FontSize="{Binding FontSize}"
-                               TextAlignment="{Binding TextAlignment}"
-                               FontWeight="{Binding FontWeight}"
-                               HorizontalAlignment="Stretch">
-                        <TextBlock.Foreground>
-                            <SolidColorBrush Color="{Binding Color}" />
-                        </TextBlock.Foreground>
-                    </TextBlock>
-                </DataTemplate>
-                <DataTemplate x:DataType="vm:DateSelectorViewModel">
-                    <StackPanel Spacing="4"
-                                HorizontalAlignment="Stretch">
-                        <TextBlock Text="{Binding Label}"
-                                   HorizontalAlignment="Stretch" />
-                        <CalendarDatePicker SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
-                                            HorizontalAlignment="Stretch" />
-                    </StackPanel>
-                </DataTemplate>
-                <DataTemplate x:DataType="vm:TextInputViewModel">
-                    <StackPanel Spacing="4"
-                                HorizontalAlignment="Stretch">
-                        <TextBlock Text="{Binding Label}"
-                                   HorizontalAlignment="Stretch" />
-                        <TextBox Text="{Binding Text}"
-                                 PlaceholderText="{Binding Placeholder}"
-                                 HorizontalAlignment="Stretch" />
-                    </StackPanel>
-                </DataTemplate>
-                <DataTemplate x:DataType="vm:SpacingViewModel">
-                    <Border Height="{Binding Height}"
-                            HorizontalAlignment="Stretch" />
-                </DataTemplate>
-            </ItemsControl.DataTemplates>
-        </ItemsControl>
+    <Grid RowDefinitions="Auto,*">
+        <Border Grid.Row="0"
+                Height="{StaticResource PanelHeaderHeightDefault}"
+                Padding="8,0"
+                BorderThickness="0,0,0,1"
+                BorderBrush="{StaticResource BorderColorDefault}">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{x:Static res:Strings.PreviewPanel_Title}"
+                           VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            VerticalAlignment="Center">
+                    <Button>
+                        <LucideIcon Kind="AppWindow" />
+                    </Button>
+
+                    <Button>
+                        <LucideIcon Kind="Play" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="25*,50*,25*">
+            <ItemsControl Grid.Column="1"
+                          VerticalAlignment="Center"
+                          ItemsSource="{Binding Components}">
+                <ItemsControl.DataTemplates>
+                    <DataTemplate x:DataType="vm:TextBlockViewModel">
+                        <TextBlock Text="{Binding Text}"
+                                   FontSize="{Binding FontSize}"
+                                   TextAlignment="{Binding TextAlignment}"
+                                   FontWeight="{Binding FontWeight}"
+                                   HorizontalAlignment="Stretch">
+                            <TextBlock.Foreground>
+                                <SolidColorBrush Color="{Binding Color}" />
+                            </TextBlock.Foreground>
+                        </TextBlock>
+                    </DataTemplate>
+                    <DataTemplate x:DataType="vm:DateSelectorViewModel">
+                        <StackPanel Spacing="4"
+                                    HorizontalAlignment="Stretch">
+                            <TextBlock Text="{Binding Label}"
+                                       HorizontalAlignment="Stretch" />
+                            <CalendarDatePicker SelectedDate="{Binding SelectedDate, Mode=TwoWay}"
+                                                HorizontalAlignment="Stretch" />
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate x:DataType="vm:TextInputViewModel">
+                        <StackPanel Spacing="4"
+                                    HorizontalAlignment="Stretch">
+                            <TextBlock Text="{Binding Label}"
+                                       HorizontalAlignment="Stretch" />
+                            <TextBox Text="{Binding Text}"
+                                     PlaceholderText="{Binding Placeholder}"
+                                     HorizontalAlignment="Stretch" />
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate x:DataType="vm:SpacingViewModel">
+                        <Border Height="{Binding Height}"
+                                HorizontalAlignment="Stretch" />
+                    </DataTemplate>
+                </ItemsControl.DataTemplates>
+            </ItemsControl>
+        </Grid>
     </Grid>
 
 </UserControl>

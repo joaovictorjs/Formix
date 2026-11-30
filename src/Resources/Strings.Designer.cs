@@ -232,6 +232,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Preview.
+        /// </summary>
+        public static string PreviewPanel_Title {
+            get {
+                return ResourceManager.GetString("PreviewPanel_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Spacing.
         /// </summary>
         public static string Spacing_DefaultName {

@@ -155,6 +155,9 @@
 	<data name="Placeholder_Label">
 		<value>Placeholder</value>
 	</data>
+	<data name="PreviewPanel_Title">
+		<value>Pré-visualização</value>
+	</data>
 	<data name="Spacing_DefaultName">
 		<value>Espaçamento</value>
 	</data>
