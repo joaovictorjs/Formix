@@ -7,8 +7,7 @@
         x:Class="Formix.Views.FormRunnerWindow"
         x:DataType="vm:FormRunnerViewModel"
         Title="{Binding WindowConfiguration.Title}"
-        Width="{Binding WindowConfiguration.Width}"
-        Height="{Binding WindowConfiguration.Height}"
+        SizeToContent="WidthAndHeight"
         CanResize="{Binding WindowConfiguration.Resizable}">
 
     <Design.DataContext>

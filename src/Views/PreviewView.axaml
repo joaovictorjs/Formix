@@ -48,24 +48,6 @@
                             </StackPanel>
 
                             <StackPanel Spacing="4">
-                                <TextBlock Text="{x:Static res:Strings.WindowDimensions_Label}" />
-                                <Grid ColumnDefinitions="*,*"
-                                      ColumnSpacing="8">
-                                    <NumericUpDown Minimum="0"
-                                                   Increment="1"
-                                                   Value="{Binding WindowConfiguration.Width, Mode=TwoWay}"
-                                                   PlaceholderText="{x:Static res:Strings.WindowWidth_Label}"
-                                                   HorizontalAlignment="Stretch" />
-                                    <NumericUpDown Grid.Column="1"
-                                                   Minimum="0"
-                                                   Increment="1"
-                                                   Value="{Binding WindowConfiguration.Height, Mode=TwoWay}"
-                                                   PlaceholderText="{x:Static res:Strings.WindowHeight_Label}"
-                                                   HorizontalAlignment="Stretch" />
-                                </Grid>
-                            </StackPanel>
-
-                            <StackPanel Spacing="4">
                                 <TextBlock Text="{x:Static res:Strings.WindowMargins_Label}" />
                                 <Grid ColumnDefinitions="*,*"
                                       RowDefinitions="Auto,Auto"

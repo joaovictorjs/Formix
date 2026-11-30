@@ -200,12 +200,6 @@
 	<data name="Text_Label">
 		<value>Texto</value>
 	</data>
-	<data name="WindowDimensions_Label">
-		<value>Dimensões da janela</value>
-	</data>
-	<data name="WindowHeight_Label">
-		<value>Altura</value>
-	</data>
 	<data name="WindowMargins_Label">
 		<value>Margens</value>
 	</data>
@@ -214,8 +208,5 @@
 	</data>
 	<data name="WindowTitle_Label">
 		<value>Título da janela</value>
-	</data>
-	<data name="WindowWidth_Label">
-		<value>Largura</value>
 	</data>
 </root>

@@ -367,24 +367,6 @@ namespace Formix.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Window dimensions.
-        /// </summary>
-        public static string WindowDimensions_Label {
-            get {
-                return ResourceManager.GetString("WindowDimensions_Label", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Height.
-        /// </summary>
-        public static string WindowHeight_Label {
-            get {
-                return ResourceManager.GetString("WindowHeight_Label", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Margins.
         /// </summary>
         public static string WindowMargins_Label {
@@ -408,15 +390,6 @@ namespace Formix.Resources {
         public static string WindowTitle_Label {
             get {
                 return ResourceManager.GetString("WindowTitle_Label", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Width.
-        /// </summary>
-        public static string WindowWidth_Label {
-            get {
-                return ResourceManager.GetString("WindowWidth_Label", resourceCulture);
             }
         }
     }

@@ -8,12 +8,6 @@ public partial class WindowConfigurationViewModel : ViewModelBase
     public partial string Title { get; set; } = "Formix";
 
     [ObservableProperty]
-    public partial double Width { get; set; } = 600;
-
-    [ObservableProperty]
-    public partial double Height { get; set; } = 600;
-
-    [ObservableProperty]
     public partial double LeftMargin { get; set; } = 32;
 
     [ObservableProperty]
