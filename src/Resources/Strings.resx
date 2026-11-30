@@ -152,8 +152,23 @@
 	<data name="Label_Label">
 		<value>Label</value>
 	</data>
+	<data name="MarginBottom_Label">
+		<value>Bottom</value>
+	</data>
+	<data name="MarginLeft_Label">
+		<value>Left</value>
+	</data>
+	<data name="MarginRight_Label">
+		<value>Right</value>
+	</data>
+	<data name="MarginTop_Label">
+		<value>Top</value>
+	</data>
 	<data name="Placeholder_Label">
 		<value>Placeholder</value>
+	</data>
+	<data name="PreviewPanel_Title">
+		<value>Preview</value>
 	</data>
 	<data name="Spacing_DefaultName">
 		<value>Spacing</value>
@@ -184,5 +199,23 @@
 	</data>
 	<data name="Text_Label">
 		<value>Text</value>
+	</data>
+	<data name="WindowDimensions_Label">
+		<value>Window dimensions</value>
+	</data>
+	<data name="WindowHeight_Label">
+		<value>Height</value>
+	</data>
+	<data name="WindowMargins_Label">
+		<value>Margins</value>
+	</data>
+	<data name="WindowResizable_Label">
+		<value>Resizable</value>
+	</data>
+	<data name="WindowTitle_Label">
+		<value>Window title</value>
+	</data>
+	<data name="WindowWidth_Label">
+		<value>Width</value>
 	</data>
 </root>
