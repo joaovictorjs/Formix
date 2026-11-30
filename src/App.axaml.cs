@@ -37,6 +37,7 @@ public partial class App : Application
     private static void ConfigureServices(IServiceCollection services)
     {
         services.AddTransient<MainWindow>();
+        services.AddTransient<FormRunnerWindow>();
         services.AddTransient<MainViewModel>();
     }
 }
