@@ -188,10 +188,22 @@
 	<data name="Text_Label">
 		<value>Texto</value>
 	</data>
+	<data name="WindowAutoHeight_Label">
+		<value>Ajustar altura automaticamente</value>
+	</data>
+	<data name="WindowAutoWidth_Label">
+		<value>Ajustar largura automaticamente</value>
+	</data>
+	<data name="WindowHeight_Label">
+		<value>Altura</value>
+	</data>
 	<data name="WindowResizable_Label">
 		<value>Redimensionável</value>
 	</data>
 	<data name="WindowTitle_Label">
 		<value>Título da janela</value>
+	</data>
+	<data name="WindowWidth_Label">
+		<value>Largura</value>
 	</data>
 </root>

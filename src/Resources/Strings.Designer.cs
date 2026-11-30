@@ -331,6 +331,33 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Adjust height automatically.
+        /// </summary>
+        public static string WindowAutoHeight_Label {
+            get {
+                return ResourceManager.GetString("WindowAutoHeight_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adjust width automatically.
+        /// </summary>
+        public static string WindowAutoWidth_Label {
+            get {
+                return ResourceManager.GetString("WindowAutoWidth_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Height.
+        /// </summary>
+        public static string WindowHeight_Label {
+            get {
+                return ResourceManager.GetString("WindowHeight_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Resizable.
         /// </summary>
         public static string WindowResizable_Label {
@@ -345,6 +372,15 @@ namespace Formix.Resources {
         public static string WindowTitle_Label {
             get {
                 return ResourceManager.GetString("WindowTitle_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Width.
+        /// </summary>
+        public static string WindowWidth_Label {
+            get {
+                return ResourceManager.GetString("WindowWidth_Label", resourceCulture);
             }
         }
     }

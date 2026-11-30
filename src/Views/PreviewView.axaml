@@ -47,6 +47,26 @@
                                 <TextBox Text="{Binding WindowConfiguration.Title, Mode=TwoWay}" />
                             </StackPanel>
 
+                            <StackPanel Spacing="4">
+                                <CheckBox Content="{x:Static res:Strings.WindowAutoWidth_Label}"
+                                          IsChecked="{Binding WindowConfiguration.AutoWidth, Mode=TwoWay}" />
+                                <NumericUpDown Minimum="0"
+                                               Increment="1"
+                                               Value="{Binding WindowConfiguration.Width, Mode=TwoWay}"
+                                               IsEnabled="{Binding !WindowConfiguration.AutoWidth}"
+                                               PlaceholderText="{x:Static res:Strings.WindowWidth_Label}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+                                <CheckBox Content="{x:Static res:Strings.WindowAutoHeight_Label}"
+                                          IsChecked="{Binding WindowConfiguration.AutoHeight, Mode=TwoWay}" />
+                                <NumericUpDown Minimum="0"
+                                               Increment="1"
+                                               Value="{Binding WindowConfiguration.Height, Mode=TwoWay}"
+                                               IsEnabled="{Binding !WindowConfiguration.AutoHeight}"
+                                               PlaceholderText="{x:Static res:Strings.WindowHeight_Label}" />
+                            </StackPanel>
+
                             <CheckBox Content="{x:Static res:Strings.WindowResizable_Label}"
                                       IsChecked="{Binding WindowConfiguration.Resizable, Mode=TwoWay}" />
                         </StackPanel>
