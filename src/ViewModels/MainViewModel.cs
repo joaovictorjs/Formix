@@ -11,6 +11,8 @@ public partial class MainViewModel : ViewModelBase
 
     public ObservableCollection<NodeViewModel> Components { get; } = [];
 
+    public WindowConfigurationViewModel WindowConfiguration { get; } = new();
+
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(RemoveComponentCommand))]
     public partial NodeViewModel? SelectedComponent { get; set; }

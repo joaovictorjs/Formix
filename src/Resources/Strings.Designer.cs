@@ -223,6 +223,42 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bottom.
+        /// </summary>
+        public static string MarginBottom_Label {
+            get {
+                return ResourceManager.GetString("MarginBottom_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Left.
+        /// </summary>
+        public static string MarginLeft_Label {
+            get {
+                return ResourceManager.GetString("MarginLeft_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Right.
+        /// </summary>
+        public static string MarginRight_Label {
+            get {
+                return ResourceManager.GetString("MarginRight_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Top.
+        /// </summary>
+        public static string MarginTop_Label {
+            get {
+                return ResourceManager.GetString("MarginTop_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Placeholder.
         /// </summary>
         public static string Placeholder_Label {
@@ -327,6 +363,60 @@ namespace Formix.Resources {
         public static string Text_Label {
             get {
                 return ResourceManager.GetString("Text_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Window dimensions.
+        /// </summary>
+        public static string WindowDimensions_Label {
+            get {
+                return ResourceManager.GetString("WindowDimensions_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Height.
+        /// </summary>
+        public static string WindowHeight_Label {
+            get {
+                return ResourceManager.GetString("WindowHeight_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Margins.
+        /// </summary>
+        public static string WindowMargins_Label {
+            get {
+                return ResourceManager.GetString("WindowMargins_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resizable.
+        /// </summary>
+        public static string WindowResizable_Label {
+            get {
+                return ResourceManager.GetString("WindowResizable_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Window title.
+        /// </summary>
+        public static string WindowTitle_Label {
+            get {
+                return ResourceManager.GetString("WindowTitle_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Width.
+        /// </summary>
+        public static string WindowWidth_Label {
+            get {
+                return ResourceManager.GetString("WindowWidth_Label", resourceCulture);
             }
         }
     }

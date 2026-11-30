@@ -21,7 +21,8 @@
                             Orientation="Horizontal"
                             Spacing="8"
                             VerticalAlignment="Center">
-                    <Button>
+                    <Button x:Name="WindowConfigurationButton"
+                            Click="OnWindowConfigurationButtonClick">
                         <LucideIcon Kind="AppWindow" />
                     </Button>
 
@@ -29,6 +30,79 @@
                         <LucideIcon Kind="Play" />
                     </Button>
                 </StackPanel>
+
+                <Popup x:Name="WindowConfigurationPopup"
+                       PlacementTarget="{Binding #WindowConfigurationButton}"
+                       Placement="Bottom"
+                       IsLightDismissEnabled="True">
+                    <Border Width="320"
+                            Padding="12"
+                            CornerRadius="4"
+                            BorderThickness="1"
+                            BorderBrush="{DynamicResource MenuFlyoutPresenterBorderBrush}"
+                            Background="{DynamicResource MenuFlyoutPresenterBackground}">
+                        <StackPanel Spacing="12">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{x:Static res:Strings.WindowTitle_Label}" />
+                                <TextBox Text="{Binding WindowConfiguration.Title, Mode=TwoWay}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{x:Static res:Strings.WindowDimensions_Label}" />
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="8">
+                                    <NumericUpDown Minimum="0"
+                                                   Increment="1"
+                                                   Value="{Binding WindowConfiguration.Width, Mode=TwoWay}"
+                                                   PlaceholderText="{x:Static res:Strings.WindowWidth_Label}"
+                                                   HorizontalAlignment="Stretch" />
+                                    <NumericUpDown Grid.Column="1"
+                                                   Minimum="0"
+                                                   Increment="1"
+                                                   Value="{Binding WindowConfiguration.Height, Mode=TwoWay}"
+                                                   PlaceholderText="{x:Static res:Strings.WindowHeight_Label}"
+                                                   HorizontalAlignment="Stretch" />
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{x:Static res:Strings.WindowMargins_Label}" />
+                                <Grid ColumnDefinitions="*,*"
+                                      RowDefinitions="Auto,Auto"
+                                      ColumnSpacing="8"
+                                      RowSpacing="4">
+                                    <NumericUpDown Minimum="0"
+                                                   Increment="1"
+                                                   Value="{Binding WindowConfiguration.LeftMargin, Mode=TwoWay}"
+                                                   PlaceholderText="{x:Static res:Strings.MarginLeft_Label}"
+                                                   HorizontalAlignment="Stretch" />
+                                    <NumericUpDown Grid.Column="1"
+                                                   Minimum="0"
+                                                   Increment="1"
+                                                   Value="{Binding WindowConfiguration.RightMargin, Mode=TwoWay}"
+                                                   PlaceholderText="{x:Static res:Strings.MarginRight_Label}"
+                                                   HorizontalAlignment="Stretch" />
+                                    <NumericUpDown Grid.Row="1"
+                                                   Minimum="0"
+                                                   Increment="1"
+                                                   Value="{Binding WindowConfiguration.TopMargin, Mode=TwoWay}"
+                                                   PlaceholderText="{x:Static res:Strings.MarginTop_Label}"
+                                                   HorizontalAlignment="Stretch" />
+                                    <NumericUpDown Grid.Row="1"
+                                                   Grid.Column="1"
+                                                   Minimum="0"
+                                                   Increment="1"
+                                                   Value="{Binding WindowConfiguration.BottomMargin, Mode=TwoWay}"
+                                                   PlaceholderText="{x:Static res:Strings.MarginBottom_Label}"
+                                                   HorizontalAlignment="Stretch" />
+                                </Grid>
+                            </StackPanel>
+
+                            <CheckBox Content="{x:Static res:Strings.WindowResizable_Label}"
+                                      IsChecked="{Binding WindowConfiguration.Resizable, Mode=TwoWay}" />
+                        </StackPanel>
+                    </Border>
+                </Popup>
             </Grid>
         </Border>
 
