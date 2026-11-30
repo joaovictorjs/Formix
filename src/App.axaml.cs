@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Formix.Services;
 using Formix.ViewModels;
 using Formix.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -39,6 +40,7 @@ public partial class App : Application
         services.AddTransient<MainWindow>();
         services.AddTransient<FormRunnerWindow>();
         services.AddTransient<FormRunnerViewModel>();
+        services.AddTransient<IFormRunnerService, FormRunnerService>();
         services.AddTransient<MainViewModel>();
     }
 }
