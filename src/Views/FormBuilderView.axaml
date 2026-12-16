@@ -9,7 +9,8 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="320" MinWidth="260" />
-            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" MinWidth="520" />
+            <ColumnDefinition Width="320" MinWidth="260" />
         </Grid.ColumnDefinitions>
 
         <views:ComponentListPanelView Grid.Column="0" />
@@ -19,6 +20,16 @@
                       ResizeDirection="Columns"
                       Width="6"
                       Margin="0,0,-3,0" />
+
+        <views:PreviewPanelView Grid.Column="1" />
+
+        <views:RightPanelView Grid.Column="2" />
+
+        <GridSplitter Grid.Column="2"
+                      HorizontalAlignment="Left"
+                      ResizeDirection="Columns"
+                      Width="6"
+                      Margin="-3,0,0,0" />
     </Grid>
 
 </UserControl>
