@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "dependency-injection": {
+      "commit": "8a45240877e59bba6420a6d03992f5893d52ccfd",
+      "computedHash": "796f432a150848f7e43cf0b5500c886ae46735fca7736b8322fe3cb7c4dbf949",
+      "skillPath": "skills/dependency-injection/SKILL.md",
+      "source": "codewithmukesh/dotnet-agent-kit",
+      "sourceType": "github"
+    },
+    "desktop-mvvm": {
+      "commit": "8a45240877e59bba6420a6d03992f5893d52ccfd",
+      "computedHash": "689431719b83af1403843afa6bdcc0aef2b6c9325e699f887dc461dbfe0747b5",
+      "skillPath": "skills/desktop-mvvm/SKILL.md",
+      "source": "codewithmukesh/dotnet-agent-kit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
