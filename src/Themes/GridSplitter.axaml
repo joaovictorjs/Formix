@@ -1,0 +1,13 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <SolidColorBrush x:Key="GridSplitterAccentBrush"
+                         Color="{DynamicResource SystemAccentColor}"
+                         Opacity="0.25" />
+    </Styles.Resources>
+
+    <Style Selector="GridSplitter:focus-visible, GridSplitter:pointerover, GridSplitter:pressed">
+        <Setter Property="Background" Value="{StaticResource GridSplitterAccentBrush}" />
+    </Style>
+</Styles>
+
