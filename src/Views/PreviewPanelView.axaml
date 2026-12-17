@@ -1,9 +1,23 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:paz="using:Avalonia.Controls.PanAndZoom"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="450"
              x:Class="Formix.Views.PreviewPanelView">
+
+    <paz:ZoomBorder Name="ZoomBorder"
+                    Stretch="None"
+                    ZoomSpeed="1.2"
+                    MinZoomX="0.2"
+                    MaxZoomX="5"
+                    MinZoomY="0.2"
+                    MaxZoomY="5"
+                    PanButton="Left"
+                    Background="Transparent"
+                    ClipToBounds="True"
+                    Focusable="False">
+    </paz:ZoomBorder>
 
 </UserControl>
 
