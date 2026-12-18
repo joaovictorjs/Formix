@@ -59,5 +59,59 @@ namespace Formix.Resources {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checkbox.
+        /// </summary>
+        public static string CommandBar_Checkbox {
+            get {
+                return ResourceManager.GetString("CommandBar_Checkbox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Combobox.
+        /// </summary>
+        public static string CommandBar_ComboBox {
+            get {
+                return ResourceManager.GetString("CommandBar_ComboBox", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Date Input.
+        /// </summary>
+        public static string CommandBar_DateInput {
+            get {
+                return ResourceManager.GetString("CommandBar_DateInput", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group.
+        /// </summary>
+        public static string CommandBar_Group {
+            get {
+                return ResourceManager.GetString("CommandBar_Group", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text.
+        /// </summary>
+        public static string CommandBar_Text {
+            get {
+                return ResourceManager.GetString("CommandBar_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text Input.
+        /// </summary>
+        public static string CommandBar_TextInput {
+            get {
+                return ResourceManager.GetString("CommandBar_TextInput", resourceCulture);
+            }
+        }
     }
 }

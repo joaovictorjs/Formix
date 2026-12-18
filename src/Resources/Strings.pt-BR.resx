@@ -98,4 +98,22 @@
 	<resheader name="writer">
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
+	<data name="CommandBar_Text" xml:space="preserve">
+		<value>Texto</value>
+	</data>
+	<data name="CommandBar_TextInput" xml:space="preserve">
+		<value>Input de texto</value>
+	</data>
+	<data name="CommandBar_DateInput" xml:space="preserve">
+		<value>Input de data</value>
+	</data>
+	<data name="CommandBar_ComboBox" xml:space="preserve">
+		<value>Lista suspensa</value>
+	</data>
+	<data name="CommandBar_Checkbox" xml:space="preserve">
+		<value>Caixa de seleção</value>
+	</data>
+	<data name="CommandBar_Group" xml:space="preserve">
+		<value>Grupo</value>
+	</data>
 </root>

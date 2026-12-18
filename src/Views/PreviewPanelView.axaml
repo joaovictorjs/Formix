@@ -3,21 +3,72 @@
              xmlns:paz="using:Avalonia.Controls.PanAndZoom"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
+             xmlns:res="using:Formix.Resources"
              mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="450"
              x:Class="Formix.Views.PreviewPanelView">
 
-    <paz:ZoomBorder Name="ZoomBorder"
-                    Stretch="None"
-                    ZoomSpeed="1.2"
-                    MinZoomX="0.2"
-                    MaxZoomX="5"
-                    MinZoomY="0.2"
-                    MaxZoomY="5"
-                    PanButton="Middle"
-                    Background="Transparent"
-                    ClipToBounds="True"
-                    Focusable="False">
-    </paz:ZoomBorder>
+    <Grid>
+        <paz:ZoomBorder Name="ZoomBorder"
+                        Stretch="None"
+                        ZoomSpeed="1.2"
+                        MinZoomX="0.2"
+                        MaxZoomX="5"
+                        MinZoomY="0.2"
+                        MaxZoomY="5"
+                        PanButton="Middle"
+                        Background="Transparent"
+                        ClipToBounds="True"
+                        Focusable="False">
+        </paz:ZoomBorder>
+
+        <Border HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="0,0,0,16"
+                ZIndex="10"
+                Padding="4"
+                CornerRadius="8"
+                BorderThickness="1"
+                Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}"
+                BorderBrush="{DynamicResource ControlElevationBorderBrush}"
+                BoxShadow="{DynamicResource NotificationCardBoxShadows}">
+            <Border.Styles>
+                <Style Selector="Button">
+                    <Setter Property="Padding" Value="8" />
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="BorderThickness" Value="0" />
+                </Style>
+                <Style Selector="Border.separator">
+                    <Setter Property="Width" Value="1" />
+                    <Setter Property="Margin" Value="2,6" />
+                    <Setter Property="Background" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
+                </Style>
+            </Border.Styles>
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Text}">
+                    <iconPacks:PackIconBootstrapIcons Kind="Fonts" />
+                </Button>
+                <Border Classes="separator" />
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_TextInput}">
+                    <iconPacks:PackIconBootstrapIcons Kind="InputCursorText" />
+                </Button>
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_DateInput}">
+                    <iconPacks:PackIconBootstrapIcons Kind="CalendarDate" />
+                </Button>
+                <Border Classes="separator" />
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_ComboBox}">
+                    <iconPacks:PackIconBootstrapIcons Kind="MenuButtonWide" />
+                </Button>
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Checkbox}">
+                    <iconPacks:PackIconBootstrapIcons Kind="CheckSquare" />
+                </Button>
+                <Border Classes="separator" />
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Group}">
+                    <iconPacks:PackIconBootstrapIcons Kind="ViewStacked" />
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
 
 </UserControl>
 

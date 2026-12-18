@@ -6,7 +6,8 @@
 
     <Application.Styles>
         <Fluent2Theme />
-        <StyleInclude Source="/Themes/GridSplitter.axaml" />
         <StyleInclude Source="avares://IconPacks.Avalonia.BootstrapIcons/BootstrapIcons.axaml" />
+        <StyleInclude Source="/Themes/GridSplitter.axaml" />
+        <StyleInclude Source="/Themes/PackIconBootstrapIcons.axaml" />
     </Application.Styles>
 </Application>
