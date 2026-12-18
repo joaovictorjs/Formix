@@ -13,7 +13,7 @@
                     MaxZoomX="5"
                     MinZoomY="0.2"
                     MaxZoomY="5"
-                    PanButton="Left"
+                    PanButton="Middle"
                     Background="Transparent"
                     ClipToBounds="True"
                     Focusable="False">
