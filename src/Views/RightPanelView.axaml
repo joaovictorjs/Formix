@@ -1,12 +1,44 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Formix.ViewModels"
+             xmlns:res="using:Formix.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="450"
-             x:Class="Formix.Views.RightPanelView">
+             x:Class="Formix.Views.RightPanelView"
+             x:DataType="vm:FormBuilderViewModel">
 
     <Border BorderThickness="1,0,0,0"
             BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+        <Grid RowDefinitions="Auto,*">
+            <StackPanel Grid.Row="0"
+                        Orientation="Horizontal"
+                        Spacing="4"
+                        Margin="8">
+                <StackPanel.Styles>
+                    <Style Selector="Button.tab">
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="Padding" Value="10,6" />
+                        <Setter Property="CornerRadius" Value="4" />
+                        <Setter Property="Opacity" Value="0.8" />
+                    </Style>
+                    <Style Selector="Button.tab.selected">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                    </Style>
+                </StackPanel.Styles>
+
+                <Button Classes="tab"
+                        Classes.selected="{Binding !IsWindowTabSelected}"
+                        Command="{Binding SelectPropertiesTabCommand}"
+                        Content="{x:Static res:Strings.RightPanel_Property}" />
+                <Button Classes="tab"
+                        Classes.selected="{Binding IsWindowTabSelected}"
+                        Command="{Binding SelectWindowTabCommand}"
+                        Content="{x:Static res:Strings.RightPanel_Window}" />
+            </StackPanel>
+        </Grid>
     </Border>
 
 </UserControl>

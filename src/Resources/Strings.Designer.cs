@@ -113,5 +113,23 @@ namespace Formix.Resources {
                 return ResourceManager.GetString("CommandBar_TextInput", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Property.
+        /// </summary>
+        public static string RightPanel_Property {
+            get {
+                return ResourceManager.GetString("RightPanel_Property", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Window.
+        /// </summary>
+        public static string RightPanel_Window {
+            get {
+                return ResourceManager.GetString("RightPanel_Window", resourceCulture);
+            }
+        }
     }
 }

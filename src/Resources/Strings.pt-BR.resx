@@ -116,4 +116,10 @@
 	<data name="CommandBar_Group" xml:space="preserve">
 		<value>Grupo</value>
 	</data>
+	<data name="RightPanel_Property" xml:space="preserve">
+		<value>Propriedades</value>
+	</data>
+	<data name="RightPanel_Window" xml:space="preserve">
+		<value>Janela</value>
+	</data>
 </root>
