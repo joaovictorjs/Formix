@@ -35,5 +35,7 @@ public partial class App : Application
     {
         services.AddTransient<MainViewModel>();
         services.AddTransient<MainWindow>();
+        services.AddTransient<FormBuilderViewModel>();
+        services.AddTransient<FormBuilderView>();
     }
 }
