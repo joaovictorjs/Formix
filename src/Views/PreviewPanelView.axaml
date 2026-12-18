@@ -59,6 +59,30 @@
                         Background="Transparent"
                         ClipToBounds="True"
                         Focusable="False">
+            <Border Width="450"
+                    Height="450"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    CornerRadius="8"
+                    BorderThickness="1"
+                    Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+                    BorderBrush="{DynamicResource ControlElevationBorderBrush}"
+                    BoxShadow="{DynamicResource WindowDrawnDecorationsWindowBorderBoxShadow}"
+                    ClipToBounds="True">
+                <Grid RowDefinitions="32,*">
+                    <Border Grid.Row="0"
+                            Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}"
+                            BorderThickness="0,0,0,1"
+                            BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+                        <TextBlock Text="Formix"
+                                   VerticalAlignment="Center"
+                                   Margin="12,0"
+                                   FontSize="12" />
+                    </Border>
+
+                    <Grid Grid.Row="1" />
+                </Grid>
+            </Border>
         </paz:ZoomBorder>
 
         <Border Classes="commandBar"
