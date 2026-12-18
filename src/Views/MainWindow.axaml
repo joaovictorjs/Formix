@@ -15,10 +15,6 @@
         MinHeight="720"
         WindowStartupLocation="CenterScreen">
 
-    <Design.DataContext>
-        <vm:MainViewModel />
-    </Design.DataContext>
-
-    <views:FormBuilderView />
+    <views:FormBuilderView DataContext="{Binding FormBuilderViewModel}" />
 
 </Window>

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Formix.ViewModels;
@@ -12,4 +13,6 @@ public abstract partial class ComponentViewModel : ObservableObject
 
     [ObservableProperty]
     public partial ComponentViewModel? Parent { get; set; }
+
+    public ObservableCollection<ComponentViewModel>? Children { get; protected set; }
 }
