@@ -116,6 +116,18 @@
 	<data name="CommandBar_Group" xml:space="preserve">
 		<value>Group</value>
 	</data>
+	<data name="CommandBar_Run" xml:space="preserve">
+		<value>Run</value>
+	</data>
+	<data name="CommandBar_ZoomIn" xml:space="preserve">
+		<value>Zoom in</value>
+	</data>
+	<data name="CommandBar_ZoomOut" xml:space="preserve">
+		<value>Zoom out</value>
+	</data>
+	<data name="CommandBar_ResetZoom" xml:space="preserve">
+		<value>Reset view</value>
+	</data>
 	<data name="RightPanel_Property" xml:space="preserve">
 		<value>Properties</value>
 	</data>

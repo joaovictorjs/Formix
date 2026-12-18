@@ -97,6 +97,42 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Reset view.
+        /// </summary>
+        public static string CommandBar_ResetZoom {
+            get {
+                return ResourceManager.GetString("CommandBar_ResetZoom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run.
+        /// </summary>
+        public static string CommandBar_Run {
+            get {
+                return ResourceManager.GetString("CommandBar_Run", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom in.
+        /// </summary>
+        public static string CommandBar_ZoomIn {
+            get {
+                return ResourceManager.GetString("CommandBar_ZoomIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom out.
+        /// </summary>
+        public static string CommandBar_ZoomOut {
+            get {
+                return ResourceManager.GetString("CommandBar_ZoomOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Text.
         /// </summary>
         public static string CommandBar_Text {
