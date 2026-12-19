@@ -1,11 +1,16 @@
 using Avalonia;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Formix.Resources;
 
 namespace Formix.ViewModels;
 
 public partial class TextComponentViewModel : ComponentViewModel
 {
+    public TextComponentViewModel()
+    {
+        Name = Strings.CommandBar_Text;
+    }
     [ObservableProperty]
     public partial double FontSize { get; set; } = 14;
 

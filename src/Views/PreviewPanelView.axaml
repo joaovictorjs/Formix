@@ -113,7 +113,8 @@
                 VerticalAlignment="Bottom"
                 Margin="0,0,0,16">
             <StackPanel Orientation="Horizontal" Spacing="4">
-                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Text}">
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Text}"
+                        Command="{Binding AddTextCommand}">
                     <iconPacks:PackIconBootstrapIcons Kind="Fonts" />
                 </Button>
                 <Border Classes="separator" />

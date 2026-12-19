@@ -25,4 +25,7 @@ public partial class FormBuilderViewModel(
 
     [RelayCommand]
     private Task RunAsync() => runnerWindowService.ShowDialog(WindowProps);
+
+    [RelayCommand]
+    private void AddText() => Components.Add(new TextComponentViewModel());
 }

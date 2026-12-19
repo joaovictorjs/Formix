@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Formix.ViewModels"
+             xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="260" d:DesignHeight="450"
@@ -10,7 +11,22 @@
     <Border BorderThickness="0,0,1,0"
             BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
         <TreeView ItemsSource="{Binding Components}">
+            <TreeView.Styles>
+                <Style Selector="iconPacks|PackIconBootstrapIcons">
+                    <Setter Property="Width" Value="12" />
+                    <Setter Property="Height" Value="12" />
+                </Style>
+            </TreeView.Styles>
             <TreeView.DataTemplates>
+                <TreeDataTemplate DataType="vm:TextComponentViewModel"
+                                  ItemsSource="{Binding Children}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <iconPacks:PackIconBootstrapIcons Kind="Fonts"
+                                                          VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Name}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </TreeDataTemplate>
                 <TreeDataTemplate DataType="vm:ComponentViewModel"
                                   ItemsSource="{Binding Children}">
                     <TextBlock Text="{Binding Name}" />
