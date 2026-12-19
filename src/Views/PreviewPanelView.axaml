@@ -88,7 +88,8 @@
                 VerticalAlignment="Top"
                 Margin="0,16,16,0">
             <StackPanel Orientation="Horizontal" Spacing="4">
-                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Run}">
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Run}"
+                        Command="{Binding RunCommand}">
                     <iconPacks:PackIconBootstrapIcons Kind="Play" />
                 </Button>
                 <Border Classes="separator" />

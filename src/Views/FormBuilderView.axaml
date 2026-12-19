@@ -12,6 +12,7 @@
         <vm:FormBuilderViewModel>
             <x:Arguments>
                 <vm:WindowPropsViewModel />
+                <x:Null />
             </x:Arguments>
         </vm:FormBuilderViewModel>
     </Design.DataContext>

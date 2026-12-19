@@ -1,10 +1,14 @@
 using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Formix.Services;
 
 namespace Formix.ViewModels;
 
-public partial class FormBuilderViewModel(WindowPropsViewModel windowProps) : ObservableObject
+public partial class FormBuilderViewModel(
+    WindowPropsViewModel windowProps,
+    IRunnerWindowService runnerWindowService) : ObservableObject
 {
     public ObservableCollection<ComponentViewModel> Components { get; } = [];
 
@@ -18,4 +22,7 @@ public partial class FormBuilderViewModel(WindowPropsViewModel windowProps) : Ob
 
     [RelayCommand]
     private void SelectWindowTab() => IsWindowTabSelected = true;
+
+    [RelayCommand]
+    private Task RunAsync() => runnerWindowService.ShowDialog(WindowProps);
 }
