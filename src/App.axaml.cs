@@ -38,6 +38,7 @@ public partial class App : Application
         services.AddTransient<MainWindow>();
         services.AddTransient<RunnerViewModel>();
         services.AddTransient<RunnerWindow>();
+        services.AddSingleton<IApplicationService, ApplicationService>();
         services.AddSingleton<IRunnerWindowService, RunnerWindowService>();
         services.AddTransient<WindowPropsViewModel>();
         services.AddTransient<FormBuilderViewModel>();

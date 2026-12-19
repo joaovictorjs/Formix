@@ -1,21 +1,22 @@
 using System;
 using System.Threading.Tasks;
-using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
 using Formix.ViewModels;
 using Formix.Views;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Formix.Services;
 
-public sealed class RunnerWindowService(IServiceProvider serviceProvider) : IRunnerWindowService
+public sealed class RunnerWindowService(
+    IServiceProvider serviceProvider,
+    IApplicationService applicationService) : IRunnerWindowService
 {
     public Task ShowDialog(WindowPropsViewModel windowProps)
     {
         var viewModel = ActivatorUtilities.CreateInstance<RunnerViewModel>(serviceProvider, windowProps);
         var window = ActivatorUtilities.CreateInstance<RunnerWindow>(serviceProvider, viewModel);
 
-        if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow: { } owner })
+        if (applicationService.IsClassicDesktopStyleApplicationLifetime(out var desktop)
+            && desktop.MainWindow is { } owner)
         {
             return window.ShowDialog(owner);
         }
