@@ -151,6 +151,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Remove.
+        /// </summary>
+        public static string ComponentList_Remove {
+            get {
+                return ResourceManager.GetString("ComponentList_Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Property.
         /// </summary>
         public static string RightPanel_Property {

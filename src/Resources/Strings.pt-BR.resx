@@ -128,6 +128,9 @@
 	<data name="CommandBar_ResetZoom" xml:space="preserve">
 		<value>Centralizar</value>
 	</data>
+	<data name="ComponentList_Remove" xml:space="preserve">
+		<value>Remover</value>
+	</data>
 	<data name="RightPanel_Property" xml:space="preserve">
 		<value>Propriedades</value>
 	</data>

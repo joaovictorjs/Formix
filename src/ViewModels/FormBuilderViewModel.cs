@@ -28,4 +28,17 @@ public partial class FormBuilderViewModel(
 
     [RelayCommand]
     private void AddText() => Components.Add(new TextComponentViewModel());
+
+    [RelayCommand]
+    private void RemoveComponent(ComponentViewModel component)
+    {
+        if (component.Parent?.Children is { } parentChildren)
+        {
+            parentChildren.Remove(component);
+        }
+        else
+        {
+            Components.Remove(component);
+        }
+    }
 }
