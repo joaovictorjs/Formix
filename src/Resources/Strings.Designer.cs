@@ -167,5 +167,68 @@ namespace Formix.Resources {
                 return ResourceManager.GetString("RightPanel_Window", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dimensions.
+        /// </summary>
+        public static string RightPanel_Window_Dimensions {
+            get {
+                return ResourceManager.GetString("RightPanel_Window_Dimensions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Height.
+        /// </summary>
+        public static string RightPanel_Window_Height {
+            get {
+                return ResourceManager.GetString("RightPanel_Window_Height", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to H.
+        /// </summary>
+        public static string RightPanel_Window_HeightPrefix {
+            get {
+                return ResourceManager.GetString("RightPanel_Window_HeightPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resizable.
+        /// </summary>
+        public static string RightPanel_Window_Resizable {
+            get {
+                return ResourceManager.GetString("RightPanel_Window_Resizable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Title.
+        /// </summary>
+        public static string RightPanel_Window_Title {
+            get {
+                return ResourceManager.GetString("RightPanel_Window_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Width.
+        /// </summary>
+        public static string RightPanel_Window_Width {
+            get {
+                return ResourceManager.GetString("RightPanel_Window_Width", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to W.
+        /// </summary>
+        public static string RightPanel_Window_WidthPrefix {
+            get {
+                return ResourceManager.GetString("RightPanel_Window_WidthPrefix", resourceCulture);
+            }
+        }
     }
 }

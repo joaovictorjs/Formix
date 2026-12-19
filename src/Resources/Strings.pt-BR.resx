@@ -134,4 +134,25 @@
 	<data name="RightPanel_Window" xml:space="preserve">
 		<value>Janela</value>
 	</data>
+	<data name="RightPanel_Window_Title" xml:space="preserve">
+		<value>Título</value>
+	</data>
+	<data name="RightPanel_Window_Dimensions" xml:space="preserve">
+		<value>Dimensões</value>
+	</data>
+	<data name="RightPanel_Window_Width" xml:space="preserve">
+		<value>Largura</value>
+	</data>
+	<data name="RightPanel_Window_WidthPrefix" xml:space="preserve">
+		<value>L</value>
+	</data>
+	<data name="RightPanel_Window_Height" xml:space="preserve">
+		<value>Altura</value>
+	</data>
+	<data name="RightPanel_Window_HeightPrefix" xml:space="preserve">
+		<value>A</value>
+	</data>
+	<data name="RightPanel_Window_Resizable" xml:space="preserve">
+		<value>Redimensionável</value>
+	</data>
 </root>

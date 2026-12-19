@@ -38,6 +38,65 @@
                         Command="{Binding SelectWindowTabCommand}"
                         Content="{x:Static res:Strings.RightPanel_Window}" />
             </StackPanel>
+
+            <ScrollViewer Grid.Row="1"
+                          IsVisible="{Binding IsWindowTabSelected}">
+                <StackPanel Margin="12,8,12,12"
+                            Spacing="16">
+                    <StackPanel.Styles>
+                        <Style Selector="TextBlock.label">
+                            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                            <Setter Property="FontSize" Value="12" />
+                        </Style>
+                        <Style Selector="TextBlock.inputPrefix">
+                            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                            <Setter Property="FontSize" Value="12" />
+                            <Setter Property="VerticalAlignment" Value="Center" />
+                            <Setter Property="Margin" Value="10,0,0,0" />
+                        </Style>
+                    </StackPanel.Styles>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="label"
+                                   Text="{x:Static res:Strings.RightPanel_Window_Title}" />
+                        <TextBox />
+                    </StackPanel>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="label"
+                                   Text="{x:Static res:Strings.RightPanel_Window_Dimensions}" />
+                        <Grid ColumnDefinitions="*,*"
+                              ColumnSpacing="8">
+                            <NumericUpDown Grid.Column="0"
+                                           MinWidth="0"
+                                           ShowButtonSpinner="False"
+                                           Minimum="0"
+                                           FormatString="0"
+                                           PlaceholderText="{x:Static res:Strings.RightPanel_Window_Width}"
+                                           ToolTip.Tip="{x:Static res:Strings.RightPanel_Window_Width}">
+                                <NumericUpDown.InnerLeftContent>
+                                    <TextBlock Classes="inputPrefix"
+                                               Text="{x:Static res:Strings.RightPanel_Window_WidthPrefix}" />
+                                </NumericUpDown.InnerLeftContent>
+                            </NumericUpDown>
+                            <NumericUpDown Grid.Column="1"
+                                           MinWidth="0"
+                                           ShowButtonSpinner="False"
+                                           Minimum="0"
+                                           FormatString="0"
+                                           PlaceholderText="{x:Static res:Strings.RightPanel_Window_Height}"
+                                           ToolTip.Tip="{x:Static res:Strings.RightPanel_Window_Height}">
+                                <NumericUpDown.InnerLeftContent>
+                                    <TextBlock Classes="inputPrefix"
+                                               Text="{x:Static res:Strings.RightPanel_Window_HeightPrefix}" />
+                                </NumericUpDown.InnerLeftContent>
+                            </NumericUpDown>
+                        </Grid>
+                        <CheckBox Margin="0,4,0,0"
+                                  Content="{x:Static res:Strings.RightPanel_Window_Resizable}" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
         </Grid>
     </Border>
 
