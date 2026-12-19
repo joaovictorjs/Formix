@@ -48,6 +48,20 @@
                 <Setter Property="Margin" Value="2,6" />
                 <Setter Property="Background" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
             </Style>
+            <Style Selector="Border.commandBar.compact">
+                <Setter Property="Padding" Value="3" />
+                <Setter Property="CornerRadius" Value="6" />
+            </Style>
+            <Style Selector="Border.commandBar.compact Button">
+                <Setter Property="Padding" Value="6" />
+            </Style>
+            <Style Selector="Border.commandBar.compact Border.separator">
+                <Setter Property="Margin" Value="1,4" />
+            </Style>
+            <Style Selector="Border.commandBar.compact iconPacks|PackIconBootstrapIcons">
+                <Setter Property="Width" Value="12" />
+                <Setter Property="Height" Value="12" />
+            </Style>
         </Grid.Styles>
 
         <paz:ZoomBorder Name="ZoomBorder"
@@ -83,11 +97,11 @@
             </Border>
         </paz:ZoomBorder>
 
-        <Border Classes="commandBar"
+        <Border Classes="commandBar compact"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top"
                 Margin="0,16,16,0">
-            <StackPanel Orientation="Horizontal" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="2">
                 <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Run}"
                         Command="{Binding RunCommand}">
                     <iconPacks:PackIconBootstrapIcons Kind="Play" />
