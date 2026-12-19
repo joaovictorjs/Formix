@@ -1,0 +1,43 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:Formix.Controls">
+
+    <ControlTheme x:Key="{x:Type controls:EditableTextBlock}"
+                  TargetType="controls:EditableTextBlock">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Background="{TemplateBinding Background}">
+                    <TextBlock Name="PART_TextBlock"
+                               Text="{TemplateBinding Text}"
+                               FontFamily="{TemplateBinding FontFamily}"
+                               FontSize="{TemplateBinding FontSize}"
+                               FontWeight="{TemplateBinding FontWeight}"
+                               FontStyle="{TemplateBinding FontStyle}"
+                               Foreground="{TemplateBinding Foreground}"
+                               VerticalAlignment="Center" />
+                    <TextBox Name="PART_TextBox"
+                             IsVisible="False"
+                             FontFamily="{TemplateBinding FontFamily}"
+                             FontSize="{TemplateBinding FontSize}"
+                             FontWeight="{TemplateBinding FontWeight}"
+                             FontStyle="{TemplateBinding FontStyle}"
+                             Foreground="{TemplateBinding Foreground}"
+                             Padding="4,2"
+                             MinHeight="0"
+                             VerticalContentAlignment="Center" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:editing /template/ TextBlock#PART_TextBlock">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^:editing /template/ TextBox#PART_TextBox">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>
