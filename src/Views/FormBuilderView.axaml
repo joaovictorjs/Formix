@@ -9,7 +9,11 @@
              x:DataType="vm:FormBuilderViewModel">
 
     <Design.DataContext>
-        <vm:FormBuilderViewModel />
+        <vm:FormBuilderViewModel>
+            <x:Arguments>
+                <vm:WindowPropsViewModel />
+            </x:Arguments>
+        </vm:FormBuilderViewModel>
     </Design.DataContext>
 
     <Grid>

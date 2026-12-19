@@ -59,7 +59,7 @@
                     <StackPanel Spacing="6">
                         <TextBlock Classes="label"
                                    Text="{x:Static res:Strings.RightPanel_Window_Title}" />
-                        <TextBox />
+                        <TextBox Text="{Binding WindowProps.Title}" />
                     </StackPanel>
 
                     <StackPanel Spacing="6">
@@ -72,6 +72,7 @@
                                            ShowButtonSpinner="False"
                                            Minimum="0"
                                            FormatString="0"
+                                           Value="{Binding WindowProps.Width}"
                                            PlaceholderText="{x:Static res:Strings.RightPanel_Window_Width}"
                                            ToolTip.Tip="{x:Static res:Strings.RightPanel_Window_Width}">
                                 <NumericUpDown.InnerLeftContent>
@@ -84,6 +85,7 @@
                                            ShowButtonSpinner="False"
                                            Minimum="0"
                                            FormatString="0"
+                                           Value="{Binding WindowProps.Height}"
                                            PlaceholderText="{x:Static res:Strings.RightPanel_Window_Height}"
                                            ToolTip.Tip="{x:Static res:Strings.RightPanel_Window_Height}">
                                 <NumericUpDown.InnerLeftContent>
@@ -93,6 +95,7 @@
                             </NumericUpDown>
                         </Grid>
                         <CheckBox Margin="0,4,0,0"
+                                  IsChecked="{Binding WindowProps.Resizable}"
                                   Content="{x:Static res:Strings.RightPanel_Window_Resizable}" />
                     </StackPanel>
                 </StackPanel>

@@ -1,12 +1,14 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:paz="using:Avalonia.Controls.PanAndZoom"
+             xmlns:vm="using:Formix.ViewModels"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:res="using:Formix.Resources"
              mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="450"
-             x:Class="Formix.Views.PreviewPanelView">
+             x:Class="Formix.Views.PreviewPanelView"
+             x:DataType="vm:FormBuilderViewModel">
 
     <Grid>
         <Grid.Background>
@@ -59,8 +61,8 @@
                         Background="Transparent"
                         ClipToBounds="True"
                         Focusable="False">
-            <Border Width="450"
-                    Height="450"
+            <Border Width="{Binding WindowProps.Width}"
+                    Height="{Binding WindowProps.Height}"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     CornerRadius="8"
@@ -71,7 +73,7 @@
                     ClipToBounds="True">
                 <Grid RowDefinitions="32,*">
                     <TextBlock Grid.Row="0"
-                               Text="Formix"
+                               Text="{Binding WindowProps.Title}"
                                VerticalAlignment="Center"
                                Margin="12,0"
                                FontSize="12" />

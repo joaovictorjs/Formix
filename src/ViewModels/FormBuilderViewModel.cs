@@ -4,9 +4,11 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace Formix.ViewModels;
 
-public partial class FormBuilderViewModel : ObservableObject
+public partial class FormBuilderViewModel(WindowPropsViewModel windowProps) : ObservableObject
 {
     public ObservableCollection<ComponentViewModel> Components { get; } = [];
+
+    public WindowPropsViewModel WindowProps { get; } = windowProps;
 
     [ObservableProperty]
     public partial bool IsWindowTabSelected { get; set; }
