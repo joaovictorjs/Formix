@@ -5,6 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Formix.Views.RunnerWindow"
-        x:DataType="vm:RunnerViewModel">
+        x:DataType="vm:RunnerViewModel"
+        Title="{Binding WindowProps.Title}"
+        Width="{Binding WindowProps.Width}"
+        Height="{Binding WindowProps.Height}"
+        CanResize="{Binding WindowProps.Resizable}"
+        CanMaximize="{Binding WindowProps.Resizable}">
 
 </Window>
