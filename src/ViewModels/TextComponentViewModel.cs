@@ -1,0 +1,35 @@
+using Avalonia;
+using Avalonia.Media;
+using CommunityToolkit.Mvvm.ComponentModel;
+
+namespace Formix.ViewModels;
+
+public partial class TextComponentViewModel : ComponentViewModel
+{
+    [ObservableProperty]
+    public partial double FontSize { get; set; } = 14;
+
+    [ObservableProperty]
+    public partial TextAlignment Alignment { get; set; } = TextAlignment.Left;
+
+    [ObservableProperty]
+    public partial FontWeight FontWeight { get; set; } = FontWeight.Normal;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Margin))]
+    public partial double MarginLeft { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Margin))]
+    public partial double MarginRight { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Margin))]
+    public partial double MarginTop { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Margin))]
+    public partial double MarginBottom { get; set; }
+
+    public Thickness Margin => new(MarginLeft, MarginTop, MarginRight, MarginBottom);
+}
