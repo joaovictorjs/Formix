@@ -134,6 +134,9 @@
 	<data name="RightPanel_Property" xml:space="preserve">
 		<value>Properties</value>
 	</data>
+	<data name="RightPanel_Property_Text" xml:space="preserve">
+		<value>Text</value>
+	</data>
 	<data name="RightPanel_Window" xml:space="preserve">
 		<value>Window</value>
 	</data>

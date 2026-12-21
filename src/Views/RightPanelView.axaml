@@ -11,6 +11,19 @@
     <Border BorderThickness="1,0,0,0"
             BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
         <Grid RowDefinitions="Auto,*">
+            <Grid.Styles>
+                <Style Selector="TextBlock.label">
+                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <Setter Property="FontSize" Value="12" />
+                </Style>
+                <Style Selector="TextBlock.inputPrefix">
+                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <Setter Property="FontSize" Value="12" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                    <Setter Property="Margin" Value="10,0,0,0" />
+                </Style>
+            </Grid.Styles>
+
             <StackPanel Grid.Row="0"
                         Orientation="Horizontal"
                         Spacing="4"
@@ -40,22 +53,28 @@
             </StackPanel>
 
             <ScrollViewer Grid.Row="1"
+                          IsVisible="{Binding !IsWindowTabSelected}">
+                <ContentControl Content="{Binding SelectedComponent}">
+                    <ContentControl.DataTemplates>
+                        <DataTemplate DataType="vm:TextComponentViewModel">
+                            <StackPanel Margin="12,8,12,12"
+                                        Spacing="16">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Classes="label"
+                                               Text="{x:Static res:Strings.RightPanel_Property_Text}" />
+                                    <TextBox Text="{Binding Text}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </DataTemplate>
+                        <DataTemplate DataType="vm:ComponentViewModel" />
+                    </ContentControl.DataTemplates>
+                </ContentControl>
+            </ScrollViewer>
+
+            <ScrollViewer Grid.Row="1"
                           IsVisible="{Binding IsWindowTabSelected}">
                 <StackPanel Margin="12,8,12,12"
                             Spacing="16">
-                    <StackPanel.Styles>
-                        <Style Selector="TextBlock.label">
-                            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
-                            <Setter Property="FontSize" Value="12" />
-                        </Style>
-                        <Style Selector="TextBlock.inputPrefix">
-                            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
-                            <Setter Property="FontSize" Value="12" />
-                            <Setter Property="VerticalAlignment" Value="Center" />
-                            <Setter Property="Margin" Value="10,0,0,0" />
-                        </Style>
-                    </StackPanel.Styles>
-
                     <StackPanel Spacing="6">
                         <TextBlock Classes="label"
                                    Text="{x:Static res:Strings.RightPanel_Window_Title}" />

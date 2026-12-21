@@ -12,7 +12,8 @@
 
     <Border BorderThickness="0,0,1,0"
             BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
-        <TreeView ItemsSource="{Binding Components}">
+        <TreeView ItemsSource="{Binding Components}"
+                  SelectedItem="{Binding SelectedComponent}">
             <TreeView.Styles>
                 <Style Selector="TreeViewItem /template/ ContentPresenter#PART_HeaderPresenter">
                     <Setter Property="HorizontalAlignment" Value="Stretch" />

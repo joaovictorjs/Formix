@@ -169,6 +169,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Text.
+        /// </summary>
+        public static string RightPanel_Property_Text {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Window.
         /// </summary>
         public static string RightPanel_Window {

@@ -15,6 +15,9 @@ public partial class FormBuilderViewModel(
     public WindowPropsViewModel WindowProps { get; } = windowProps;
 
     [ObservableProperty]
+    public partial ComponentViewModel? SelectedComponent { get; set; }
+
+    [ObservableProperty]
     public partial bool IsWindowTabSelected { get; set; }
 
     [RelayCommand]
@@ -40,5 +43,23 @@ public partial class FormBuilderViewModel(
         {
             Components.Remove(component);
         }
+
+        if (IsSameOrDescendant(SelectedComponent, component))
+        {
+            SelectedComponent = null;
+        }
+    }
+
+    private static bool IsSameOrDescendant(ComponentViewModel? candidate, ComponentViewModel ancestor)
+    {
+        for (var current = candidate; current is not null; current = current.Parent)
+        {
+            if (ReferenceEquals(current, ancestor))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
