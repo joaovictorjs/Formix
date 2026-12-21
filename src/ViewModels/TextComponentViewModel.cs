@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -7,6 +8,19 @@ namespace Formix.ViewModels;
 
 public partial class TextComponentViewModel : ComponentViewModel
 {
+    public static IReadOnlyList<FontWeight> AvailableFontWeights { get; } =
+    [
+        FontWeight.Thin,
+        FontWeight.ExtraLight,
+        FontWeight.Light,
+        FontWeight.Normal,
+        FontWeight.Medium,
+        FontWeight.SemiBold,
+        FontWeight.Bold,
+        FontWeight.ExtraBold,
+        FontWeight.Black
+    ];
+
     public TextComponentViewModel()
     {
         Name = Strings.CommandBar_Text;

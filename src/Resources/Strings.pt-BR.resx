@@ -131,11 +131,65 @@
 	<data name="ComponentList_Remove" xml:space="preserve">
 		<value>Remover</value>
 	</data>
+	<data name="FontWeight_Thin" xml:space="preserve">
+		<value>Fina</value>
+	</data>
+	<data name="FontWeight_ExtraLight" xml:space="preserve">
+		<value>Extraleve</value>
+	</data>
+	<data name="FontWeight_Light" xml:space="preserve">
+		<value>Leve</value>
+	</data>
+	<data name="FontWeight_SemiLight" xml:space="preserve">
+		<value>Semileve</value>
+	</data>
+	<data name="FontWeight_Normal" xml:space="preserve">
+		<value>Normal</value>
+	</data>
+	<data name="FontWeight_Medium" xml:space="preserve">
+		<value>Média</value>
+	</data>
+	<data name="FontWeight_SemiBold" xml:space="preserve">
+		<value>Seminegrito</value>
+	</data>
+	<data name="FontWeight_Bold" xml:space="preserve">
+		<value>Negrito</value>
+	</data>
+	<data name="FontWeight_ExtraBold" xml:space="preserve">
+		<value>Extranegrito</value>
+	</data>
+	<data name="FontWeight_Black" xml:space="preserve">
+		<value>Pesada</value>
+	</data>
+	<data name="FontWeight_ExtraBlack" xml:space="preserve">
+		<value>Extrapesada</value>
+	</data>
 	<data name="RightPanel_Property" xml:space="preserve">
 		<value>Propriedades</value>
 	</data>
 	<data name="RightPanel_Property_Text" xml:space="preserve">
 		<value>Texto</value>
+	</data>
+	<data name="RightPanel_Property_Typography" xml:space="preserve">
+		<value>Tipografia</value>
+	</data>
+	<data name="RightPanel_Property_FontSize" xml:space="preserve">
+		<value>Tamanho da fonte</value>
+	</data>
+	<data name="RightPanel_Property_FontWeight" xml:space="preserve">
+		<value>Peso da fonte</value>
+	</data>
+	<data name="RightPanel_Property_AlignmentLeft" xml:space="preserve">
+		<value>Alinhar à esquerda</value>
+	</data>
+	<data name="RightPanel_Property_AlignmentCenter" xml:space="preserve">
+		<value>Centralizar</value>
+	</data>
+	<data name="RightPanel_Property_AlignmentRight" xml:space="preserve">
+		<value>Alinhar à direita</value>
+	</data>
+	<data name="RightPanel_Property_AlignmentJustify" xml:space="preserve">
+		<value>Justificar</value>
 	</data>
 	<data name="RightPanel_Property_Margin" xml:space="preserve">
 		<value>Margem</value>

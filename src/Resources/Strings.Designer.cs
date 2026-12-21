@@ -160,6 +160,105 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Black.
+        /// </summary>
+        public static string FontWeight_Black {
+            get {
+                return ResourceManager.GetString("FontWeight_Black", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bold.
+        /// </summary>
+        public static string FontWeight_Bold {
+            get {
+                return ResourceManager.GetString("FontWeight_Bold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Extra Black.
+        /// </summary>
+        public static string FontWeight_ExtraBlack {
+            get {
+                return ResourceManager.GetString("FontWeight_ExtraBlack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Extra Bold.
+        /// </summary>
+        public static string FontWeight_ExtraBold {
+            get {
+                return ResourceManager.GetString("FontWeight_ExtraBold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Extra Light.
+        /// </summary>
+        public static string FontWeight_ExtraLight {
+            get {
+                return ResourceManager.GetString("FontWeight_ExtraLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light.
+        /// </summary>
+        public static string FontWeight_Light {
+            get {
+                return ResourceManager.GetString("FontWeight_Light", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Medium.
+        /// </summary>
+        public static string FontWeight_Medium {
+            get {
+                return ResourceManager.GetString("FontWeight_Medium", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Normal.
+        /// </summary>
+        public static string FontWeight_Normal {
+            get {
+                return ResourceManager.GetString("FontWeight_Normal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Semi Bold.
+        /// </summary>
+        public static string FontWeight_SemiBold {
+            get {
+                return ResourceManager.GetString("FontWeight_SemiBold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Semi Light.
+        /// </summary>
+        public static string FontWeight_SemiLight {
+            get {
+                return ResourceManager.GetString("FontWeight_SemiLight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Thin.
+        /// </summary>
+        public static string FontWeight_Thin {
+            get {
+                return ResourceManager.GetString("FontWeight_Thin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Property.
         /// </summary>
         public static string RightPanel_Property {
@@ -169,11 +268,74 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Align center.
+        /// </summary>
+        public static string RightPanel_Property_AlignmentCenter {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_AlignmentCenter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Justify.
+        /// </summary>
+        public static string RightPanel_Property_AlignmentJustify {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_AlignmentJustify", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Align left.
+        /// </summary>
+        public static string RightPanel_Property_AlignmentLeft {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_AlignmentLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Align right.
+        /// </summary>
+        public static string RightPanel_Property_AlignmentRight {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_AlignmentRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Font size.
+        /// </summary>
+        public static string RightPanel_Property_FontSize {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_FontSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Font weight.
+        /// </summary>
+        public static string RightPanel_Property_FontWeight {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_FontWeight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Text.
         /// </summary>
         public static string RightPanel_Property_Text {
             get {
                 return ResourceManager.GetString("RightPanel_Property_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Typography.
+        /// </summary>
+        public static string RightPanel_Property_Typography {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_Typography", resourceCulture);
             }
         }
         

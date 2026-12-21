@@ -1,12 +1,19 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Formix.ViewModels"
+             xmlns:conv="using:Formix.Converters"
              xmlns:res="using:Formix.Resources"
+             xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="450"
              x:Class="Formix.Views.RightPanelView"
              x:DataType="vm:FormBuilderViewModel">
+
+    <UserControl.Resources>
+        <conv:FontWeightToLocalizedTextConverter x:Key="FontWeightToLocalizedTextConverter" />
+        <conv:EnumEqualsConverter x:Key="EnumEqualsConverter" />
+    </UserControl.Resources>
 
     <Border BorderThickness="1,0,0,0"
             BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
@@ -21,6 +28,53 @@
                     <Setter Property="FontSize" Value="12" />
                     <Setter Property="VerticalAlignment" Value="Center" />
                     <Setter Property="Margin" Value="10,0,0,0" />
+                </Style>
+                <Style Selector="Border.radioGroup">
+                    <Setter Property="Padding" Value="2" />
+                    <Setter Property="CornerRadius" Value="4" />
+                    <Setter Property="BorderThickness" Value="1" />
+                    <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
+                </Style>
+                <Style Selector="RadioButton.iconSegment">
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="BorderThickness" Value="0" />
+                    <Setter Property="CornerRadius" Value="3" />
+                    <Setter Property="Padding" Value="0,6" />
+                    <Setter Property="MinWidth" Value="0" />
+                    <Setter Property="MinHeight" Value="0" />
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                    <Setter Property="Opacity" Value="0.7" />
+                    <Setter Property="Template">
+                        <ControlTemplate>
+                            <Border Name="PART_Border"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter Name="PART_ContentPresenter"
+                                                  Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter>
+                </Style>
+                <Style Selector="RadioButton.iconSegment:pointerover">
+                    <Setter Property="Opacity" Value="1" />
+                    <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                </Style>
+                <Style Selector="RadioButton.iconSegment:checked">
+                    <Setter Property="Opacity" Value="1" />
+                    <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
+                </Style>
+                <Style Selector="RadioButton.iconSegment iconPacks|PackIconBootstrapIcons">
+                    <Setter Property="Width" Value="14" />
+                    <Setter Property="Height" Value="14" />
                 </Style>
             </Grid.Styles>
 
@@ -63,6 +117,69 @@
                                     <TextBlock Classes="label"
                                                Text="{x:Static res:Strings.RightPanel_Property_Text}" />
                                     <TextBox Text="{Binding Text}" />
+                                </StackPanel>
+
+                                <StackPanel Spacing="6">
+                                    <TextBlock Classes="label"
+                                               Text="{x:Static res:Strings.RightPanel_Property_Typography}" />
+                                    <StackPanel Spacing="8">
+                                        <Grid ColumnDefinitions="*,*"
+                                              ColumnSpacing="8">
+                                            <NumericUpDown Grid.Column="0"
+                                                           MinWidth="0"
+                                                           ShowButtonSpinner="False"
+                                                           Minimum="1"
+                                                           FormatString="0"
+                                                           Value="{Binding FontSize}"
+                                                           PlaceholderText="{x:Static res:Strings.RightPanel_Property_FontSize}"
+                                                           ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_FontSize}" />
+                                            <ComboBox Grid.Column="1"
+                                                      MinWidth="0"
+                                                      HorizontalAlignment="Stretch"
+                                                      ItemsSource="{x:Static vm:TextComponentViewModel.AvailableFontWeights}"
+                                                      SelectedItem="{Binding FontWeight}"
+                                                      ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_FontWeight}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate x:DataType="FontWeight">
+                                                        <TextBlock Text="{Binding Converter={StaticResource FontWeightToLocalizedTextConverter}}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                        </Grid>
+                                        <Border Classes="radioGroup">
+                                            <Grid ColumnDefinitions="*,*,*,*"
+                                                  ColumnSpacing="2">
+                                                <RadioButton Grid.Column="0"
+                                                             Classes="iconSegment"
+                                                             GroupName="TextAlignment"
+                                                             IsChecked="{Binding Alignment, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static TextAlignment.Left}}"
+                                                             ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_AlignmentLeft}">
+                                                    <iconPacks:PackIconBootstrapIcons Kind="TextLeft" />
+                                                </RadioButton>
+                                                <RadioButton Grid.Column="1"
+                                                             Classes="iconSegment"
+                                                             GroupName="TextAlignment"
+                                                             IsChecked="{Binding Alignment, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static TextAlignment.Center}}"
+                                                             ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_AlignmentCenter}">
+                                                    <iconPacks:PackIconBootstrapIcons Kind="TextCenter" />
+                                                </RadioButton>
+                                                <RadioButton Grid.Column="2"
+                                                             Classes="iconSegment"
+                                                             GroupName="TextAlignment"
+                                                             IsChecked="{Binding Alignment, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static TextAlignment.Right}}"
+                                                             ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_AlignmentRight}">
+                                                    <iconPacks:PackIconBootstrapIcons Kind="TextRight" />
+                                                </RadioButton>
+                                                <RadioButton Grid.Column="3"
+                                                             Classes="iconSegment"
+                                                             GroupName="TextAlignment"
+                                                             IsChecked="{Binding Alignment, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static TextAlignment.Justify}}"
+                                                             ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_AlignmentJustify}">
+                                                    <iconPacks:PackIconBootstrapIcons Kind="Justify" />
+                                                </RadioButton>
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
                                 </StackPanel>
 
                                 <StackPanel Spacing="6">
