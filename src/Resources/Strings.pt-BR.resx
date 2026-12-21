@@ -137,6 +137,33 @@
 	<data name="RightPanel_Property_Text" xml:space="preserve">
 		<value>Texto</value>
 	</data>
+	<data name="RightPanel_Property_Margin" xml:space="preserve">
+		<value>Margem</value>
+	</data>
+	<data name="RightPanel_Property_MarginLeft" xml:space="preserve">
+		<value>Esquerda</value>
+	</data>
+	<data name="RightPanel_Property_MarginLeftPrefix" xml:space="preserve">
+		<value>E</value>
+	</data>
+	<data name="RightPanel_Property_MarginRight" xml:space="preserve">
+		<value>Direita</value>
+	</data>
+	<data name="RightPanel_Property_MarginRightPrefix" xml:space="preserve">
+		<value>D</value>
+	</data>
+	<data name="RightPanel_Property_MarginTop" xml:space="preserve">
+		<value>Superior</value>
+	</data>
+	<data name="RightPanel_Property_MarginTopPrefix" xml:space="preserve">
+		<value>S</value>
+	</data>
+	<data name="RightPanel_Property_MarginBottom" xml:space="preserve">
+		<value>Inferior</value>
+	</data>
+	<data name="RightPanel_Property_MarginBottomPrefix" xml:space="preserve">
+		<value>I</value>
+	</data>
 	<data name="RightPanel_Window" xml:space="preserve">
 		<value>Janela</value>
 	</data>

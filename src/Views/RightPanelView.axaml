@@ -64,6 +64,72 @@
                                                Text="{x:Static res:Strings.RightPanel_Property_Text}" />
                                     <TextBox Text="{Binding Text}" />
                                 </StackPanel>
+
+                                <StackPanel Spacing="6">
+                                    <TextBlock Classes="label"
+                                               Text="{x:Static res:Strings.RightPanel_Property_Margin}" />
+                                    <Grid ColumnDefinitions="*,*"
+                                          RowDefinitions="Auto,Auto"
+                                          ColumnSpacing="8"
+                                          RowSpacing="8">
+                                        <NumericUpDown Grid.Row="0"
+                                                       Grid.Column="0"
+                                                       MinWidth="0"
+                                                       ShowButtonSpinner="False"
+                                                       Minimum="0"
+                                                       FormatString="0"
+                                                       Value="{Binding MarginLeft}"
+                                                       PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginLeft}"
+                                                       ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginLeft}">
+                                            <NumericUpDown.InnerLeftContent>
+                                                <TextBlock Classes="inputPrefix"
+                                                           Text="{x:Static res:Strings.RightPanel_Property_MarginLeftPrefix}" />
+                                            </NumericUpDown.InnerLeftContent>
+                                        </NumericUpDown>
+                                        <NumericUpDown Grid.Row="0"
+                                                       Grid.Column="1"
+                                                       MinWidth="0"
+                                                       ShowButtonSpinner="False"
+                                                       Minimum="0"
+                                                       FormatString="0"
+                                                       Value="{Binding MarginRight}"
+                                                       PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginRight}"
+                                                       ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginRight}">
+                                            <NumericUpDown.InnerLeftContent>
+                                                <TextBlock Classes="inputPrefix"
+                                                           Text="{x:Static res:Strings.RightPanel_Property_MarginRightPrefix}" />
+                                            </NumericUpDown.InnerLeftContent>
+                                        </NumericUpDown>
+                                        <NumericUpDown Grid.Row="1"
+                                                       Grid.Column="0"
+                                                       MinWidth="0"
+                                                       ShowButtonSpinner="False"
+                                                       Minimum="0"
+                                                       FormatString="0"
+                                                       Value="{Binding MarginTop}"
+                                                       PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginTop}"
+                                                       ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginTop}">
+                                            <NumericUpDown.InnerLeftContent>
+                                                <TextBlock Classes="inputPrefix"
+                                                           Text="{x:Static res:Strings.RightPanel_Property_MarginTopPrefix}" />
+                                            </NumericUpDown.InnerLeftContent>
+                                        </NumericUpDown>
+                                        <NumericUpDown Grid.Row="1"
+                                                       Grid.Column="1"
+                                                       MinWidth="0"
+                                                       ShowButtonSpinner="False"
+                                                       Minimum="0"
+                                                       FormatString="0"
+                                                       Value="{Binding MarginBottom}"
+                                                       PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginBottom}"
+                                                       ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginBottom}">
+                                            <NumericUpDown.InnerLeftContent>
+                                                <TextBlock Classes="inputPrefix"
+                                                           Text="{x:Static res:Strings.RightPanel_Property_MarginBottomPrefix}" />
+                                            </NumericUpDown.InnerLeftContent>
+                                        </NumericUpDown>
+                                    </Grid>
+                                </StackPanel>
                             </StackPanel>
                         </DataTemplate>
                         <DataTemplate DataType="vm:ComponentViewModel" />

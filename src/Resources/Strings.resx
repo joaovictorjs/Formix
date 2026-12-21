@@ -137,6 +137,33 @@
 	<data name="RightPanel_Property_Text" xml:space="preserve">
 		<value>Text</value>
 	</data>
+	<data name="RightPanel_Property_Margin" xml:space="preserve">
+		<value>Margin</value>
+	</data>
+	<data name="RightPanel_Property_MarginLeft" xml:space="preserve">
+		<value>Left</value>
+	</data>
+	<data name="RightPanel_Property_MarginLeftPrefix" xml:space="preserve">
+		<value>L</value>
+	</data>
+	<data name="RightPanel_Property_MarginRight" xml:space="preserve">
+		<value>Right</value>
+	</data>
+	<data name="RightPanel_Property_MarginRightPrefix" xml:space="preserve">
+		<value>R</value>
+	</data>
+	<data name="RightPanel_Property_MarginTop" xml:space="preserve">
+		<value>Top</value>
+	</data>
+	<data name="RightPanel_Property_MarginTopPrefix" xml:space="preserve">
+		<value>T</value>
+	</data>
+	<data name="RightPanel_Property_MarginBottom" xml:space="preserve">
+		<value>Bottom</value>
+	</data>
+	<data name="RightPanel_Property_MarginBottomPrefix" xml:space="preserve">
+		<value>B</value>
+	</data>
 	<data name="RightPanel_Window" xml:space="preserve">
 		<value>Window</value>
 	</data>

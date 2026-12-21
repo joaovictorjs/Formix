@@ -178,6 +178,87 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Margin.
+        /// </summary>
+        public static string RightPanel_Property_Margin {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_Margin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Left.
+        /// </summary>
+        public static string RightPanel_Property_MarginLeft {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_MarginLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to L.
+        /// </summary>
+        public static string RightPanel_Property_MarginLeftPrefix {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_MarginLeftPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Right.
+        /// </summary>
+        public static string RightPanel_Property_MarginRight {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_MarginRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to R.
+        /// </summary>
+        public static string RightPanel_Property_MarginRightPrefix {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_MarginRightPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Top.
+        /// </summary>
+        public static string RightPanel_Property_MarginTop {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_MarginTop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to T.
+        /// </summary>
+        public static string RightPanel_Property_MarginTopPrefix {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_MarginTopPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bottom.
+        /// </summary>
+        public static string RightPanel_Property_MarginBottom {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_MarginBottom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to B.
+        /// </summary>
+        public static string RightPanel_Property_MarginBottomPrefix {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_MarginBottomPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Window.
         /// </summary>
         public static string RightPanel_Window {
