@@ -33,6 +33,9 @@ public partial class FormBuilderViewModel(
     private void AddText() => Components.Add(new TextComponentViewModel());
 
     [RelayCommand]
+    private void AddTextInput() => Components.Add(new TextInputComponentViewModel());
+
+    [RelayCommand]
     private void RemoveComponent(ComponentViewModel component)
     {
         if (component.Parent?.Children is { } parentChildren)
