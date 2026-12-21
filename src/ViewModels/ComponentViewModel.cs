@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using Avalonia;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Formix.ViewModels;
@@ -15,4 +16,22 @@ public abstract partial class ComponentViewModel : ObservableObject
     public partial ComponentViewModel? Parent { get; set; }
 
     public ObservableCollection<ComponentViewModel>? Children { get; protected set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Margin))]
+    public partial double MarginLeft { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Margin))]
+    public partial double MarginRight { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Margin))]
+    public partial double MarginTop { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Margin))]
+    public partial double MarginBottom { get; set; }
+
+    public Thickness Margin => new(MarginLeft, MarginTop, MarginRight, MarginBottom);
 }

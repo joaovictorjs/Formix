@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Avalonia;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Formix.Resources;
@@ -37,22 +36,4 @@ public partial class TextComponentViewModel : ComponentViewModel
 
     [ObservableProperty]
     public partial FontWeight FontWeight { get; set; } = FontWeight.Normal;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Margin))]
-    public partial double MarginLeft { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Margin))]
-    public partial double MarginRight { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Margin))]
-    public partial double MarginTop { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Margin))]
-    public partial double MarginBottom { get; set; }
-
-    public Thickness Margin => new(MarginLeft, MarginTop, MarginRight, MarginBottom);
 }
