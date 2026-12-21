@@ -170,6 +170,12 @@
 	<data name="RightPanel_Property_Text" xml:space="preserve">
 		<value>Text</value>
 	</data>
+	<data name="RightPanel_Property_Label" xml:space="preserve">
+		<value>Label</value>
+	</data>
+	<data name="RightPanel_Property_Placeholder" xml:space="preserve">
+		<value>Placeholder</value>
+	</data>
 	<data name="RightPanel_Property_Typography" xml:space="preserve">
 		<value>Typography</value>
 	</data>

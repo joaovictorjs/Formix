@@ -322,6 +322,24 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Label.
+        /// </summary>
+        public static string RightPanel_Property_Label {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_Label", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Placeholder.
+        /// </summary>
+        public static string RightPanel_Property_Placeholder {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_Placeholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Text.
         /// </summary>
         public static string RightPanel_Property_Text {
