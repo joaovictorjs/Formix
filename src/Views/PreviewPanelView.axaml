@@ -92,7 +92,26 @@
                                Margin="12,0"
                                FontSize="12" />
 
-                    <Grid Grid.Row="1" />
+                    <ScrollViewer Grid.Row="1">
+                        <ItemsControl ItemsSource="{Binding Components}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Vertical"
+                                                Spacing="0" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.DataTemplates>
+                                <DataTemplate DataType="vm:TextComponentViewModel">
+                                    <TextBlock Text="{Binding Text}"
+                                               FontSize="{Binding FontSize}"
+                                               TextAlignment="{Binding Alignment}"
+                                               FontWeight="{Binding FontWeight}"
+                                               Margin="{Binding Margin}"
+                                               TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </ItemsControl.DataTemplates>
+                        </ItemsControl>
+                    </ScrollViewer>
                 </Grid>
             </Border>
         </paz:ZoomBorder>

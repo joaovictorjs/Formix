@@ -11,6 +11,10 @@ public partial class TextComponentViewModel : ComponentViewModel
     {
         Name = Strings.CommandBar_Text;
     }
+
+    [ObservableProperty]
+    public partial string Text { get; set; } = Strings.CommandBar_Text;
+
     [ObservableProperty]
     public partial double FontSize { get; set; } = 14;
 
