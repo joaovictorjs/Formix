@@ -30,16 +30,36 @@ public partial class FormBuilderViewModel(
     private Task RunAsync() => runnerWindowService.ShowDialog(WindowProps);
 
     [RelayCommand]
-    private void AddText() => Components.Add(new TextComponentViewModel());
+    private void AddText() => AddComponent(new TextComponentViewModel());
 
     [RelayCommand]
-    private void AddTextInput() => Components.Add(new TextInputComponentViewModel());
+    private void AddTextInput() => AddComponent(new TextInputComponentViewModel());
 
     [RelayCommand]
-    private void AddDateInput() => Components.Add(new DateInputComponentViewModel());
+    private void AddDateInput() => AddComponent(new DateInputComponentViewModel());
 
     [RelayCommand]
-    private void AddCheckBox() => Components.Add(new CheckBoxComponentViewModel());
+    private void AddCheckBox() => AddComponent(new CheckBoxComponentViewModel());
+
+    private void AddComponent(ComponentViewModel component)
+    {
+        if (SelectedComponent is not null)
+        {
+            var targetCollection = SelectedComponent.Parent?.Children ?? Components;
+            var index = targetCollection.IndexOf(SelectedComponent);
+
+            if (index >= 0)
+            {
+                component.Parent = SelectedComponent.Parent;
+                targetCollection.Insert(index + 1, component);
+                SelectedComponent = component;
+                return;
+            }
+        }
+
+        Components.Add(component);
+        SelectedComponent = component;
+    }
 
     [RelayCommand]
     private void RemoveComponent(ComponentViewModel component)
