@@ -12,4 +12,14 @@ public partial class DateInputComponentViewModel : ComponentViewModel
 
     [ObservableProperty]
     public partial string? Label { get; set; } = Strings.CommandBar_DateInput;
+
+    public override ComponentViewModel Clone()
+    {
+        var clone = new DateInputComponentViewModel
+        {
+            Label = Label
+        };
+        CopyBasePropertiesTo(clone);
+        return clone;
+    }
 }

@@ -36,4 +36,17 @@ public partial class TextComponentViewModel : ComponentViewModel
 
     [ObservableProperty]
     public partial FontWeight FontWeight { get; set; } = FontWeight.Normal;
+
+    public override ComponentViewModel Clone()
+    {
+        var clone = new TextComponentViewModel
+        {
+            Text = Text,
+            FontSize = FontSize,
+            Alignment = Alignment,
+            FontWeight = FontWeight
+        };
+        CopyBasePropertiesTo(clone);
+        return clone;
+    }
 }

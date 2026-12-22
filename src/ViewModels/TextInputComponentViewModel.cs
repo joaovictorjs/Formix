@@ -15,4 +15,15 @@ public partial class TextInputComponentViewModel : ComponentViewModel
 
     [ObservableProperty]
     public partial string Placeholder { get; set; } = string.Empty;
+
+    public override ComponentViewModel Clone()
+    {
+        var clone = new TextInputComponentViewModel
+        {
+            Label = Label,
+            Placeholder = Placeholder
+        };
+        CopyBasePropertiesTo(clone);
+        return clone;
+    }
 }

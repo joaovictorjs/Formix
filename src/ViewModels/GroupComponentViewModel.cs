@@ -17,4 +17,26 @@ public partial class GroupComponentViewModel : ComponentViewModel
 
     [ObservableProperty]
     public partial double Spacing { get; set; }
+
+    public override ComponentViewModel Clone()
+    {
+        var clone = new GroupComponentViewModel
+        {
+            Orientation = Orientation,
+            Spacing = Spacing
+        };
+        CopyBasePropertiesTo(clone);
+
+        if (Children is not null && clone.Children is not null)
+        {
+            foreach (var child in Children)
+            {
+                var childClone = child.Clone();
+                childClone.Parent = clone;
+                clone.Children.Add(childClone);
+            }
+        }
+
+        return clone;
+    }
 }

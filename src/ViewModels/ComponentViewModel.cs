@@ -34,4 +34,15 @@ public abstract partial class ComponentViewModel : ObservableObject
     public partial double MarginBottom { get; set; }
 
     public Thickness Margin => new(MarginLeft, MarginTop, MarginRight, MarginBottom);
+
+    public abstract ComponentViewModel Clone();
+
+    protected void CopyBasePropertiesTo(ComponentViewModel target)
+    {
+        target.Name = Name;
+        target.MarginLeft = MarginLeft;
+        target.MarginRight = MarginRight;
+        target.MarginTop = MarginTop;
+        target.MarginBottom = MarginBottom;
+    }
 }

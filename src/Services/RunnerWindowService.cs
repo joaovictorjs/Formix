@@ -1,4 +1,5 @@
 using System;
+using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using Formix.ViewModels;
 using Formix.Views;
@@ -10,9 +11,9 @@ public sealed class RunnerWindowService(
     IServiceProvider serviceProvider,
     IApplicationService applicationService) : IRunnerWindowService
 {
-    public Task ShowDialog(WindowPropsViewModel windowProps)
+    public Task ShowDialog(WindowPropsViewModel windowProps, ObservableCollection<ComponentViewModel> components)
     {
-        var viewModel = ActivatorUtilities.CreateInstance<RunnerViewModel>(serviceProvider, windowProps);
+        var viewModel = ActivatorUtilities.CreateInstance<RunnerViewModel>(serviceProvider, windowProps, components);
         var window = ActivatorUtilities.CreateInstance<RunnerWindow>(serviceProvider, viewModel);
 
         if (applicationService.IsClassicDesktopStyleApplicationLifetime(out var desktop)

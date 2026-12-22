@@ -15,4 +15,15 @@ public partial class CheckBoxComponentViewModel : ComponentViewModel
 
     [ObservableProperty]
     public partial bool IsChecked { get; set; }
+
+    public override ComponentViewModel Clone()
+    {
+        var clone = new CheckBoxComponentViewModel
+        {
+            Label = Label,
+            IsChecked = IsChecked
+        };
+        CopyBasePropertiesTo(clone);
+        return clone;
+    }
 }

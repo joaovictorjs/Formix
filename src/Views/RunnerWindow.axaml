@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Formix.ViewModels"
+        xmlns:controls="using:Formix.Controls"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
@@ -11,5 +12,58 @@
         Height="{Binding WindowProps.Height}"
         CanResize="{Binding WindowProps.Resizable}"
         CanMaximize="{Binding WindowProps.Resizable}">
+
+    <ScrollViewer>
+        <ItemsControl ItemsSource="{Binding Components}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Vertical"
+                                Spacing="0" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.DataTemplates>
+                <DataTemplate DataType="vm:TextComponentViewModel">
+                    <TextBlock Text="{Binding Text}"
+                               FontSize="{Binding FontSize}"
+                               TextAlignment="{Binding Alignment}"
+                               FontWeight="{Binding FontWeight}"
+                               Margin="{Binding Margin}"
+                               TextWrapping="Wrap" />
+                </DataTemplate>
+                <DataTemplate DataType="vm:TextInputComponentViewModel">
+                    <StackPanel Spacing="6"
+                                Margin="{Binding Margin}">
+                        <TextBlock Text="{Binding Label}"
+                                   IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <TextBox PlaceholderText="{Binding Placeholder}" />
+                    </StackPanel>
+                </DataTemplate>
+                <DataTemplate DataType="vm:DateInputComponentViewModel">
+                    <StackPanel Spacing="6"
+                                Margin="{Binding Margin}">
+                        <TextBlock Text="{Binding Label}"
+                                   IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <CalendarDatePicker HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                </DataTemplate>
+                <DataTemplate DataType="vm:CheckBoxComponentViewModel">
+                    <CheckBox Content="{Binding Label}"
+                              IsChecked="{Binding IsChecked}"
+                              Margin="{Binding Margin}" />
+                </DataTemplate>
+                <DataTemplate DataType="vm:GroupComponentViewModel">
+                    <ItemsControl ItemsSource="{Binding Children}"
+                                  Margin="{Binding Margin}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <controls:GroupPanel Orientation="{Binding Orientation}"
+                                                     Spacing="{Binding Spacing}" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </DataTemplate>
+            </ItemsControl.DataTemplates>
+        </ItemsControl>
+    </ScrollViewer>
 
 </Window>
