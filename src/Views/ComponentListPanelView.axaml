@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Formix.ViewModels"
              xmlns:controls="using:Formix.Controls"
+             xmlns:behaviors="using:Formix.Behaviors"
              xmlns:res="using:Formix.Resources"
              xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -10,17 +11,49 @@
              x:Class="Formix.Views.ComponentListPanelView"
              x:DataType="vm:FormBuilderViewModel">
 
+    <UserControl.Resources>
+        <behaviors:ComponentTreeDropHandler x:Key="ComponentTreeDropHandler" />
+    </UserControl.Resources>
+
     <Border BorderThickness="0,0,1,0"
             BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
         <TreeView ItemsSource="{Binding Components}"
-                  SelectedItem="{Binding SelectedComponent}">
+                  SelectedItem="{Binding SelectedComponent}"
+                  DragDrop.AllowDrop="True">
+            <Interaction.Behaviors>
+                <ContextDropBehavior Handler="{StaticResource ComponentTreeDropHandler}" />
+            </Interaction.Behaviors>
             <TreeView.Styles>
                 <Style Selector="TreeViewItem">
                     <Setter Property="IsExpanded" Value="True" />
+                    <Setter Property="(Interaction.Behaviors)">
+                        <BehaviorCollectionTemplate>
+                            <BehaviorCollection>
+                                <ContextDragBehavior />
+                            </BehaviorCollection>
+                        </BehaviorCollectionTemplate>
+                    </Setter>
                 </Style>
                 <Style Selector="TreeViewItem /template/ ContentPresenter#PART_HeaderPresenter">
                     <Setter Property="HorizontalAlignment" Value="Stretch" />
                     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+                <Style Selector="TreeViewItem.dragging /template/ ContentPresenter#PART_HeaderPresenter">
+                    <Setter Property="Opacity" Value="0.45" />
+                </Style>
+                <Style Selector="TreeViewItem.drop-before /template/ ContentPresenter#PART_HeaderPresenter">
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                    <Setter Property="BorderThickness" Value="0,2,0,0" />
+                </Style>
+                <Style Selector="TreeViewItem.drop-after /template/ ContentPresenter#PART_HeaderPresenter">
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                    <Setter Property="BorderThickness" Value="0,0,0,2" />
+                </Style>
+                <Style Selector="TreeViewItem.drop-inside /template/ ContentPresenter#PART_HeaderPresenter">
+                    <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                    <Setter Property="BorderThickness" Value="1.5" />
+                    <Setter Property="CornerRadius" Value="4" />
                 </Style>
                 <Style Selector="iconPacks|PackIconBootstrapIcons">
                     <Setter Property="Width" Value="12" />
