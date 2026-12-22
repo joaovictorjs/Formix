@@ -176,6 +176,15 @@
 	<data name="RightPanel_Property_Placeholder" xml:space="preserve">
 		<value>Placeholder</value>
 	</data>
+	<data name="RightPanel_Property_Checked" xml:space="preserve">
+		<value>Checked</value>
+	</data>
+	<data name="RightPanel_Property_Unchecked" xml:space="preserve">
+		<value>Unchecked</value>
+	</data>
+	<data name="RightPanel_Property_InitialValue" xml:space="preserve">
+		<value>Initial value</value>
+	</data>
 	<data name="RightPanel_Property_Typography" xml:space="preserve">
 		<value>Typography</value>
 	</data>

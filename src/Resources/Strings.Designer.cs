@@ -340,6 +340,33 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Checked.
+        /// </summary>
+        public static string RightPanel_Property_Checked {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_Checked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unchecked.
+        /// </summary>
+        public static string RightPanel_Property_Unchecked {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_Unchecked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Initial value.
+        /// </summary>
+        public static string RightPanel_Property_InitialValue {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_InitialValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Text.
         /// </summary>
         public static string RightPanel_Property_Text {

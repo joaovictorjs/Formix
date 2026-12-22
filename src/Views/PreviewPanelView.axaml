@@ -36,7 +36,6 @@
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorSecondaryBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
-                <Setter Property="BoxShadow" Value="{DynamicResource NotificationCardBoxShadows}" />
             </Style>
             <Style Selector="Border.commandBar Button">
                 <Setter Property="Padding" Value="8" />
@@ -117,6 +116,19 @@
                                         <TextBox PlaceholderText="{Binding Placeholder}" />
                                     </StackPanel>
                                 </DataTemplate>
+                                <DataTemplate DataType="vm:DateInputComponentViewModel">
+                                    <StackPanel Spacing="6"
+                                                Margin="{Binding Margin}">
+                                        <TextBlock Text="{Binding Label}"
+                                                   IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        <CalendarDatePicker HorizontalAlignment="Stretch" />
+                                    </StackPanel>
+                                </DataTemplate>
+                                <DataTemplate DataType="vm:CheckBoxComponentViewModel">
+                                    <CheckBox Content="{Binding Label}"
+                                              IsChecked="{Binding IsChecked}"
+                                              Margin="{Binding Margin}" />
+                                </DataTemplate>
                             </ItemsControl.DataTemplates>
                         </ItemsControl>
                     </ScrollViewer>
@@ -163,14 +175,17 @@
                         Command="{Binding AddTextInputCommand}">
                     <iconPacks:PackIconBootstrapIcons Kind="InputCursorText" />
                 </Button>
-                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_DateInput}">
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_DateInput}"
+                        Command="{Binding AddDateInputCommand}">
                     <iconPacks:PackIconBootstrapIcons Kind="CalendarDate" />
                 </Button>
                 <Border Classes="separator" />
-                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_ComboBox}">
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_ComboBox}"
+                        IsEnabled="False">
                     <iconPacks:PackIconBootstrapIcons Kind="MenuButtonWide" />
                 </Button>
-                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Checkbox}">
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Checkbox}"
+                        Command="{Binding AddCheckBoxCommand}">
                     <iconPacks:PackIconBootstrapIcons Kind="CheckSquare" />
                 </Button>
                 <Border Classes="separator" />

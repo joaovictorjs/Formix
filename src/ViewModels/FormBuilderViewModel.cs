@@ -36,6 +36,12 @@ public partial class FormBuilderViewModel(
     private void AddTextInput() => Components.Add(new TextInputComponentViewModel());
 
     [RelayCommand]
+    private void AddDateInput() => Components.Add(new DateInputComponentViewModel());
+
+    [RelayCommand]
+    private void AddCheckBox() => Components.Add(new CheckBoxComponentViewModel());
+
+    [RelayCommand]
     private void RemoveComponent(ComponentViewModel component)
     {
         if (component.Parent?.Children is { } parentChildren)

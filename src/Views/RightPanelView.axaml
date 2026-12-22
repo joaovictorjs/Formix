@@ -200,6 +200,41 @@
                                     </StackPanel>
                                 </StackPanel>
                             </DataTemplate>
+                            <DataTemplate DataType="vm:DateInputComponentViewModel">
+                                <StackPanel Spacing="16">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Classes="label"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_Label}" />
+                                        <TextBox Text="{Binding Label}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                            <DataTemplate DataType="vm:CheckBoxComponentViewModel">
+                                <StackPanel Spacing="16">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Classes="label"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_Label}" />
+                                        <TextBox Text="{Binding Label}" />
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Classes="label"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_InitialValue}" />
+                                        <CheckBox IsChecked="{Binding IsChecked}">
+                                            <CheckBox.Styles>
+                                                <Style Selector="CheckBox">
+                                                    <Setter Property="Content"
+                                                            Value="{x:Static res:Strings.RightPanel_Property_Unchecked}" />
+                                                </Style>
+                                                <Style Selector="CheckBox:checked">
+                                                    <Setter Property="Content"
+                                                            Value="{x:Static res:Strings.RightPanel_Property_Checked}" />
+                                                </Style>
+                                            </CheckBox.Styles>
+                                        </CheckBox>
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
                             <DataTemplate DataType="vm:ComponentViewModel" />
                         </ContentControl.DataTemplates>
                     </ContentControl>

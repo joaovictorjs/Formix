@@ -1,0 +1,18 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using Formix.Resources;
+
+namespace Formix.ViewModels;
+
+public partial class CheckBoxComponentViewModel : ComponentViewModel
+{
+    public CheckBoxComponentViewModel()
+    {
+        Name = Strings.CommandBar_Checkbox;
+    }
+
+    [ObservableProperty]
+    public partial string? Label { get; set; } = Strings.CommandBar_Checkbox;
+
+    [ObservableProperty]
+    public partial bool IsChecked { get; set; }
+}
