@@ -41,8 +41,19 @@ public partial class FormBuilderViewModel(
     [RelayCommand]
     private void AddCheckBox() => AddComponent(new CheckBoxComponentViewModel());
 
+    [RelayCommand]
+    private void AddGroup() => AddComponent(new GroupComponentViewModel());
+
     private void AddComponent(ComponentViewModel component)
     {
+        if (SelectedComponent?.Children is { } selectedChildren)
+        {
+            component.Parent = SelectedComponent;
+            selectedChildren.Add(component);
+            SelectedComponent = component;
+            return;
+        }
+
         if (SelectedComponent is not null)
         {
             var targetCollection = SelectedComponent.Parent?.Children ?? Components;

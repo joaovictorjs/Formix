@@ -185,6 +185,18 @@
 	<data name="RightPanel_Property_InitialValue" xml:space="preserve">
 		<value>Valor inicial</value>
 	</data>
+	<data name="RightPanel_Property_Flow" xml:space="preserve">
+		<value>Fluxo</value>
+	</data>
+	<data name="RightPanel_Property_FlowVertical" xml:space="preserve">
+		<value>Vertical</value>
+	</data>
+	<data name="RightPanel_Property_FlowHorizontal" xml:space="preserve">
+		<value>Horizontal</value>
+	</data>
+	<data name="RightPanel_Property_Spacing" xml:space="preserve">
+		<value>Espaçamento</value>
+	</data>
 	<data name="RightPanel_Property_Typography" xml:space="preserve">
 		<value>Tipografia</value>
 	</data>

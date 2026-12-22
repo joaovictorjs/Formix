@@ -367,6 +367,42 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Flow.
+        /// </summary>
+        public static string RightPanel_Property_Flow {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_Flow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertical.
+        /// </summary>
+        public static string RightPanel_Property_FlowVertical {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_FlowVertical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Horizontal.
+        /// </summary>
+        public static string RightPanel_Property_FlowHorizontal {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_FlowHorizontal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spacing.
+        /// </summary>
+        public static string RightPanel_Property_Spacing {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_Spacing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Text.
         /// </summary>
         public static string RightPanel_Property_Text {

@@ -235,6 +235,59 @@
                                     </StackPanel>
                                 </StackPanel>
                             </DataTemplate>
+                            <DataTemplate DataType="vm:GroupComponentViewModel">
+                                <StackPanel Spacing="16">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Classes="label"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_Flow}" />
+                                        <Border Classes="radioGroup">
+                                            <Grid ColumnDefinitions="*,*"
+                                                  ColumnSpacing="2">
+                                                <RadioButton Grid.Column="0"
+                                                             Classes="iconSegment"
+                                                             GroupName="GroupOrientation"
+                                                             IsChecked="{Binding Orientation, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static Orientation.Vertical}}"
+                                                             ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_FlowVertical}">
+                                                    <StackPanel Orientation="Horizontal"
+                                                                Spacing="6">
+                                                        <iconPacks:PackIconBootstrapIcons Kind="ArrowDown"
+                                                                                          VerticalAlignment="Center" />
+                                                        <TextBlock Text="{x:Static res:Strings.RightPanel_Property_FlowVertical}"
+                                                                   FontSize="12"
+                                                                   VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                </RadioButton>
+                                                <RadioButton Grid.Column="1"
+                                                             Classes="iconSegment"
+                                                             GroupName="GroupOrientation"
+                                                             IsChecked="{Binding Orientation, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static Orientation.Horizontal}}"
+                                                             ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_FlowHorizontal}">
+                                                    <StackPanel Orientation="Horizontal"
+                                                                Spacing="6">
+                                                        <iconPacks:PackIconBootstrapIcons Kind="ArrowRight"
+                                                                                          VerticalAlignment="Center" />
+                                                        <TextBlock Text="{x:Static res:Strings.RightPanel_Property_FlowHorizontal}"
+                                                                   FontSize="12"
+                                                                   VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                </RadioButton>
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Classes="label"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_Spacing}" />
+                                        <NumericUpDown MinWidth="0"
+                                                       ShowButtonSpinner="False"
+                                                       Minimum="0"
+                                                       FormatString="0"
+                                                       Value="{Binding Spacing}"
+                                                       PlaceholderText="{x:Static res:Strings.RightPanel_Property_Spacing}"
+                                                       ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_Spacing}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
                             <DataTemplate DataType="vm:ComponentViewModel" />
                         </ContentControl.DataTemplates>
                     </ContentControl>

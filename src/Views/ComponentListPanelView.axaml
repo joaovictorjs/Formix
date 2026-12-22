@@ -15,6 +15,9 @@
         <TreeView ItemsSource="{Binding Components}"
                   SelectedItem="{Binding SelectedComponent}">
             <TreeView.Styles>
+                <Style Selector="TreeViewItem">
+                    <Setter Property="IsExpanded" Value="True" />
+                </Style>
                 <Style Selector="TreeViewItem /template/ ContentPresenter#PART_HeaderPresenter">
                     <Setter Property="HorizontalAlignment" Value="Stretch" />
                     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
@@ -99,6 +102,24 @@
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
                         <iconPacks:PackIconBootstrapIcons Grid.Column="0"
                                                           Kind="CheckSquare"
+                                                          VerticalAlignment="Center" />
+                        <controls:EditableTextBlock Grid.Column="1"
+                                                    Text="{Binding Name}"
+                                                    VerticalAlignment="Center" />
+                        <Button Grid.Column="2"
+                                Classes="remove"
+                                Command="{Binding $parent[TreeView].((vm:FormBuilderViewModel)DataContext).RemoveComponentCommand}"
+                                CommandParameter="{Binding}"
+                                ToolTip.Tip="{x:Static res:Strings.ComponentList_Remove}">
+                            <iconPacks:PackIconBootstrapIcons Kind="Dash" />
+                        </Button>
+                    </Grid>
+                </TreeDataTemplate>
+                <TreeDataTemplate DataType="vm:GroupComponentViewModel"
+                                  ItemsSource="{Binding Children}">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <iconPacks:PackIconBootstrapIcons Grid.Column="0"
+                                                          Kind="ViewStacked"
                                                           VerticalAlignment="Center" />
                         <controls:EditableTextBlock Grid.Column="1"
                                                     Text="{Binding Name}"
