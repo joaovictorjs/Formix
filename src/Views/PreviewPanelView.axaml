@@ -85,7 +85,7 @@
                     BorderBrush="{DynamicResource ControlElevationBorderBrush}"
                     BoxShadow="{DynamicResource WindowDrawnDecorationsWindowBorderBoxShadow}"
                     ClipToBounds="True">
-                <Grid RowDefinitions="32,*">
+                <Grid RowDefinitions="32,*,Auto">
                     <TextBlock Grid.Row="0"
                                Text="{Binding WindowProps.Title}"
                                VerticalAlignment="Center"
@@ -144,6 +144,13 @@
                             </ItemsControl.DataTemplates>
                         </ItemsControl>
                     </ScrollViewer>
+
+                    <Button Grid.Row="2"
+                            Classes="accent"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Margin="12"
+                            Content="{x:Static res:Strings.Runner_ExecuteQuery}" />
                 </Grid>
             </Border>
         </paz:ZoomBorder>

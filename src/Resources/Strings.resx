@@ -269,4 +269,7 @@
 	<data name="RightPanel_Window_Resizable" xml:space="preserve">
 		<value>Resizable</value>
 	</data>
+	<data name="Runner_ExecuteQuery" xml:space="preserve">
+		<value>Execute query</value>
+	</data>
 </root>

@@ -572,5 +572,14 @@ namespace Formix.Resources {
                 return ResourceManager.GetString("RightPanel_Window_WidthPrefix", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Execute query.
+        /// </summary>
+        public static string Runner_ExecuteQuery {
+            get {
+                return ResourceManager.GetString("Runner_ExecuteQuery", resourceCulture);
+            }
+        }
     }
 }
