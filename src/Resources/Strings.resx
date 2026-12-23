@@ -125,6 +125,9 @@
 	<data name="CommandBar_ZoomOut" xml:space="preserve">
 		<value>Zoom out</value>
 	</data>
+	<data name="CommandBar_Pan" xml:space="preserve">
+		<value>Pan</value>
+	</data>
 	<data name="CommandBar_ResetZoom" xml:space="preserve">
 		<value>Reset view</value>
 	</data>

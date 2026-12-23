@@ -97,6 +97,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pan.
+        /// </summary>
+        public static string CommandBar_Pan {
+            get {
+                return ResourceManager.GetString("CommandBar_Pan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reset view.
         /// </summary>
         public static string CommandBar_ResetZoom {

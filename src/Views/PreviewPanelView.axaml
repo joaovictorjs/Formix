@@ -38,10 +38,12 @@
                 <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorSecondaryBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
             </Style>
-            <Style Selector="Border.commandBar Button">
+            <Style Selector="Border.commandBar Button, Border.commandBar ToggleButton">
                 <Setter Property="Padding" Value="8" />
-                <Setter Property="Background" Value="Transparent" />
                 <Setter Property="BorderThickness" Value="0" />
+            </Style>
+            <Style Selector="Border.commandBar Button, Border.commandBar ToggleButton:not(:checked)">
+                <Setter Property="Background" Value="Transparent" />
             </Style>
             <Style Selector="Border.separator">
                 <Setter Property="Width" Value="1" />
@@ -52,7 +54,7 @@
                 <Setter Property="Padding" Value="3" />
                 <Setter Property="CornerRadius" Value="6" />
             </Style>
-            <Style Selector="Border.commandBar.compact Button">
+            <Style Selector="Border.commandBar.compact Button, Border.commandBar.compact ToggleButton">
                 <Setter Property="Padding" Value="6" />
             </Style>
             <Style Selector="Border.commandBar.compact Border.separator">
@@ -75,7 +77,8 @@
                         Background="Transparent"
                         ClipToBounds="True"
                         Focusable="False">
-            <Border Width="{Binding WindowProps.Width}"
+            <Border Name="PreviewWindow"
+                    Width="{Binding WindowProps.Width}"
                     Height="{Binding WindowProps.Height}"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
@@ -173,6 +176,12 @@
                         Click="OnZoomOutClick">
                     <iconPacks:PackIconBootstrapIcons Kind="ZoomOut" />
                 </Button>
+                <Border Classes="separator" />
+                <ToggleButton ToolTip.Tip="{x:Static res:Strings.CommandBar_Pan}"
+                              IsCheckedChanged="OnPanModeChanged">
+                    <iconPacks:PackIconBootstrapIcons Kind="ArrowsMove" />
+                </ToggleButton>
+                <Border Classes="separator" />
                 <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_ResetZoom}"
                         Click="OnResetZoomClick">
                     <iconPacks:PackIconBootstrapIcons Kind="Crosshair" />
