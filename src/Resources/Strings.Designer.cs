@@ -268,6 +268,24 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Preview.
+        /// </summary>
+        public static string PreviewPanel_Mode_Preview {
+            get {
+                return ResourceManager.GetString("PreviewPanel_Mode_Preview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Query.
+        /// </summary>
+        public static string PreviewPanel_Mode_Query {
+            get {
+                return ResourceManager.GetString("PreviewPanel_Mode_Query", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Property.
         /// </summary>
         public static string RightPanel_Property {

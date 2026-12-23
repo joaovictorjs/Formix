@@ -167,6 +167,12 @@
 	<data name="FontWeight_ExtraBlack" xml:space="preserve">
 		<value>Extrapesada</value>
 	</data>
+	<data name="PreviewPanel_Mode_Preview" xml:space="preserve">
+		<value>Preview</value>
+	</data>
+	<data name="PreviewPanel_Mode_Query" xml:space="preserve">
+		<value>Consulta</value>
+	</data>
 	<data name="RightPanel_Property" xml:space="preserve">
 		<value>Propriedades</value>
 	</data>
