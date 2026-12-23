@@ -10,6 +10,7 @@ namespace Formix.ViewModels;
 public partial class FormBuilderViewModel(
     WindowPropsViewModel windowProps,
     CenterPanelViewModel centerPanel,
+    RightPanelViewModel rightPanel,
     IRunnerWindowService runnerWindowService) : ObservableObject
 {
     public ObservableCollection<ComponentViewModel> Components { get; } = [];
@@ -18,17 +19,10 @@ public partial class FormBuilderViewModel(
 
     public CenterPanelViewModel CenterPanel { get; } = centerPanel;
 
+    public RightPanelViewModel RightPanel { get; } = rightPanel;
+
     [ObservableProperty]
     public partial ComponentViewModel? SelectedComponent { get; set; }
-
-    [ObservableProperty]
-    public partial bool IsWindowTabSelected { get; set; }
-
-    [RelayCommand]
-    private void SelectPropertiesTab() => IsWindowTabSelected = false;
-
-    [RelayCommand]
-    private void SelectWindowTab() => IsWindowTabSelected = true;
 
     [RelayCommand]
     private Task RunAsync() =>

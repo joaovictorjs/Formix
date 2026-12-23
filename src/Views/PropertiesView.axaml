@@ -1,0 +1,295 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Formix.ViewModels"
+             xmlns:conv="using:Formix.Converters"
+             xmlns:res="using:Formix.Resources"
+             xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="450"
+             x:Class="Formix.Views.PropertiesView"
+             x:DataType="vm:FormBuilderViewModel">
+
+    <UserControl.Resources>
+        <conv:FontWeightToLocalizedTextConverter x:Key="FontWeightToLocalizedTextConverter" />
+        <conv:EnumEqualsConverter x:Key="EnumEqualsConverter" />
+    </UserControl.Resources>
+
+    <ScrollViewer>
+        <StackPanel Margin="12,8,12,12"
+                    Spacing="16"
+                    IsVisible="{Binding SelectedComponent, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <ContentControl Content="{Binding SelectedComponent}">
+                <ContentControl.DataTemplates>
+                    <DataTemplate DataType="vm:TextComponentViewModel">
+                        <StackPanel Spacing="16">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Text}" />
+                                <TextBox Text="{Binding Text}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Typography}" />
+                                <StackPanel Spacing="8">
+                                    <Grid ColumnDefinitions="*,*"
+                                          ColumnSpacing="8">
+                                        <NumericUpDown Grid.Column="0"
+                                                       MinWidth="0"
+                                                       ShowButtonSpinner="False"
+                                                       Minimum="1"
+                                                       FormatString="0"
+                                                       Value="{Binding FontSize}"
+                                                       PlaceholderText="{x:Static res:Strings.RightPanel_Property_FontSize}"
+                                                       ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_FontSize}" />
+                                        <ComboBox Grid.Column="1"
+                                                  MinWidth="0"
+                                                  HorizontalAlignment="Stretch"
+                                                  ItemsSource="{x:Static vm:TextComponentViewModel.AvailableFontWeights}"
+                                                  SelectedItem="{Binding FontWeight}"
+                                                  ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_FontWeight}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="FontWeight">
+                                                    <TextBlock Text="{Binding Converter={StaticResource FontWeightToLocalizedTextConverter}}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </Grid>
+                                    <Border Classes="radioGroup">
+                                        <Grid ColumnDefinitions="*,*,*,*"
+                                              ColumnSpacing="2">
+                                            <RadioButton Grid.Column="0"
+                                                         Classes="iconSegment"
+                                                         GroupName="TextAlignment"
+                                                         IsChecked="{Binding Alignment, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static TextAlignment.Left}}"
+                                                         ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_AlignmentLeft}">
+                                                <iconPacks:PackIconBootstrapIcons Kind="TextLeft" />
+                                            </RadioButton>
+                                            <RadioButton Grid.Column="1"
+                                                         Classes="iconSegment"
+                                                         GroupName="TextAlignment"
+                                                         IsChecked="{Binding Alignment, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static TextAlignment.Center}}"
+                                                         ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_AlignmentCenter}">
+                                                <iconPacks:PackIconBootstrapIcons Kind="TextCenter" />
+                                            </RadioButton>
+                                            <RadioButton Grid.Column="2"
+                                                         Classes="iconSegment"
+                                                         GroupName="TextAlignment"
+                                                         IsChecked="{Binding Alignment, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static TextAlignment.Right}}"
+                                                         ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_AlignmentRight}">
+                                                <iconPacks:PackIconBootstrapIcons Kind="TextRight" />
+                                            </RadioButton>
+                                            <RadioButton Grid.Column="3"
+                                                         Classes="iconSegment"
+                                                         GroupName="TextAlignment"
+                                                         IsChecked="{Binding Alignment, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static TextAlignment.Justify}}"
+                                                         ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_AlignmentJustify}">
+                                                <iconPacks:PackIconBootstrapIcons Kind="Justify" />
+                                            </RadioButton>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate DataType="vm:TextInputComponentViewModel">
+                        <StackPanel Spacing="16">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Label}" />
+                                <TextBox Text="{Binding Label}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Placeholder}" />
+                                <TextBox Text="{Binding Placeholder}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Binding}" />
+                                <TextBox Text="{Binding Binding}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate DataType="vm:DateInputComponentViewModel">
+                        <StackPanel Spacing="16">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Label}" />
+                                <TextBox Text="{Binding Label}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Binding}" />
+                                <TextBox Text="{Binding Binding}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate DataType="vm:CheckBoxComponentViewModel">
+                        <StackPanel Spacing="16">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Label}" />
+                                <TextBox Text="{Binding Label}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_InitialValue}" />
+                                <CheckBox IsChecked="{Binding IsChecked}">
+                                    <CheckBox.Styles>
+                                        <Style Selector="CheckBox">
+                                            <Setter Property="Content"
+                                                    Value="{x:Static res:Strings.RightPanel_Property_Unchecked}" />
+                                        </Style>
+                                        <Style Selector="CheckBox:checked">
+                                            <Setter Property="Content"
+                                                    Value="{x:Static res:Strings.RightPanel_Property_Checked}" />
+                                        </Style>
+                                    </CheckBox.Styles>
+                                </CheckBox>
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Binding}" />
+                                <TextBox Text="{Binding Binding}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate DataType="vm:GroupComponentViewModel">
+                        <StackPanel Spacing="16">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Flow}" />
+                                <Border Classes="radioGroup">
+                                    <Grid ColumnDefinitions="*,*"
+                                          ColumnSpacing="2">
+                                        <RadioButton Grid.Column="0"
+                                                     Classes="iconSegment"
+                                                     GroupName="GroupOrientation"
+                                                     IsChecked="{Binding Orientation, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static Orientation.Vertical}}"
+                                                     ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_FlowVertical}">
+                                            <StackPanel Orientation="Horizontal"
+                                                        Spacing="6">
+                                                <iconPacks:PackIconBootstrapIcons Kind="ArrowDown"
+                                                                                  VerticalAlignment="Center" />
+                                                <TextBlock Text="{x:Static res:Strings.RightPanel_Property_FlowVertical}"
+                                                           FontSize="12"
+                                                           VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </RadioButton>
+                                        <RadioButton Grid.Column="1"
+                                                     Classes="iconSegment"
+                                                     GroupName="GroupOrientation"
+                                                     IsChecked="{Binding Orientation, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static Orientation.Horizontal}}"
+                                                     ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_FlowHorizontal}">
+                                            <StackPanel Orientation="Horizontal"
+                                                        Spacing="6">
+                                                <iconPacks:PackIconBootstrapIcons Kind="ArrowRight"
+                                                                                  VerticalAlignment="Center" />
+                                                <TextBlock Text="{x:Static res:Strings.RightPanel_Property_FlowHorizontal}"
+                                                           FontSize="12"
+                                                           VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </RadioButton>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Spacing}" />
+                                <NumericUpDown MinWidth="0"
+                                               ShowButtonSpinner="False"
+                                               Minimum="0"
+                                               FormatString="0"
+                                               Value="{Binding Spacing}"
+                                               PlaceholderText="{x:Static res:Strings.RightPanel_Property_Spacing}"
+                                               ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_Spacing}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
+                    <DataTemplate DataType="vm:ComponentViewModel" />
+                </ContentControl.DataTemplates>
+            </ContentControl>
+
+            <ContentControl Content="{Binding SelectedComponent}">
+                <ContentControl.ContentTemplate>
+                    <DataTemplate x:DataType="vm:ComponentViewModel">
+                        <StackPanel Spacing="6">
+                            <TextBlock Classes="label"
+                                       Text="{x:Static res:Strings.RightPanel_Property_Margin}" />
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto"
+                                  ColumnSpacing="8"
+                                  RowSpacing="8">
+                                <NumericUpDown Grid.Row="0"
+                                               Grid.Column="0"
+                                               MinWidth="0"
+                                               ShowButtonSpinner="False"
+                                               Minimum="0"
+                                               FormatString="0"
+                                               Value="{Binding MarginLeft}"
+                                               PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginLeft}"
+                                               ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginLeft}">
+                                    <NumericUpDown.InnerLeftContent>
+                                        <TextBlock Classes="inputPrefix"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_MarginLeftPrefix}" />
+                                    </NumericUpDown.InnerLeftContent>
+                                </NumericUpDown>
+                                <NumericUpDown Grid.Row="0"
+                                               Grid.Column="1"
+                                               MinWidth="0"
+                                               ShowButtonSpinner="False"
+                                               Minimum="0"
+                                               FormatString="0"
+                                               Value="{Binding MarginRight}"
+                                               PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginRight}"
+                                               ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginRight}">
+                                    <NumericUpDown.InnerLeftContent>
+                                        <TextBlock Classes="inputPrefix"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_MarginRightPrefix}" />
+                                    </NumericUpDown.InnerLeftContent>
+                                </NumericUpDown>
+                                <NumericUpDown Grid.Row="1"
+                                               Grid.Column="0"
+                                               MinWidth="0"
+                                               ShowButtonSpinner="False"
+                                               Minimum="0"
+                                               FormatString="0"
+                                               Value="{Binding MarginTop}"
+                                               PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginTop}"
+                                               ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginTop}">
+                                    <NumericUpDown.InnerLeftContent>
+                                        <TextBlock Classes="inputPrefix"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_MarginTopPrefix}" />
+                                    </NumericUpDown.InnerLeftContent>
+                                </NumericUpDown>
+                                <NumericUpDown Grid.Row="1"
+                                               Grid.Column="1"
+                                               MinWidth="0"
+                                               ShowButtonSpinner="False"
+                                               Minimum="0"
+                                               FormatString="0"
+                                               Value="{Binding MarginBottom}"
+                                               PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginBottom}"
+                                               ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginBottom}">
+                                    <NumericUpDown.InnerLeftContent>
+                                        <TextBlock Classes="inputPrefix"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_MarginBottomPrefix}" />
+                                    </NumericUpDown.InnerLeftContent>
+                                </NumericUpDown>
+                            </Grid>
+                        </StackPanel>
+                    </DataTemplate>
+                </ContentControl.ContentTemplate>
+            </ContentControl>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

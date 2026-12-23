@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Formix.ViewModels"
+             xmlns:res="using:Formix.Resources"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="450"
+             x:Class="Formix.Views.WindowPropsView"
+             x:DataType="vm:FormBuilderViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="12,8,12,12"
+                    Spacing="16">
+            <StackPanel Spacing="6">
+                <TextBlock Classes="label"
+                           Text="{x:Static res:Strings.RightPanel_Window_Title}" />
+                <TextBox Text="{Binding WindowProps.Title}" />
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock Classes="label"
+                           Text="{x:Static res:Strings.RightPanel_Window_Dimensions}" />
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="8">
+                    <NumericUpDown Grid.Column="0"
+                                   MinWidth="0"
+                                   ShowButtonSpinner="False"
+                                   Minimum="0"
+                                   FormatString="0"
+                                   Value="{Binding WindowProps.Width}"
+                                   PlaceholderText="{x:Static res:Strings.RightPanel_Window_Width}"
+                                   ToolTip.Tip="{x:Static res:Strings.RightPanel_Window_Width}">
+                        <NumericUpDown.InnerLeftContent>
+                            <TextBlock Classes="inputPrefix"
+                                       Text="{x:Static res:Strings.RightPanel_Window_WidthPrefix}" />
+                        </NumericUpDown.InnerLeftContent>
+                    </NumericUpDown>
+                    <NumericUpDown Grid.Column="1"
+                                   MinWidth="0"
+                                   ShowButtonSpinner="False"
+                                   Minimum="0"
+                                   FormatString="0"
+                                   Value="{Binding WindowProps.Height}"
+                                   PlaceholderText="{x:Static res:Strings.RightPanel_Window_Height}"
+                                   ToolTip.Tip="{x:Static res:Strings.RightPanel_Window_Height}">
+                        <NumericUpDown.InnerLeftContent>
+                            <TextBlock Classes="inputPrefix"
+                                       Text="{x:Static res:Strings.RightPanel_Window_HeightPrefix}" />
+                        </NumericUpDown.InnerLeftContent>
+                    </NumericUpDown>
+                </Grid>
+                <CheckBox Margin="0,4,0,0"
+                          IsChecked="{Binding WindowProps.Resizable}"
+                          Content="{x:Static res:Strings.RightPanel_Window_Resizable}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

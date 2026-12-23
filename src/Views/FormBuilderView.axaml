@@ -13,6 +13,7 @@
             <x:Arguments>
                 <vm:WindowPropsViewModel />
                 <vm:CenterPanelViewModel />
+                <vm:RightPanelViewModel />
                 <x:Null />
             </x:Arguments>
         </vm:FormBuilderViewModel>
