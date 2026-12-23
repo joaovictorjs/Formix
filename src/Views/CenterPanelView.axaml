@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Formix.ViewModels"
+             xmlns:views="using:Formix.Views"
+             xmlns:conv="using:Formix.Converters"
+             xmlns:res="using:Formix.Resources"
+             xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="450"
+             x:Class="Formix.Views.CenterPanelView"
+             x:DataType="vm:FormBuilderViewModel">
+
+    <UserControl.Resources>
+        <conv:EnumEqualsConverter x:Key="EnumEqualsConverter" />
+    </UserControl.Resources>
+
+    <Grid>
+        <views:PreviewView Name="PreviewView"
+                           IsVisible="{Binding CenterPanel.IsPreviewMode}" />
+
+        <views:QueryView IsVisible="{Binding CenterPanel.IsQueryMode}" />
+
+        <Border Classes="radioGroup floating"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="16,16,0,0">
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="2">
+                <RadioButton Grid.Column="0"
+                             Classes="iconSegment"
+                             GroupName="CenterPanelMode"
+                             IsChecked="{Binding CenterPanel.Mode, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:CenterPanelMode.Preview}}">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="6">
+                        <iconPacks:PackIconBootstrapIcons Kind="Eye"
+                                                          VerticalAlignment="Center" />
+                        <TextBlock Text="{x:Static res:Strings.CenterPanel_Mode_Preview}"
+                                   FontSize="12"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton Grid.Column="1"
+                             Classes="iconSegment"
+                             GroupName="CenterPanelMode"
+                             IsChecked="{Binding CenterPanel.Mode, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:CenterPanelMode.Query}}">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="6">
+                        <iconPacks:PackIconBootstrapIcons Kind="CodeSlash"
+                                                          VerticalAlignment="Center" />
+                        <TextBlock Text="{x:Static res:Strings.CenterPanel_Mode_Query}"
+                                   FontSize="12"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </RadioButton>
+            </Grid>
+        </Border>
+
+        <Border Classes="commandBar compact"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="0,16,16,0">
+            <StackPanel Orientation="Horizontal" Spacing="2">
+                <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Run}"
+                        Command="{Binding RunCommand}">
+                    <iconPacks:PackIconBootstrapIcons Kind="Play" />
+                </Button>
+                <StackPanel Orientation="Horizontal"
+                            Spacing="2"
+                            IsVisible="{Binding CenterPanel.IsPreviewMode}">
+                    <Border Classes="separator" />
+                    <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_ZoomIn}"
+                            Click="OnZoomInClick">
+                        <iconPacks:PackIconBootstrapIcons Kind="ZoomIn" />
+                    </Button>
+                    <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_ZoomOut}"
+                            Click="OnZoomOutClick">
+                        <iconPacks:PackIconBootstrapIcons Kind="ZoomOut" />
+                    </Button>
+                    <Border Classes="separator" />
+                    <ToggleButton ToolTip.Tip="{x:Static res:Strings.CommandBar_Pan}"
+                                  IsCheckedChanged="OnPanModeChanged">
+                        <iconPacks:PackIconBootstrapIcons Kind="ArrowsMove" />
+                    </ToggleButton>
+                    <Border Classes="separator" />
+                    <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_ResetZoom}"
+                            Click="OnResetZoomClick">
+                        <iconPacks:PackIconBootstrapIcons Kind="Crosshair" />
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+
+</UserControl>

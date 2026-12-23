@@ -270,18 +270,18 @@ namespace Formix.Resources {
         /// <summary>
         ///   Looks up a localized string similar to Preview.
         /// </summary>
-        public static string PreviewPanel_Mode_Preview {
+        public static string CenterPanel_Mode_Preview {
             get {
-                return ResourceManager.GetString("PreviewPanel_Mode_Preview", resourceCulture);
+                return ResourceManager.GetString("CenterPanel_Mode_Preview", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Query.
         /// </summary>
-        public static string PreviewPanel_Mode_Query {
+        public static string CenterPanel_Mode_Query {
             get {
-                return ResourceManager.GetString("PreviewPanel_Mode_Query", resourceCulture);
+                return ResourceManager.GetString("CenterPanel_Mode_Query", resourceCulture);
             }
         }
         

@@ -167,10 +167,10 @@
 	<data name="FontWeight_ExtraBlack" xml:space="preserve">
 		<value>Extra Black</value>
 	</data>
-	<data name="PreviewPanel_Mode_Preview" xml:space="preserve">
+	<data name="CenterPanel_Mode_Preview" xml:space="preserve">
 		<value>Preview</value>
 	</data>
-	<data name="PreviewPanel_Mode_Query" xml:space="preserve">
+	<data name="CenterPanel_Mode_Query" xml:space="preserve">
 		<value>Query</value>
 	</data>
 	<data name="RightPanel_Property" xml:space="preserve">

@@ -41,6 +41,7 @@ public partial class App : Application
         services.AddSingleton<IApplicationService, ApplicationService>();
         services.AddSingleton<IRunnerWindowService, RunnerWindowService>();
         services.AddTransient<WindowPropsViewModel>();
+        services.AddTransient<CenterPanelViewModel>();
         services.AddTransient<FormBuilderViewModel>();
         services.AddTransient<FormBuilderView>();
     }

@@ -7,31 +7,19 @@ using Formix.Services;
 
 namespace Formix.ViewModels;
 
-public enum BuilderMode
-{
-    Preview,
-    Query
-}
-
 public partial class FormBuilderViewModel(
     WindowPropsViewModel windowProps,
+    CenterPanelViewModel centerPanel,
     IRunnerWindowService runnerWindowService) : ObservableObject
 {
     public ObservableCollection<ComponentViewModel> Components { get; } = [];
 
     public WindowPropsViewModel WindowProps { get; } = windowProps;
 
+    public CenterPanelViewModel CenterPanel { get; } = centerPanel;
+
     [ObservableProperty]
     public partial ComponentViewModel? SelectedComponent { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsPreviewMode))]
-    [NotifyPropertyChangedFor(nameof(IsQueryMode))]
-    public partial BuilderMode Mode { get; set; } = BuilderMode.Preview;
-
-    public bool IsPreviewMode => Mode == BuilderMode.Preview;
-
-    public bool IsQueryMode => Mode == BuilderMode.Query;
 
     [ObservableProperty]
     public partial bool IsWindowTabSelected { get; set; }

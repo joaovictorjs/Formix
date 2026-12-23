@@ -12,6 +12,7 @@
         <vm:FormBuilderViewModel>
             <x:Arguments>
                 <vm:WindowPropsViewModel />
+                <vm:CenterPanelViewModel />
                 <x:Null />
             </x:Arguments>
         </vm:FormBuilderViewModel>
@@ -32,7 +33,7 @@
                       Width="6"
                       Margin="0,0,-3,0" />
 
-        <views:PreviewPanelView Grid.Column="1" />
+        <views:CenterPanelView Grid.Column="1" />
 
         <views:RightPanelView Grid.Column="2" />
 
