@@ -17,5 +17,6 @@
         <StyleInclude Source="avares://IconPacks.Avalonia.BootstrapIcons/BootstrapIcons.axaml" />
         <StyleInclude Source="/Themes/GridSplitter.axaml" />
         <StyleInclude Source="/Themes/PackIconBootstrapIcons.axaml" />
+        <StyleInclude Source="/Themes/RadioGroup.axaml" />
     </Application.Styles>
 </Application>
