@@ -430,6 +430,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Binding.
+        /// </summary>
+        public static string RightPanel_Property_Binding {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_Binding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Margin.
         /// </summary>
         public static string RightPanel_Property_Margin {

@@ -221,6 +221,9 @@
 	<data name="RightPanel_Property_AlignmentJustify" xml:space="preserve">
 		<value>Justify</value>
 	</data>
+	<data name="RightPanel_Property_Binding" xml:space="preserve">
+		<value>Binding</value>
+	</data>
 	<data name="RightPanel_Property_Margin" xml:space="preserve">
 		<value>Margin</value>
 	</data>

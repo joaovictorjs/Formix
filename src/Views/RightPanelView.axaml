@@ -198,6 +198,12 @@
                                                    Text="{x:Static res:Strings.RightPanel_Property_Placeholder}" />
                                         <TextBox Text="{Binding Placeholder}" />
                                     </StackPanel>
+
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Classes="label"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_Binding}" />
+                                        <TextBox Text="{Binding Binding}" />
+                                    </StackPanel>
                                 </StackPanel>
                             </DataTemplate>
                             <DataTemplate DataType="vm:DateInputComponentViewModel">
@@ -206,6 +212,12 @@
                                         <TextBlock Classes="label"
                                                    Text="{x:Static res:Strings.RightPanel_Property_Label}" />
                                         <TextBox Text="{Binding Label}" />
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Classes="label"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_Binding}" />
+                                        <TextBox Text="{Binding Binding}" />
                                     </StackPanel>
                                 </StackPanel>
                             </DataTemplate>
@@ -232,6 +244,12 @@
                                                 </Style>
                                             </CheckBox.Styles>
                                         </CheckBox>
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Classes="label"
+                                                   Text="{x:Static res:Strings.RightPanel_Property_Binding}" />
+                                        <TextBox Text="{Binding Binding}" />
                                     </StackPanel>
                                 </StackPanel>
                             </DataTemplate>

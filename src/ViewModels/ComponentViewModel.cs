@@ -18,6 +18,9 @@ public abstract partial class ComponentViewModel : ObservableObject
     public ObservableCollection<ComponentViewModel>? Children { get; protected set; }
 
     [ObservableProperty]
+    public partial string? Binding { get; set; }
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Margin))]
     public partial double MarginLeft { get; set; }
 
@@ -40,6 +43,7 @@ public abstract partial class ComponentViewModel : ObservableObject
     protected void CopyBasePropertiesTo(ComponentViewModel target)
     {
         target.Name = Name;
+        target.Binding = Binding;
         target.MarginLeft = MarginLeft;
         target.MarginRight = MarginRight;
         target.MarginTop = MarginTop;
