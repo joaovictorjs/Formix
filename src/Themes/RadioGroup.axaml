@@ -48,4 +48,18 @@
         <Setter Property="Width" Value="14" />
         <Setter Property="Height" Value="14" />
     </Style>
+    <Style Selector="Border.radioGroup.floating">
+        <Setter Property="ZIndex" Value="10" />
+        <Setter Property="Padding" Value="3" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorSecondaryBrush}" />
+    </Style>
+    <Style Selector="Border.radioGroup.floating RadioButton.iconSegment">
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <Style Selector="Border.radioGroup.floating RadioButton.iconSegment iconPacks|PackIconBootstrapIcons">
+        <Setter Property="Width" Value="12" />
+        <Setter Property="Height" Value="12" />
+    </Style>
 </Styles>
