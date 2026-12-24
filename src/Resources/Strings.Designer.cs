@@ -779,5 +779,14 @@ namespace Formix.Resources {
                 return ResourceManager.GetString("Runner_ExecuteQuery", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to -- Use @parameter_name matching each component&apos;s Binding property.
+        /// </summary>
+        public static string Query_Default {
+            get {
+                return ResourceManager.GetString("Query_Default", resourceCulture);
+            }
+        }
     }
 }

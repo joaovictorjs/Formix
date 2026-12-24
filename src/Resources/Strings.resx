@@ -338,4 +338,16 @@
 	<data name="Runner_ExecuteQuery" xml:space="preserve">
 		<value>Execute query</value>
 	</data>
+	<data name="Query_Default" xml:space="preserve">
+		<value>-- Use @parameter_name matching each component's Binding property
+SELECT
+    id,
+    name,
+    created_at
+FROM users
+WHERE name ILIKE '%' || @name || '%'
+  AND created_at &gt;= @start_date
+  AND active = @active
+ORDER BY created_at DESC;</value>
+	</data>
 </root>

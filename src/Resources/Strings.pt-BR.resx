@@ -338,4 +338,16 @@
 	<data name="Runner_ExecuteQuery" xml:space="preserve">
 		<value>Executar consulta</value>
 	</data>
+	<data name="Query_Default" xml:space="preserve">
+		<value>-- Use @nome_parametro com o mesmo nome definido na propriedade Vínculo do componente
+SELECT
+    id,
+    nome,
+    criado_em
+FROM usuarios
+WHERE nome ILIKE '%' || @nome || '%'
+  AND criado_em &gt;= @data_inicio
+  AND ativo = @ativo
+ORDER BY criado_em DESC;</value>
+	</data>
 </root>

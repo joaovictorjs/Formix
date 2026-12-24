@@ -3,6 +3,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Formix.Resources;
 using Formix.Services;
 
 namespace Formix.ViewModels;
@@ -28,7 +29,7 @@ public partial class FormBuilderViewModel(
     public partial ComponentViewModel? SelectedComponent { get; set; }
 
     [ObservableProperty]
-    public partial string Query { get; set; } = string.Empty;
+    public partial string Query { get; set; } = Strings.Query_Default;
 
     [RelayCommand]
     private Task RunAsync() =>
