@@ -4,7 +4,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <Version>1.0.0</Version>
-    <ApplicationIcon>Assets\avalonia-logo.ico</ApplicationIcon>
+    <ApplicationIcon>Assets/avalonia-logo.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
 
@@ -47,60 +47,4 @@
       <LastGenOutput>Strings.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
-
-  <Target Name="BuildWindowsInstaller"
-          AfterTargets="Publish"
-          Condition="$([MSBuild]::IsOSPlatform('Windows'))
-                     And '$(BuildWindowsInstaller)' != 'false'
-                     And ('$(RuntimeIdentifier)' == '' Or $([System.String]::Copy('$(RuntimeIdentifier)').StartsWith('win', System.StringComparison.OrdinalIgnoreCase)))">
-    <Exec Command="where.exe /Q $PATH:iscc"
-          IgnoreExitCode="true"
-          IgnoreStandardErrorWarningFormat="true"
-          StandardOutputImportance="Low"
-          StandardErrorImportance="Low">
-      <Output TaskParameter="ExitCode" PropertyName="_IsccExitCode" />
-    </Exec>
-
-    <Message Condition="'$(_IsccExitCode)' != '0'"
-             Importance="High"
-             Text="ISCC not found in PATH; skipping Windows installer generation." />
-
-    <PropertyGroup Condition="'$(_IsccExitCode)' == '0'">
-      <_InstallerScriptPath Condition="'$(InstallerScriptPath)' != ''">$([System.IO.Path]::GetFullPath('$(InstallerScriptPath)'))</_InstallerScriptPath>
-      <_InstallerScriptPath Condition="'$(_InstallerScriptPath)' == ''">$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '..', 'installer', 'Formix.iss'))</_InstallerScriptPath>
-      <_ResolvedPublishDir>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(PublishDir)'))</_ResolvedPublishDir>
-      <_InstallerPublishDir>$([System.String]::Copy('$(_ResolvedPublishDir)').TrimEnd('\').TrimEnd('/'))</_InstallerPublishDir>
-      <_ResolvedInstallerOutputDir Condition="'$(InstallerOutputDir)' != ''">$([MSBuild]::NormalizeDirectory('$([System.IO.Path]::GetFullPath('$(InstallerOutputDir)'))'))</_ResolvedInstallerOutputDir>
-      <_ResolvedInstallerOutputDir Condition="'$(_ResolvedInstallerOutputDir)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(OutDir)', 'installer'))</_ResolvedInstallerOutputDir>
-      <_InstallerOutputDir>$([System.String]::Copy('$(_ResolvedInstallerOutputDir)').TrimEnd('\').TrimEnd('/'))</_InstallerOutputDir>
-      <_InstallerEffectiveRid Condition="'$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</_InstallerEffectiveRid>
-      <_InstallerEffectiveRid Condition="'$(_InstallerEffectiveRid)' == ''">$(NETCoreSdkRuntimeIdentifier)</_InstallerEffectiveRid>
-      <_InstallerArch>x64</_InstallerArch>
-      <_InstallerArch Condition="$([System.String]::Copy('$(_InstallerEffectiveRid)').EndsWith('-arm64', System.StringComparison.OrdinalIgnoreCase))">arm64</_InstallerArch>
-      <_InstallerArch Condition="$([System.String]::Copy('$(_InstallerEffectiveRid)').EndsWith('-x86', System.StringComparison.OrdinalIgnoreCase))">x86</_InstallerArch>
-      <_InstallerAppName Condition="'$(Product)' != ''">$(Product)</_InstallerAppName>
-      <_InstallerAppName Condition="'$(_InstallerAppName)' == ''">$(AssemblyName)</_InstallerAppName>
-      <_InstallerVersion Condition="'$(Version)' != ''">$(Version)</_InstallerVersion>
-      <_InstallerVersion Condition="'$(_InstallerVersion)' == ''">1.0.0</_InstallerVersion>
-      <_InstallerExeName>$(AssemblyName).exe</_InstallerExeName>
-      <_InstallerIconPath Condition="'$(ApplicationIcon)' != ''">$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(ApplicationIcon)'))</_InstallerIconPath>
-      <_InstallerIconArg Condition="'$(_InstallerIconPath)' != '' And Exists('$(_InstallerIconPath)')"> &quot;/DSetupIconFile=$(_InstallerIconPath)&quot;</_InstallerIconArg>
-    </PropertyGroup>
-
-    <Error Condition="'$(_IsccExitCode)' == '0' And !Exists('$(_InstallerScriptPath)')"
-           Text="Inno Setup script not found at '$(_InstallerScriptPath)'." />
-
-    <Error Condition="'$(_IsccExitCode)' == '0' And !Exists('$(_ResolvedPublishDir)$(_InstallerExeName)')"
-           Text="Published executable not found at '$(_ResolvedPublishDir)$(_InstallerExeName)'." />
-
-    <MakeDir Condition="'$(_IsccExitCode)' == '0'"
-             Directories="$(_ResolvedInstallerOutputDir)" />
-
-    <Message Condition="'$(_IsccExitCode)' == '0'"
-             Importance="High"
-             Text="Generating Windows installer with ISCC into '$(_InstallerOutputDir)'..." />
-
-    <Exec Condition="'$(_IsccExitCode)' == '0'"
-          Command="iscc &quot;/DAppName=$(_InstallerAppName)&quot; &quot;/DAppVersion=$(_InstallerVersion)&quot; &quot;/DAppExeName=$(_InstallerExeName)&quot; &quot;/DAppArch=$(_InstallerArch)&quot; &quot;/DPublishDir=$(_InstallerPublishDir)&quot; &quot;/DOutputDir=$(_InstallerOutputDir)&quot;$(_InstallerIconArg) &quot;$(_InstallerScriptPath)&quot;" />
-  </Target>
 </Project>
