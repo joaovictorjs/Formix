@@ -12,15 +12,20 @@ public sealed class PostgresService : IPostgresService
 {
     private const int ConnectionTimeoutSeconds = 5;
 
-    public async Task<Result> TestConnectionAsync(ConnectionConfig config, CancellationToken cancellationToken = default)
+    public async Task<Result> TestConnectionAsync(ConnectionProps props, CancellationToken cancellationToken = default)
     {
+        if (props.Validate() is Error validationError)
+        {
+            return validationError;
+        }
+
         var builder = new NpgsqlConnectionStringBuilder
         {
-            Host = config.Host,
-            Port = config.Port,
-            Database = config.Database,
-            Username = config.Username,
-            Password = config.Password,
+            Host = props.Host.Trim(),
+            Port = props.Port!.Value,
+            Database = (props.Database ?? string.Empty).Trim(),
+            Username = (props.Username ?? string.Empty).Trim(),
+            Password = props.Password ?? string.Empty,
             Timeout = ConnectionTimeoutSeconds,
             Pooling = false
         };

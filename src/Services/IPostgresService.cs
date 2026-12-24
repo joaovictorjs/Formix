@@ -6,5 +6,5 @@ namespace Formix.Services;
 
 public interface IPostgresService
 {
-    Task<Result> TestConnectionAsync(ConnectionConfig config, CancellationToken cancellationToken = default);
+    Task<Result> TestConnectionAsync(ConnectionProps props, CancellationToken cancellationToken = default);
 }

@@ -33,22 +33,24 @@ public partial class ConnectionViewModel(
     [RelayCommand]
     private async Task TestConnectionAsync(CancellationToken cancellationToken)
     {
-        var configResult = ConnectionConfig.Create(Host, Port, Database, Username, Password);
+        var props = new ConnectionProps
+        {
+            Host = Host.Trim(),
+            Port = Port,
+            Database = Database.Trim(),
+            Username = Username.Trim(),
+            Password = Password
+        };
 
-        if (configResult is Error configError)
+        if (props.Validate() is Error validationError)
         {
             await messageBoxService.ShowErrorAsync(
                 Strings.RightPanel_Connection_TestConnection,
-                configError.Message);
+                validationError.Message);
             return;
         }
 
-        if (configResult is not ConnectionConfig config)
-        {
-            return;
-        }
-
-        var result = await postgresService.TestConnectionAsync(config, cancellationToken);
+        var result = await postgresService.TestConnectionAsync(props, cancellationToken);
 
         if (result is Error error)
         {
