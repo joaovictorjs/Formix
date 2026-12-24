@@ -30,4 +30,14 @@ public partial class CenterPanelView : UserControl
     {
         PreviewView.ResetZoom();
     }
+
+    private void OnIncreaseFontSizeClick(object? sender, RoutedEventArgs e)
+    {
+        QueryView.IncreaseFontSize();
+    }
+
+    private void OnDecreaseFontSizeClick(object? sender, RoutedEventArgs e)
+    {
+        QueryView.DecreaseFontSize();
+    }
 }

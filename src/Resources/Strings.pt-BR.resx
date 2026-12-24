@@ -131,6 +131,12 @@
 	<data name="CommandBar_ResetZoom" xml:space="preserve">
 		<value>Centralizar</value>
 	</data>
+	<data name="CommandBar_IncreaseFontSize" xml:space="preserve">
+		<value>Aumentar fonte</value>
+	</data>
+	<data name="CommandBar_DecreaseFontSize" xml:space="preserve">
+		<value>Diminuir fonte</value>
+	</data>
 	<data name="ComponentList_Remove" xml:space="preserve">
 		<value>Remover</value>
 	</data>

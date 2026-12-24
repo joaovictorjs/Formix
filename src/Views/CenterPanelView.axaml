@@ -19,7 +19,8 @@
         <views:PreviewView Name="PreviewView"
                            IsVisible="{Binding CenterPanel.IsPreviewMode}" />
 
-        <views:QueryView IsVisible="{Binding CenterPanel.IsQueryMode}" />
+        <views:QueryView Name="QueryView"
+                         IsVisible="{Binding CenterPanel.IsQueryMode}" />
 
         <Border Classes="radioGroup floating"
                 HorizontalAlignment="Left"
@@ -86,6 +87,19 @@
                     <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_ResetZoom}"
                             Click="OnResetZoomClick">
                         <iconPacks:PackIconBootstrapIcons Kind="Crosshair" />
+                    </Button>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal"
+                            Spacing="2"
+                            IsVisible="{Binding CenterPanel.IsQueryMode}">
+                    <Border Classes="separator" />
+                    <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_IncreaseFontSize}"
+                            Click="OnIncreaseFontSizeClick">
+                        <iconPacks:PackIconBootstrapIcons Kind="ZoomIn" />
+                    </Button>
+                    <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_DecreaseFontSize}"
+                            Click="OnDecreaseFontSizeClick">
+                        <iconPacks:PackIconBootstrapIcons Kind="ZoomOut" />
                     </Button>
                 </StackPanel>
             </StackPanel>

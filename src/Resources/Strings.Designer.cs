@@ -142,6 +142,24 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Increase font size.
+        /// </summary>
+        public static string CommandBar_IncreaseFontSize {
+            get {
+                return ResourceManager.GetString("CommandBar_IncreaseFontSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Decrease font size.
+        /// </summary>
+        public static string CommandBar_DecreaseFontSize {
+            get {
+                return ResourceManager.GetString("CommandBar_DecreaseFontSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Text.
         /// </summary>
         public static string CommandBar_Text {

@@ -131,6 +131,12 @@
 	<data name="CommandBar_ResetZoom" xml:space="preserve">
 		<value>Reset view</value>
 	</data>
+	<data name="CommandBar_IncreaseFontSize" xml:space="preserve">
+		<value>Increase font size</value>
+	</data>
+	<data name="CommandBar_DecreaseFontSize" xml:space="preserve">
+		<value>Decrease font size</value>
+	</data>
 	<data name="ComponentList_Remove" xml:space="preserve">
 		<value>Remove</value>
 	</data>
