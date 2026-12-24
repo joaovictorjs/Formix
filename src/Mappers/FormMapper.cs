@@ -1,0 +1,74 @@
+using System.Linq;
+using Formix.Models;
+using Formix.ViewModels;
+
+namespace Formix.Mappers;
+
+public static class FormMapper
+{
+    public static WindowProps ToModel(WindowPropsViewModel viewModel) => new()
+    {
+        Title = viewModel.Title,
+        Width = viewModel.Width,
+        Height = viewModel.Height,
+        Resizable = viewModel.Resizable
+    };
+
+    public static ConnectionProps ToModel(ConnectionViewModel viewModel) => new()
+    {
+        Host = viewModel.Host.Trim(),
+        Port = viewModel.Port,
+        Database = viewModel.Database.Trim(),
+        Username = viewModel.Username.Trim(),
+        Password = viewModel.KeepPassword ? viewModel.Password : null
+    };
+
+    public static FormDefinition ToModel(FormBuilderViewModel viewModel) => new()
+    {
+        Window = ToModel(viewModel.WindowProps),
+        Connection = ToModel(viewModel.Connection),
+        Query = viewModel.Query,
+        Components = [.. viewModel.Components.Select(ComponentMapper.ToModel)]
+    };
+
+    public static void Apply(WindowPropsViewModel viewModel, WindowProps model)
+    {
+        viewModel.Title = model.Title ?? "Formix";
+        viewModel.Width = model.Width;
+        viewModel.Height = model.Height;
+        viewModel.Resizable = model.Resizable;
+    }
+
+    public static void Apply(ConnectionViewModel viewModel, ConnectionProps model)
+    {
+        viewModel.Host = model.Host ?? string.Empty;
+        viewModel.Port = model.Port;
+        viewModel.Database = model.Database ?? string.Empty;
+        viewModel.Username = model.Username ?? string.Empty;
+        viewModel.Password = model.Password ?? string.Empty;
+        viewModel.KeepPassword = model.Password is not null;
+    }
+
+    public static void Apply(FormBuilderViewModel viewModel, FormDefinition model)
+    {
+        Apply(viewModel.WindowProps, model.Window ?? new WindowProps());
+        Apply(viewModel.Connection, model.Connection ?? new ConnectionProps());
+        viewModel.Query = model.Query ?? string.Empty;
+
+        viewModel.SelectedComponent = null;
+        viewModel.Components.Clear();
+
+        if (model.Components is not null)
+        {
+            foreach (var component in model.Components)
+            {
+                if (component is null)
+                {
+                    continue;
+                }
+
+                viewModel.Components.Add(ComponentMapper.ToViewModel(component));
+            }
+        }
+    }
+}
