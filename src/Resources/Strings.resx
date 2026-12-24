@@ -350,4 +350,19 @@ WHERE name ILIKE '%' || @name || '%'
   AND active = @active
 ORDER BY created_at DESC;</value>
 	</data>
+	<data name="Menu_File" xml:space="preserve">
+		<value>File</value>
+	</data>
+	<data name="Menu_File_Open" xml:space="preserve">
+		<value>Open</value>
+	</data>
+	<data name="Menu_File_Save" xml:space="preserve">
+		<value>Save</value>
+	</data>
+	<data name="Menu_File_SaveAs" xml:space="preserve">
+		<value>Save as</value>
+	</data>
+	<data name="Menu_File_Exit" xml:space="preserve">
+		<value>Exit</value>
+	</data>
 </root>

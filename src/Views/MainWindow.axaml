@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Formix.ViewModels"
         xmlns:views="using:Formix.Views"
+        xmlns:res="using:Formix.Resources"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
@@ -15,6 +16,23 @@
         MinHeight="720"
         WindowStartupLocation="CenterScreen">
 
-    <views:FormBuilderView DataContext="{Binding FormBuilderViewModel}" />
+    <Grid RowDefinitions="Auto,*">
+        <Border Grid.Row="0"
+                BorderThickness="0,0,0,1"
+                BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+            <Menu>
+                <MenuItem Header="{x:Static res:Strings.Menu_File}">
+                    <MenuItem Header="{x:Static res:Strings.Menu_File_Open}" />
+                    <MenuItem Header="{x:Static res:Strings.Menu_File_Save}" />
+                    <MenuItem Header="{x:Static res:Strings.Menu_File_SaveAs}" />
+                    <Separator />
+                    <MenuItem Header="{x:Static res:Strings.Menu_File_Exit}" />
+                </MenuItem>
+            </Menu>
+        </Border>
+
+        <views:FormBuilderView Grid.Row="1"
+                               DataContext="{Binding FormBuilderViewModel}" />
+    </Grid>
 
 </Window>

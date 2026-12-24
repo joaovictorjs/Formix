@@ -350,4 +350,19 @@ WHERE nome ILIKE '%' || @nome || '%'
   AND ativo = @ativo
 ORDER BY criado_em DESC;</value>
 	</data>
+	<data name="Menu_File" xml:space="preserve">
+		<value>Arquivo</value>
+	</data>
+	<data name="Menu_File_Open" xml:space="preserve">
+		<value>Abrir</value>
+	</data>
+	<data name="Menu_File_Save" xml:space="preserve">
+		<value>Salvar</value>
+	</data>
+	<data name="Menu_File_SaveAs" xml:space="preserve">
+		<value>Salvar como</value>
+	</data>
+	<data name="Menu_File_Exit" xml:space="preserve">
+		<value>Sair</value>
+	</data>
 </root>
