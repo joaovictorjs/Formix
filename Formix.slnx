@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path="AGENTS.md" />
+    <File Path="installer/Formix.iss" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Formix.csproj" />
