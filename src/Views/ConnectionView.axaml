@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Formix.ViewModels"
+             xmlns:res="using:Formix.Resources"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="450"
+             x:Class="Formix.Views.ConnectionView"
+             x:DataType="vm:FormBuilderViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="12,8,12,12"
+                    Spacing="16">
+            <Grid ColumnDefinitions="2*,*"
+                  ColumnSpacing="8">
+                <StackPanel Grid.Column="0"
+                            Spacing="6">
+                    <TextBlock Classes="label"
+                               Text="{x:Static res:Strings.RightPanel_Connection_Host}" />
+                    <TextBox MinWidth="0"
+                             Text="{Binding Connection.Host}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1"
+                            Spacing="6">
+                    <TextBlock Classes="label"
+                               Text="{x:Static res:Strings.RightPanel_Connection_Port}" />
+                    <NumericUpDown MinWidth="0"
+                                   ShowButtonSpinner="False"
+                                   Minimum="1"
+                                   Maximum="65535"
+                                   FormatString="0"
+                                   Value="{Binding Connection.Port}" />
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Spacing="6">
+                <TextBlock Classes="label"
+                           Text="{x:Static res:Strings.RightPanel_Connection_Database}" />
+                <TextBox Text="{Binding Connection.Database}" />
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="8">
+                    <StackPanel Grid.Column="0"
+                                Spacing="6">
+                        <TextBlock Classes="label"
+                                   Text="{x:Static res:Strings.RightPanel_Connection_Username}" />
+                        <TextBox MinWidth="0"
+                                 Text="{Binding Connection.Username}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1"
+                                Spacing="6">
+                        <TextBlock Classes="label"
+                                   Text="{x:Static res:Strings.RightPanel_Connection_Password}" />
+                        <TextBox MinWidth="0"
+                                 Classes="revealPasswordButton"
+                                 PasswordChar="•"
+                                 Text="{Binding Connection.Password}" />
+                    </StackPanel>
+                </Grid>
+
+                <CheckBox Margin="0,4,0,0"
+                          IsChecked="{Binding Connection.KeepPassword}"
+                          Content="{x:Static res:Strings.RightPanel_Connection_KeepPassword}" />
+            </StackPanel>
+
+            <Button HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Command="{Binding Connection.TestConnectionCommand}"
+                    Content="{x:Static res:Strings.RightPanel_Connection_TestConnection}" />
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

@@ -281,6 +281,30 @@
 	<data name="RightPanel_Window_Resizable" xml:space="preserve">
 		<value>Redimensionável</value>
 	</data>
+	<data name="RightPanel_Connection" xml:space="preserve">
+		<value>Conexão</value>
+	</data>
+	<data name="RightPanel_Connection_Host" xml:space="preserve">
+		<value>Host</value>
+	</data>
+	<data name="RightPanel_Connection_Port" xml:space="preserve">
+		<value>Porta</value>
+	</data>
+	<data name="RightPanel_Connection_Database" xml:space="preserve">
+		<value>Banco de dados</value>
+	</data>
+	<data name="RightPanel_Connection_Username" xml:space="preserve">
+		<value>Usuário</value>
+	</data>
+	<data name="RightPanel_Connection_Password" xml:space="preserve">
+		<value>Senha</value>
+	</data>
+	<data name="RightPanel_Connection_KeepPassword" xml:space="preserve">
+		<value>Manter senha</value>
+	</data>
+	<data name="RightPanel_Connection_TestConnection" xml:space="preserve">
+		<value>Testar conexão</value>
+	</data>
 	<data name="Runner_ExecuteQuery" xml:space="preserve">
 		<value>Executar consulta</value>
 	</data>

@@ -51,6 +51,10 @@
                         Classes.selected="{Binding RightPanel.IsWindowTabSelected}"
                         Command="{Binding RightPanel.SelectWindowTabCommand}"
                         Content="{x:Static res:Strings.RightPanel_Window}" />
+                <Button Classes="tab"
+                        Classes.selected="{Binding RightPanel.IsConnectionTabSelected}"
+                        Command="{Binding RightPanel.SelectConnectionTabCommand}"
+                        Content="{x:Static res:Strings.RightPanel_Connection}" />
             </StackPanel>
 
             <views:PropertiesView Grid.Row="1"
@@ -58,6 +62,9 @@
 
             <views:WindowPropsView Grid.Row="1"
                                    IsVisible="{Binding RightPanel.IsWindowTabSelected}" />
+
+            <views:ConnectionView Grid.Row="1"
+                                  IsVisible="{Binding RightPanel.IsConnectionTabSelected}" />
         </Grid>
     </Border>
 

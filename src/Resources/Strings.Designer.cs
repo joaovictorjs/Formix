@@ -610,6 +610,78 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Connection.
+        /// </summary>
+        public static string RightPanel_Connection {
+            get {
+                return ResourceManager.GetString("RightPanel_Connection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Database.
+        /// </summary>
+        public static string RightPanel_Connection_Database {
+            get {
+                return ResourceManager.GetString("RightPanel_Connection_Database", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Host.
+        /// </summary>
+        public static string RightPanel_Connection_Host {
+            get {
+                return ResourceManager.GetString("RightPanel_Connection_Host", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password.
+        /// </summary>
+        public static string RightPanel_Connection_Password {
+            get {
+                return ResourceManager.GetString("RightPanel_Connection_Password", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port.
+        /// </summary>
+        public static string RightPanel_Connection_Port {
+            get {
+                return ResourceManager.GetString("RightPanel_Connection_Port", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Username.
+        /// </summary>
+        public static string RightPanel_Connection_Username {
+            get {
+                return ResourceManager.GetString("RightPanel_Connection_Username", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep password.
+        /// </summary>
+        public static string RightPanel_Connection_KeepPassword {
+            get {
+                return ResourceManager.GetString("RightPanel_Connection_KeepPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Test connection.
+        /// </summary>
+        public static string RightPanel_Connection_TestConnection {
+            get {
+                return ResourceManager.GetString("RightPanel_Connection_TestConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Execute query.
         /// </summary>
         public static string Runner_ExecuteQuery {

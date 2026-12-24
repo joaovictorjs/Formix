@@ -9,6 +9,7 @@ namespace Formix.ViewModels;
 
 public partial class FormBuilderViewModel(
     WindowPropsViewModel windowProps,
+    ConnectionViewModel connection,
     CenterPanelViewModel centerPanel,
     RightPanelViewModel rightPanel,
     IRunnerWindowService runnerWindowService) : ObservableObject
@@ -16,6 +17,8 @@ public partial class FormBuilderViewModel(
     public ObservableCollection<ComponentViewModel> Components { get; } = [];
 
     public WindowPropsViewModel WindowProps { get; } = windowProps;
+
+    public ConnectionViewModel Connection { get; } = connection;
 
     public CenterPanelViewModel CenterPanel { get; } = centerPanel;
 
