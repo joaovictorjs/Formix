@@ -305,6 +305,30 @@
 	<data name="RightPanel_Connection_TestConnection" xml:space="preserve">
 		<value>Test connection</value>
 	</data>
+	<data name="Connection_TestSuccess" xml:space="preserve">
+		<value>Connection succeeded.</value>
+	</data>
+	<data name="Connection_Error_HostRequired" xml:space="preserve">
+		<value>Host is required.</value>
+	</data>
+	<data name="Connection_Error_PortRequired" xml:space="preserve">
+		<value>Port is required.</value>
+	</data>
+	<data name="Connection_Error_InvalidPort" xml:space="preserve">
+		<value>Port must be between 1 and 65535.</value>
+	</data>
+	<data name="Connection_Error_ServerUnreachable" xml:space="preserve">
+		<value>The server did not respond or does not exist.</value>
+	</data>
+	<data name="Connection_Error_DatabaseNotFound" xml:space="preserve">
+		<value>The specified database does not exist.</value>
+	</data>
+	<data name="Connection_Error_InvalidCredentials" xml:space="preserve">
+		<value>Invalid username or password.</value>
+	</data>
+	<data name="Connection_Error_Generic" xml:space="preserve">
+		<value>Failed to connect to the database.</value>
+	</data>
 	<data name="Runner_ExecuteQuery" xml:space="preserve">
 		<value>Execute query</value>
 	</data>

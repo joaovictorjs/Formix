@@ -12,7 +12,12 @@
         <vm:FormBuilderViewModel>
             <x:Arguments>
                 <vm:WindowPropsViewModel />
-                <vm:ConnectionViewModel />
+                <vm:ConnectionViewModel>
+                    <x:Arguments>
+                        <x:Null />
+                        <x:Null />
+                    </x:Arguments>
+                </vm:ConnectionViewModel>
                 <vm:CenterPanelViewModel />
                 <vm:RightPanelViewModel />
                 <x:Null />

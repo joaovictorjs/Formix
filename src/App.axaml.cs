@@ -40,6 +40,8 @@ public partial class App : Application
         services.AddTransient<RunnerWindow>();
         services.AddSingleton<IApplicationService, ApplicationService>();
         services.AddSingleton<IRunnerWindowService, RunnerWindowService>();
+        services.AddSingleton<IMessageBoxService, MessageBoxService>();
+        services.AddSingleton<IPostgresService, PostgresService>();
         services.AddTransient<WindowPropsViewModel>();
         services.AddTransient<ConnectionViewModel>();
         services.AddTransient<CenterPanelViewModel>();

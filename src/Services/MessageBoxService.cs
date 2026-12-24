@@ -1,0 +1,40 @@
+using System.Threading.Tasks;
+using Avalonia.Controls;
+using MsBox.Avalonia;
+using MsBox.Avalonia.Dto;
+using MsBox.Avalonia.Enums;
+
+namespace Formix.Services;
+
+public sealed class MessageBoxService(IApplicationService applicationService) : IMessageBoxService
+{
+    public Task ShowSuccessAsync(string title, string message) =>
+        ShowAsync(title, message, Icon.Success);
+
+    public Task ShowErrorAsync(string title, string message) =>
+        ShowAsync(title, message, Icon.Error);
+
+    public Task ShowInfoAsync(string title, string message) =>
+        ShowAsync(title, message, Icon.Info);
+
+    private async Task ShowAsync(string title, string message, Icon icon)
+    {
+        var box = MessageBoxManager.GetMessageBoxStandard(new MessageBoxStandardParams
+        {
+            ContentTitle = title,
+            ContentMessage = message,
+            ButtonDefinitions = ButtonEnum.Ok,
+            Icon = icon,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner
+        });
+
+        if (applicationService.IsClassicDesktopStyleApplicationLifetime(out var desktop)
+            && desktop.MainWindow is { } owner)
+        {
+            await box.ShowWindowDialogAsync(owner);
+            return;
+        }
+
+        await box.ShowAsync();
+    }
+}

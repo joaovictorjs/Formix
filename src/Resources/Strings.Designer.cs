@@ -682,6 +682,78 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Connection succeeded..
+        /// </summary>
+        public static string Connection_TestSuccess {
+            get {
+                return ResourceManager.GetString("Connection_TestSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Host is required..
+        /// </summary>
+        public static string Connection_Error_HostRequired {
+            get {
+                return ResourceManager.GetString("Connection_Error_HostRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port is required..
+        /// </summary>
+        public static string Connection_Error_PortRequired {
+            get {
+                return ResourceManager.GetString("Connection_Error_PortRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port must be between 1 and 65535..
+        /// </summary>
+        public static string Connection_Error_InvalidPort {
+            get {
+                return ResourceManager.GetString("Connection_Error_InvalidPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server did not respond or does not exist..
+        /// </summary>
+        public static string Connection_Error_ServerUnreachable {
+            get {
+                return ResourceManager.GetString("Connection_Error_ServerUnreachable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The specified database does not exist..
+        /// </summary>
+        public static string Connection_Error_DatabaseNotFound {
+            get {
+                return ResourceManager.GetString("Connection_Error_DatabaseNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid username or password..
+        /// </summary>
+        public static string Connection_Error_InvalidCredentials {
+            get {
+                return ResourceManager.GetString("Connection_Error_InvalidCredentials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to connect to the database..
+        /// </summary>
+        public static string Connection_Error_Generic {
+            get {
+                return ResourceManager.GetString("Connection_Error_Generic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Execute query.
         /// </summary>
         public static string Runner_ExecuteQuery {
