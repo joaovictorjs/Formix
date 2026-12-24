@@ -1,8 +1,25 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Formix.ViewModels"
+             xmlns:behaviors="using:Formix.Behaviors"
+             xmlns:avaloniaEdit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="450"
-             x:Class="Formix.Views.QueryView">
+             x:Class="Formix.Views.QueryView"
+             x:DataType="vm:FormBuilderViewModel">
+
+    <Border Margin="0,64,0,0"
+            BorderThickness="0,0,0,0"
+            BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+        <avaloniaEdit:TextEditor Name="QueryEditor"
+                                 behaviors:TextEditorProperties.Text="{Binding Query}"
+                                 ShowLineNumbers="True"
+                                 FontFamily="Cascadia Code, Consolas, Menlo, monospace"
+                                 FontSize="14"
+                                 Padding="8"
+                                 HorizontalScrollBarVisibility="Auto"
+                                 VerticalScrollBarVisibility="Auto" />
+    </Border>
 
 </UserControl>

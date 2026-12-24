@@ -27,6 +27,9 @@ public partial class FormBuilderViewModel(
     [ObservableProperty]
     public partial ComponentViewModel? SelectedComponent { get; set; }
 
+    [ObservableProperty]
+    public partial string Query { get; set; } = string.Empty;
+
     [RelayCommand]
     private Task RunAsync() =>
         runnerWindowService.ShowDialog(WindowProps, [.. Components.Select(c => c.Clone())]);
