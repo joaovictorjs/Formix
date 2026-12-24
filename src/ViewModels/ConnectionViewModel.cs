@@ -33,7 +33,7 @@ public partial class ConnectionViewModel(
     [RelayCommand]
     private async Task TestConnectionAsync(CancellationToken cancellationToken)
     {
-        var configResult = ConnectionConfig.Create(Host, Port, Database, Username, Password, KeepPassword);
+        var configResult = ConnectionConfig.Create(Host, Port, Database, Username, Password);
 
         if (configResult is Error configError)
         {

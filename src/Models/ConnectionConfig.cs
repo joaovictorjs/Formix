@@ -12,22 +12,19 @@ public sealed class ConnectionConfig
     public string Database { get; }
     public string Username { get; }
     public string Password { get; }
-    public bool KeepPassword { get; }
 
     private ConnectionConfig(
         string host,
         int port,
         string database,
         string username,
-        string password,
-        bool keepPassword)
+        string password)
     {
         Host = host;
         Port = port;
         Database = database;
         Username = username;
         Password = password;
-        KeepPassword = keepPassword;
     }
 
     public static Result<ConnectionConfig> Create(
@@ -35,8 +32,7 @@ public sealed class ConnectionConfig
         int? port,
         string database,
         string username,
-        string password,
-        bool keepPassword = false)
+        string password)
     {
         if (string.IsNullOrWhiteSpace(host))
         {
@@ -58,7 +54,6 @@ public sealed class ConnectionConfig
             validPort,
             database.Trim(),
             username.Trim(),
-            password,
-            keepPassword);
+            password);
     }
 }
