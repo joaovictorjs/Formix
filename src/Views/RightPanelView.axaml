@@ -25,11 +25,12 @@
                 </Style>
             </Grid.Styles>
 
-            <StackPanel Grid.Row="0"
-                        Orientation="Horizontal"
-                        Spacing="4"
-                        Margin="8">
-                <StackPanel.Styles>
+            <WrapPanel Grid.Row="0"
+                       Orientation="Horizontal"
+                       ItemSpacing="4"
+                       LineSpacing="4"
+                       Margin="8">
+                <WrapPanel.Styles>
                     <Style Selector="Button.tab">
                         <Setter Property="Background" Value="Transparent" />
                         <Setter Property="BorderThickness" Value="0" />
@@ -41,7 +42,7 @@
                         <Setter Property="Opacity" Value="1" />
                         <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
                     </Style>
-                </StackPanel.Styles>
+                </WrapPanel.Styles>
 
                 <Button Classes="tab"
                         Classes.selected="{Binding RightPanel.IsPropertiesTabSelected}"
@@ -55,7 +56,7 @@
                         Classes.selected="{Binding RightPanel.IsConnectionTabSelected}"
                         Command="{Binding RightPanel.SelectConnectionTabCommand}"
                         Content="{x:Static res:Strings.RightPanel_Connection}" />
-            </StackPanel>
+            </WrapPanel>
 
             <views:PropertiesView Grid.Row="1"
                                   IsVisible="{Binding RightPanel.IsPropertiesTabSelected}" />
