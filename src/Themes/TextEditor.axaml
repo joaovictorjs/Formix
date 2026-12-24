@@ -1,0 +1,70 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:behaviors="using:Formix.Behaviors"
+        xmlns:controls="using:Formix.Controls"
+        xmlns:avaloniaEdit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
+        xmlns:editing="clr-namespace:AvaloniaEdit.Editing;assembly=AvaloniaEdit"
+        xmlns:rendering="clr-namespace:AvaloniaEdit.Rendering;assembly=AvaloniaEdit">
+    <Styles.Resources>
+        <SolidColorBrush x:Key="TextAreaSelectionBrush"
+                         Color="{DynamicResource SystemAccentColor}"
+                         Opacity="0.3" />
+        <SolidColorBrush x:Key="SearchResultsBrush"
+                         Color="{DynamicResource SystemAccentColor}"
+                         Opacity="0.25" />
+        <SolidColorBrush x:Key="SearchPanelBackgroundBrush"
+                         Color="{DynamicResource SolidBackgroundFillColorSecondary}" />
+        <SolidColorBrush x:Key="SearchPanelBorderBrush"
+                         Color="{DynamicResource SurfaceStrokeColorFlyout}" />
+        <SolidColorBrush x:Key="CompletionToolTipBorderBrush"
+                         Color="{DynamicResource SurfaceStrokeColorFlyout}" />
+        <SolidColorBrush x:Key="OverloadViewerBorderBrush"
+                         Color="{DynamicResource SurfaceStrokeColorFlyout}" />
+        <SolidColorBrush x:Key="FoldingMarkerBrush"
+                         Color="{DynamicResource TextFillColorTertiary}" />
+        <SolidColorBrush x:Key="FoldingMarkerBackgroundBrush"
+                         Color="{DynamicResource SolidBackgroundFillColorBase}" />
+        <SolidColorBrush x:Key="SelectedFoldingMarkerBrush"
+                         Color="{DynamicResource TextFillColorPrimary}" />
+        <SolidColorBrush x:Key="SelectedFoldingMarkerBackgroundBrush"
+                         Color="{DynamicResource SubtleFillColorSecondary}" />
+        <Thickness x:Key="CompletionToolTipBorderThickness">1</Thickness>
+        <Pen x:Key="TextViewCurrentLineBorder"
+             Brush="Transparent"
+             Thickness="0" />
+    </Styles.Resources>
+
+    <Style Selector="avaloniaEdit|TextEditor">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="FontFamily" Value="Cascadia Code, Consolas, Menlo, monospace" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Padding" Value="0,8" />
+        <Setter Property="ShowLineNumbers" Value="True" />
+        <Setter Property="LineNumbersForeground" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+        <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="behaviors:TextEditorProperties.HighlightCurrentLine" Value="True" />
+    </Style>
+
+    <Style Selector="editing|TextArea">
+        <Setter Property="CaretBrush" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource TextAreaSelectionBrush}" />
+        <Setter Property="SelectionCornerRadius" Value="2" />
+    </Style>
+
+    <Style Selector="controls|EditorLineNumberMargin">
+        <Setter Property="Padding" Value="12,0,16,0" />
+    </Style>
+
+    <Style Selector="editing|TextArea Line, editing|TextArea /template/ ItemsControl Line">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <Style Selector="rendering|TextView">
+        <Setter Property="CurrentLineBackground" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+        <Setter Property="CurrentLineBorder" Value="{StaticResource TextViewCurrentLineBorder}" />
+        <Setter Property="LinkTextForegroundBrush" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+        <Setter Property="NonPrintableCharacterBrush" Value="{DynamicResource TextFillColorTertiaryBrush}" />
+    </Style>
+</Styles>

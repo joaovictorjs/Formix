@@ -20,5 +20,6 @@
         <StyleInclude Source="/Themes/GridSplitter.axaml" />
         <StyleInclude Source="/Themes/PackIconBootstrapIcons.axaml" />
         <StyleInclude Source="/Themes/RadioGroup.axaml" />
+        <StyleInclude Source="/Themes/TextEditor.axaml" />
     </Application.Styles>
 </Application>

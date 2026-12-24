@@ -13,13 +13,7 @@
             BorderThickness="0,0,0,0"
             BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
         <avaloniaEdit:TextEditor Name="QueryEditor"
-                                 behaviors:TextEditorProperties.Text="{Binding Query}"
-                                 ShowLineNumbers="True"
-                                 FontFamily="Cascadia Code, Consolas, Menlo, monospace"
-                                 FontSize="14"
-                                 Padding="8"
-                                 HorizontalScrollBarVisibility="Auto"
-                                 VerticalScrollBarVisibility="Auto" />
+                                 behaviors:TextEditorProperties.Text="{Binding Query}" />
     </Border>
 
 </UserControl>
