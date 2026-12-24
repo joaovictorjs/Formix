@@ -39,6 +39,8 @@ public partial class App : Application
         services.AddTransient<RunnerViewModel>();
         services.AddTransient<RunnerWindow>();
         services.AddSingleton<IApplicationService, ApplicationService>();
+        services.AddSingleton<IFileDialogService, FileDialogService>();
+        services.AddSingleton<IFormFileService, FormFileService>();
         services.AddSingleton<IRunnerWindowService, RunnerWindowService>();
         services.AddSingleton<IMessageBoxService, MessageBoxService>();
         services.AddSingleton<IPostgresService, PostgresService>();

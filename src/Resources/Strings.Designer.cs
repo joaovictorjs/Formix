@@ -833,5 +833,59 @@ namespace Formix.Resources {
                 return ResourceManager.GetString("Menu_File_Exit", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open form.
+        /// </summary>
+        public static string Dialog_OpenForm_Title {
+            get {
+                return ResourceManager.GetString("Dialog_OpenForm_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save form.
+        /// </summary>
+        public static string Dialog_SaveForm_Title {
+            get {
+                return ResourceManager.GetString("Dialog_SaveForm_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Formix file.
+        /// </summary>
+        public static string Dialog_FormixFileType {
+            get {
+                return ResourceManager.GetString("Dialog_FormixFileType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to open the file..
+        /// </summary>
+        public static string File_Error_OpenFailed {
+            get {
+                return ResourceManager.GetString("File_Error_OpenFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The selected file is not a valid Formix file..
+        /// </summary>
+        public static string File_Error_InvalidFormat {
+            get {
+                return ResourceManager.GetString("File_Error_InvalidFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to save the file..
+        /// </summary>
+        public static string File_Error_SaveFailed {
+            get {
+                return ResourceManager.GetString("File_Error_SaveFailed", resourceCulture);
+            }
+        }
     }
 }

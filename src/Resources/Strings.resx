@@ -365,4 +365,22 @@ ORDER BY created_at DESC;</value>
 	<data name="Menu_File_Exit" xml:space="preserve">
 		<value>Exit</value>
 	</data>
+	<data name="Dialog_OpenForm_Title" xml:space="preserve">
+		<value>Open form</value>
+	</data>
+	<data name="Dialog_SaveForm_Title" xml:space="preserve">
+		<value>Save form</value>
+	</data>
+	<data name="Dialog_FormixFileType" xml:space="preserve">
+		<value>Formix file</value>
+	</data>
+	<data name="File_Error_OpenFailed" xml:space="preserve">
+		<value>Failed to open the file.</value>
+	</data>
+	<data name="File_Error_InvalidFormat" xml:space="preserve">
+		<value>The selected file is not a valid Formix file.</value>
+	</data>
+	<data name="File_Error_SaveFailed" xml:space="preserve">
+		<value>Failed to save the file.</value>
+	</data>
 </root>
