@@ -1,7 +1,12 @@
 using System;
+using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Avalonia.Threading;
+using Formix.Models;
+using Formix.Resources;
 using Formix.Services;
 using Formix.ViewModels;
 using Formix.Views;
@@ -26,10 +31,96 @@ public partial class App : Application
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = Services.GetRequiredService<MainWindow>();
+            var startupFilePath = GetStartupFilePath(desktop.Args);
+            if (startupFilePath is not null)
+            {
+                desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+                Dispatcher.UIThread.Post(() => _ = OpenStartupFormAsync(desktop, startupFilePath));
+            }
+            else
+            {
+                desktop.MainWindow = Services.GetRequiredService<MainWindow>();
+            }
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private async Task OpenStartupFormAsync(IClassicDesktopStyleApplicationLifetime desktop, string filePath)
+    {
+        if (Services is null)
+        {
+            desktop.Shutdown(1);
+            return;
+        }
+
+        var formFileService = Services.GetRequiredService<IFormFileService>();
+        var runnerWindowService = Services.GetRequiredService<IRunnerWindowService>();
+        var messageBoxService = Services.GetRequiredService<IMessageBoxService>();
+
+        try
+        {
+            var result = await formFileService.LoadAsync(filePath);
+
+            if (result is Error error)
+            {
+                await messageBoxService.ShowErrorAsync(Strings.Dialog_OpenForm_Title, error.Message);
+                desktop.Shutdown(1);
+                return;
+            }
+
+            if (result is FormDefinition form)
+            {
+                runnerWindowService.ShowMainWindow(form);
+                desktop.ShutdownMode = ShutdownMode.OnLastWindowClose;
+                return;
+            }
+
+            desktop.Shutdown(1);
+        }
+        catch (Exception)
+        {
+            try
+            {
+                await messageBoxService.ShowErrorAsync(Strings.Dialog_OpenForm_Title, Strings.File_Error_OpenFailed);
+            }
+            finally
+            {
+                desktop.Shutdown(1);
+            }
+        }
+    }
+
+    internal static string? GetStartupFilePath(string[]? args)
+    {
+        if (args is null or [])
+        {
+            return null;
+        }
+
+        var acceptOptionsAsPaths = false;
+        foreach (var arg in args)
+        {
+            if (string.IsNullOrWhiteSpace(arg))
+            {
+                continue;
+            }
+
+            if (!acceptOptionsAsPaths && arg == "--")
+            {
+                acceptOptionsAsPaths = true;
+                continue;
+            }
+
+            if (!acceptOptionsAsPaths && arg.StartsWith('-'))
+            {
+                continue;
+            }
+
+            return arg;
+        }
+
+        return null;
     }
 
     private static void ConfigureServices(IServiceCollection services)

@@ -31,6 +31,13 @@ public static class FormMapper
         Components = [.. viewModel.Components.Select(ComponentMapper.ToModel)]
     };
 
+    public static WindowPropsViewModel ToViewModel(WindowProps? model)
+    {
+        var viewModel = new WindowPropsViewModel();
+        Apply(viewModel, model ?? new WindowProps());
+        return viewModel;
+    }
+
     public static void Apply(WindowPropsViewModel viewModel, WindowProps model)
     {
         viewModel.Title = model.Title ?? "Formix";

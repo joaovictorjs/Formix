@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using Formix.Models;
 using Formix.ViewModels;
@@ -107,6 +109,28 @@ public static class ComponentMapper
 
         ApplyBaseProperties(viewModel, model);
         return viewModel;
+    }
+
+    public static ObservableCollection<ComponentViewModel> ToViewModels(IEnumerable<Component>? models)
+    {
+        var components = new ObservableCollection<ComponentViewModel>();
+
+        if (models is null)
+        {
+            return components;
+        }
+
+        foreach (var component in models)
+        {
+            if (component is null)
+            {
+                continue;
+            }
+
+            components.Add(ToViewModel(component));
+        }
+
+        return components;
     }
 
     private static GroupComponentViewModel CreateGroupViewModel(GroupComponent model)

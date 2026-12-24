@@ -19,17 +19,22 @@ public sealed class MessageBoxService(IApplicationService applicationService) : 
 
     private async Task ShowAsync(string title, string message, Icon icon)
     {
+        var owner = applicationService.IsClassicDesktopStyleApplicationLifetime(out var desktop)
+            ? desktop.MainWindow
+            : null;
+
         var box = MessageBoxManager.GetMessageBoxStandard(new MessageBoxStandardParams
         {
             ContentTitle = title,
             ContentMessage = message,
             ButtonDefinitions = ButtonEnum.Ok,
             Icon = icon,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner
+            WindowStartupLocation = owner is not null
+                ? WindowStartupLocation.CenterOwner
+                : WindowStartupLocation.CenterScreen
         });
 
-        if (applicationService.IsClassicDesktopStyleApplicationLifetime(out var desktop)
-            && desktop.MainWindow is { } owner)
+        if (owner is not null)
         {
             await box.ShowWindowDialogAsync(owner);
             return;
