@@ -30,17 +30,19 @@ public partial class ConnectionViewModel(
     [ObservableProperty]
     public partial bool KeepPassword { get; set; }
 
+    public ConnectionProps ToConnectionProps() => new()
+    {
+        Host = Host.Trim(),
+        Port = Port,
+        Database = Database.Trim(),
+        Username = Username.Trim(),
+        Password = Password
+    };
+
     [RelayCommand]
     private async Task TestConnectionAsync(CancellationToken cancellationToken)
     {
-        var props = new ConnectionProps
-        {
-            Host = Host.Trim(),
-            Port = Port,
-            Database = Database.Trim(),
-            Username = Username.Trim(),
-            Password = Password
-        };
+        var props = ToConnectionProps();
 
         if (props.Validate() is Error validationError)
         {

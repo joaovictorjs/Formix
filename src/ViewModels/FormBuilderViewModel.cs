@@ -33,7 +33,10 @@ public partial class FormBuilderViewModel(
 
     [RelayCommand]
     private Task RunAsync() =>
-        runnerWindowService.ShowDialog(WindowProps, [.. Components.Select(c => c.Clone())]);
+        runnerWindowService.ShowDialog(
+            WindowProps,
+            Connection.ToConnectionProps(),
+            [.. Components.Select(c => c.Clone())]);
 
     [RelayCommand]
     private void AddText() => AddComponent(new TextComponentViewModel());

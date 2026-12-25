@@ -736,6 +736,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Password is required..
+        /// </summary>
+        public static string Connection_Error_PasswordRequired {
+            get {
+                return ResourceManager.GetString("Connection_Error_PasswordRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The server did not respond or does not exist..
         /// </summary>
         public static string Connection_Error_ServerUnreachable {
@@ -777,6 +786,24 @@ namespace Formix.Resources {
         public static string Runner_ExecuteQuery {
             get {
                 return ResourceManager.GetString("Runner_ExecuteQuery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Password required.
+        /// </summary>
+        public static string Runner_PasswordDialog_Title {
+            get {
+                return ResourceManager.GetString("Runner_PasswordDialog_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You must enter the password to proceed..
+        /// </summary>
+        public static string Runner_PasswordDialog_Message {
+            get {
+                return ResourceManager.GetString("Runner_PasswordDialog_Message", resourceCulture);
             }
         }
         

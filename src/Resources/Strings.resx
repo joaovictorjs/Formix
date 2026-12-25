@@ -323,6 +323,9 @@
 	<data name="Connection_Error_InvalidPort" xml:space="preserve">
 		<value>Port must be between 1 and 65535.</value>
 	</data>
+	<data name="Connection_Error_PasswordRequired" xml:space="preserve">
+		<value>Password is required.</value>
+	</data>
 	<data name="Connection_Error_ServerUnreachable" xml:space="preserve">
 		<value>The server did not respond or does not exist.</value>
 	</data>
@@ -337,6 +340,12 @@
 	</data>
 	<data name="Runner_ExecuteQuery" xml:space="preserve">
 		<value>Execute query</value>
+	</data>
+	<data name="Runner_PasswordDialog_Title" xml:space="preserve">
+		<value>Password required</value>
+	</data>
+	<data name="Runner_PasswordDialog_Message" xml:space="preserve">
+		<value>You must enter the password to proceed.</value>
 	</data>
 	<data name="Query_Default" xml:space="preserve">
 		<value>-- Use @parameter_name matching each component's Binding property

@@ -13,9 +13,16 @@ public sealed class RunnerWindowService(
     IServiceProvider serviceProvider,
     IApplicationService applicationService) : IRunnerWindowService
 {
-    public Task ShowDialog(WindowPropsViewModel windowProps, ObservableCollection<ComponentViewModel> components)
+    public Task ShowDialog(
+        WindowPropsViewModel windowProps,
+        ConnectionProps connection,
+        ObservableCollection<ComponentViewModel> components)
     {
-        var viewModel = ActivatorUtilities.CreateInstance<RunnerViewModel>(serviceProvider, windowProps, components);
+        var viewModel = ActivatorUtilities.CreateInstance<RunnerViewModel>(
+            serviceProvider,
+            windowProps,
+            connection,
+            components);
         var window = ActivatorUtilities.CreateInstance<RunnerWindow>(serviceProvider, viewModel);
 
         if (applicationService.IsClassicDesktopStyleApplicationLifetime(out var desktop)

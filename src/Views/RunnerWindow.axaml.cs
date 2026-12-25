@@ -1,3 +1,4 @@
+using System;
 using Avalonia.Controls;
 using Formix.ViewModels;
 
@@ -14,5 +15,25 @@ public partial class RunnerWindow : Window
     {
         InitializeComponent();
         DataContext = viewModel;
+    }
+
+    protected override void OnOpened(EventArgs e)
+    {
+        base.OnOpened(e);
+
+        if (DataContext is RunnerViewModel { IsPasswordRequired: true })
+        {
+            PasswordTextBox.Focus();
+        }
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        if (DataContext is RunnerViewModel viewModel)
+        {
+            viewModel.TestConnectionCommand.Cancel();
+        }
+
+        base.OnClosed(e);
     }
 }

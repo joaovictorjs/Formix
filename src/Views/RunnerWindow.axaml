@@ -16,66 +16,120 @@
         CanMaximize="{Binding WindowProps.Resizable}"
         WindowStartupLocation="CenterScreen">
 
-    <Grid RowDefinitions="*,Auto">
-        <ScrollViewer Grid.Row="0">
-            <ItemsControl ItemsSource="{Binding Components}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Vertical"
-                                    Spacing="0" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.DataTemplates>
-                    <DataTemplate DataType="vm:TextComponentViewModel">
-                        <TextBlock Text="{Binding Text}"
-                                   FontSize="{Binding FontSize}"
-                                   TextAlignment="{Binding Alignment}"
-                                   FontWeight="{Binding FontWeight}"
-                                   Margin="{Binding Margin}"
-                                   TextWrapping="Wrap" />
-                    </DataTemplate>
-                    <DataTemplate DataType="vm:TextInputComponentViewModel">
-                        <StackPanel Spacing="6"
-                                    Margin="{Binding Margin}">
-                            <TextBlock Text="{Binding Label}"
-                                       IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                            <TextBox PlaceholderText="{Binding Placeholder}" />
-                        </StackPanel>
-                    </DataTemplate>
-                    <DataTemplate DataType="vm:DateInputComponentViewModel">
-                        <StackPanel Spacing="6"
-                                    Margin="{Binding Margin}">
-                            <TextBlock Text="{Binding Label}"
-                                       IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                            <CalendarDatePicker HorizontalAlignment="Stretch" />
-                        </StackPanel>
-                    </DataTemplate>
-                    <DataTemplate DataType="vm:CheckBoxComponentViewModel">
-                        <CheckBox Content="{Binding Label}"
-                                  IsChecked="{Binding IsChecked}"
-                                  Margin="{Binding Margin}" />
-                    </DataTemplate>
-                    <DataTemplate DataType="vm:GroupComponentViewModel">
-                        <ItemsControl ItemsSource="{Binding Children}"
-                                      Margin="{Binding Margin}">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <controls:GroupPanel Orientation="{Binding Orientation}"
-                                                         Spacing="{Binding Spacing}" />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                        </ItemsControl>
-                    </DataTemplate>
-                </ItemsControl.DataTemplates>
-            </ItemsControl>
-        </ScrollViewer>
+    <Window.Styles>
+        <Style Selector="Grid.dimmed">
+            <Setter Property="Opacity" Value="0.1" />
+        </Style>
+    </Window.Styles>
 
-        <Button Grid.Row="1"
-                Classes="accent"
-                HorizontalAlignment="Stretch"
-                HorizontalContentAlignment="Center"
-                Margin="12"
-                Content="{x:Static res:Strings.Runner_ExecuteQuery}" />
+    <Grid>
+        <Grid RowDefinitions="*,Auto"
+              Classes.dimmed="{Binding IsPasswordRequired}"
+              IsEnabled="{Binding !IsPasswordRequired}"
+              IsHitTestVisible="{Binding !IsPasswordRequired}">
+            <ScrollViewer Grid.Row="0">
+                <ItemsControl ItemsSource="{Binding Components}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical"
+                                        Spacing="0" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.DataTemplates>
+                        <DataTemplate DataType="vm:TextComponentViewModel">
+                            <TextBlock Text="{Binding Text}"
+                                       FontSize="{Binding FontSize}"
+                                       TextAlignment="{Binding Alignment}"
+                                       FontWeight="{Binding FontWeight}"
+                                       Margin="{Binding Margin}"
+                                       TextWrapping="Wrap" />
+                        </DataTemplate>
+                        <DataTemplate DataType="vm:TextInputComponentViewModel">
+                            <StackPanel Spacing="6"
+                                        Margin="{Binding Margin}">
+                                <TextBlock Text="{Binding Label}"
+                                           IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                <TextBox PlaceholderText="{Binding Placeholder}" />
+                            </StackPanel>
+                        </DataTemplate>
+                        <DataTemplate DataType="vm:DateInputComponentViewModel">
+                            <StackPanel Spacing="6"
+                                        Margin="{Binding Margin}">
+                                <TextBlock Text="{Binding Label}"
+                                           IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                <CalendarDatePicker HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                        </DataTemplate>
+                        <DataTemplate DataType="vm:CheckBoxComponentViewModel">
+                            <CheckBox Content="{Binding Label}"
+                                      IsChecked="{Binding IsChecked}"
+                                      Margin="{Binding Margin}" />
+                        </DataTemplate>
+                        <DataTemplate DataType="vm:GroupComponentViewModel">
+                            <ItemsControl ItemsSource="{Binding Children}"
+                                          Margin="{Binding Margin}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <controls:GroupPanel Orientation="{Binding Orientation}"
+                                                             Spacing="{Binding Spacing}" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                        </DataTemplate>
+                    </ItemsControl.DataTemplates>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <Button Grid.Row="1"
+                    Classes="accent"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="12"
+                    Content="{x:Static res:Strings.Runner_ExecuteQuery}" />
+        </Grid>
+
+        <Grid IsVisible="{Binding IsPasswordRequired}"
+              Background="Transparent">
+            <Border HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    MaxWidth="340"
+                    Margin="20"
+                    Padding="20"
+                    CornerRadius="8"
+                    BorderThickness="1"
+                    Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{DynamicResource ControlElevationBorderBrush}"
+                    BoxShadow="{DynamicResource WindowDrawnDecorationsWindowBorderBoxShadow}">
+                <StackPanel Spacing="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{x:Static res:Strings.Runner_PasswordDialog_Title}"
+                                   FontSize="16"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="{x:Static res:Strings.Runner_PasswordDialog_Message}"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="{x:Static res:Strings.RightPanel_Connection_Password}"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   FontSize="12" />
+                        <TextBox Name="PasswordTextBox"
+                                 MinWidth="0"
+                                 Classes="revealPasswordButton"
+                                 PasswordChar="•"
+                                 Text="{Binding Password}" />
+                    </StackPanel>
+
+                    <Button Classes="accent"
+                            IsDefault="True"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Command="{Binding TestConnectionCommand}"
+                            Content="{x:Static res:Strings.RightPanel_Connection_TestConnection}" />
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 
 </Window>

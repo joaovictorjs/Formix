@@ -7,6 +7,9 @@ namespace Formix.Services;
 
 public interface IRunnerWindowService
 {
-    Task ShowDialog(WindowPropsViewModel windowProps, ObservableCollection<ComponentViewModel> components);
+    Task ShowDialog(
+        WindowPropsViewModel windowProps,
+        ConnectionProps connection,
+        ObservableCollection<ComponentViewModel> components);
     void ShowMainWindow(FormDefinition form);
 }

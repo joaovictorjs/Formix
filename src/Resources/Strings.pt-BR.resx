@@ -323,6 +323,9 @@
 	<data name="Connection_Error_InvalidPort" xml:space="preserve">
 		<value>A porta deve estar entre 1 e 65535.</value>
 	</data>
+	<data name="Connection_Error_PasswordRequired" xml:space="preserve">
+		<value>A senha é obrigatória.</value>
+	</data>
 	<data name="Connection_Error_ServerUnreachable" xml:space="preserve">
 		<value>O servidor não respondeu ou não existe.</value>
 	</data>
@@ -337,6 +340,12 @@
 	</data>
 	<data name="Runner_ExecuteQuery" xml:space="preserve">
 		<value>Executar consulta</value>
+	</data>
+	<data name="Runner_PasswordDialog_Title" xml:space="preserve">
+		<value>Senha necessária</value>
+	</data>
+	<data name="Runner_PasswordDialog_Message" xml:space="preserve">
+		<value>É necessário inserir a senha para prosseguir.</value>
 	</data>
 	<data name="Query_Default" xml:space="preserve">
 		<value>-- Use @nome_parametro com o mesmo nome definido na propriedade Vínculo do componente
