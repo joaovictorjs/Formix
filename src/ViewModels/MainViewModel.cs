@@ -15,7 +15,9 @@ public partial class MainViewModel(
     FormBuilderViewModel formBuilderViewModel,
     IFileDialogService fileDialogService,
     IFormFileService formFileService,
-    IMessageBoxService messageBoxService) : ObservableObject
+    IMessageBoxService messageBoxService,
+    IMainWindowService mainWindowService,
+    IApplicationService applicationService) : ObservableObject
 {
     public FormBuilderViewModel FormBuilderViewModel { get; } = formBuilderViewModel;
 
@@ -26,6 +28,9 @@ public partial class MainViewModel(
     public string WindowTitle => string.IsNullOrWhiteSpace(CurrentFilePath)
         ? "Formix"
         : $"{Path.GetFileName(CurrentFilePath)} - Formix";
+
+    [RelayCommand]
+    private void New() => mainWindowService.ShowNewWindow();
 
     [RelayCommand]
     private async Task OpenAsync(CancellationToken cancellationToken)
@@ -72,6 +77,9 @@ public partial class MainViewModel(
     [RelayCommand]
     private Task SaveAsAsync(CancellationToken cancellationToken) =>
         SaveAsCoreAsync(Strings.Menu_File_SaveAs, cancellationToken);
+
+    [RelayCommand]
+    private void Exit() => applicationService.Shutdown();
 
     private async Task SaveAsCoreAsync(string errorTitle, CancellationToken cancellationToken)
     {

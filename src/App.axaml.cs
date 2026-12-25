@@ -39,6 +39,7 @@ public partial class App : Application
             }
             else
             {
+                desktop.ShutdownMode = ShutdownMode.OnLastWindowClose;
                 desktop.MainWindow = Services.GetRequiredService<MainWindow>();
             }
         }
@@ -133,6 +134,7 @@ public partial class App : Application
         services.AddSingleton<IFileDialogService, FileDialogService>();
         services.AddSingleton<IFormFileService, FormFileService>();
         services.AddSingleton<ICsvFileService, CsvFileService>();
+        services.AddSingleton<IMainWindowService, MainWindowService>();
         services.AddSingleton<IRunnerWindowService, RunnerWindowService>();
         services.AddSingleton<IMessageBoxService, MessageBoxService>();
         services.AddSingleton<IPostgresService, PostgresService>();

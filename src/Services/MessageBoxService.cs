@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using MsBox.Avalonia;
@@ -20,7 +19,7 @@ public sealed class MessageBoxService(IApplicationService applicationService) : 
 
     private async Task ShowAsync(string title, string message, Icon icon)
     {
-        var owner = GetOwnerWindow();
+        var owner = applicationService.GetActiveWindow();
 
         var box = MessageBoxManager.GetMessageBoxStandard(new MessageBoxStandardParams
         {
@@ -40,17 +39,5 @@ public sealed class MessageBoxService(IApplicationService applicationService) : 
         }
 
         await box.ShowAsync();
-    }
-
-    private Window? GetOwnerWindow()
-    {
-        if (!applicationService.IsClassicDesktopStyleApplicationLifetime(out var desktop))
-        {
-            return null;
-        }
-
-        return desktop.Windows.LastOrDefault(window => window.IsActive && window.IsVisible)
-            ?? desktop.Windows.LastOrDefault(window => window.IsVisible)
-            ?? desktop.MainWindow;
     }
 }

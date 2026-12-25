@@ -62,16 +62,10 @@ public sealed class FileDialogService(IApplicationService applicationService) : 
         return file?.TryGetLocalPath();
     }
 
-    private TopLevel? GetTopLevel()
-    {
-        if (!applicationService.IsClassicDesktopStyleApplicationLifetime(out var desktop)
-            || desktop.MainWindow is not { } mainWindow)
-        {
-            return null;
-        }
-
-        return TopLevel.GetTopLevel(mainWindow);
-    }
+    private TopLevel? GetTopLevel() =>
+        applicationService.GetActiveWindow() is { } window
+            ? TopLevel.GetTopLevel(window)
+            : null;
 
     private static Task<IStorageFolder?> GetStartLocationAsync(
         IStorageProvider storageProvider,

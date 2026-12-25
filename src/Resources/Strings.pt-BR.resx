@@ -362,6 +362,9 @@ ORDER BY criado_em DESC;</value>
 	<data name="Menu_File" xml:space="preserve">
 		<value>Arquivo</value>
 	</data>
+	<data name="Menu_File_New" xml:space="preserve">
+		<value>Novo</value>
+	</data>
 	<data name="Menu_File_Open" xml:space="preserve">
 		<value>Abrir</value>
 	</data>

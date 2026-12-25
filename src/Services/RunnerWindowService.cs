@@ -27,14 +27,13 @@ public sealed class RunnerWindowService(
             components);
         var window = ActivatorUtilities.CreateInstance<RunnerWindow>(serviceProvider, viewModel);
 
-        if (applicationService.IsClassicDesktopStyleApplicationLifetime(out var desktop)
-            && desktop.MainWindow is { } owner)
+        if (applicationService.GetActiveWindow() is { } owner)
         {
             window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
             return window.ShowDialog(owner);
         }
 
-        throw new InvalidOperationException("Cannot show RunnerWindow dialog without an active MainWindow.");
+        throw new InvalidOperationException("Cannot show RunnerWindow dialog without an active window.");
     }
 
     public void ShowMainWindow(FormDefinition form)
