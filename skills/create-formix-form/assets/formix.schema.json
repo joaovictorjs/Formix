@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/joaovictorjs/Formix/main/skills/create-formix-form/assets/formix.schema.json",
+  "title": "Formix Form Definition",
+  "description": "Schema for .formix JSON files consumed by Formix. Note: In every component object, 'type' MUST appear as the first JSON property for System.Text.Json polymorphic deserialization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["window", "connection", "query", "components"],
+  "properties": {
+    "window": {
+      "$ref": "#/$defs/windowProps"
+    },
+    "connection": {
+      "$ref": "#/$defs/connectionProps"
+    },
+    "query": {
+      "type": "string",
+      "description": "PostgreSQL SQL query with @parameter placeholders matching input component bindings."
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    }
+  },
+  "$defs": {
+    "windowProps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "default": "Formix"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0,
+          "default": 450
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0,
+          "default": 450
+        },
+        "resizable": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "connectionProps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "type": "string",
+          "default": ""
+        },
+        "port": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 65535,
+          "default": null
+        },
+        "database": {
+          "type": "string",
+          "default": ""
+        },
+        "username": {
+          "type": "string",
+          "default": ""
+        },
+        "password": {
+          "type": ["string", "null"],
+          "description": "Omit or set null so Formix prompts for the password securely at runtime."
+        }
+      }
+    },
+    "componentMargin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "left": { "type": "number", "minimum": 0, "default": 0 },
+        "top": { "type": "number", "minimum": 0, "default": 0 },
+        "right": { "type": "number", "minimum": 0, "default": 0 },
+        "bottom": { "type": "number", "minimum": 0, "default": 0 }
+      }
+    },
+    "textComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "text" },
+        "id": { "type": "string", "format": "uuid" },
+        "name": { "type": "string", "default": "" },
+        "margin": { "$ref": "#/$defs/componentMargin" },
+        "text": { "type": "string", "default": "" },
+        "fontSize": { "type": "number", "exclusiveMinimum": 0, "default": 14 },
+        "alignment": {
+          "type": "string",
+          "enum": ["left", "center", "right", "justify"],
+          "default": "left"
+        },
+        "fontWeight": {
+          "type": "string",
+          "enum": [
+            "thin",
+            "extraLight",
+            "light",
+            "semiLight",
+            "normal",
+            "medium",
+            "semiBold",
+            "bold",
+            "extraBold",
+            "black",
+            "extraBlack"
+          ],
+          "default": "normal"
+        }
+      }
+    },
+    "textInputComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "textInput" },
+        "id": { "type": "string", "format": "uuid" },
+        "name": { "type": "string", "default": "" },
+        "margin": { "$ref": "#/$defs/componentMargin" },
+        "label": { "type": ["string", "null"], "default": null },
+        "placeholder": { "type": "string", "default": "" },
+        "binding": { "type": ["string", "null"], "default": null }
+      }
+    },
+    "dateInputComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "dateInput" },
+        "id": { "type": "string", "format": "uuid" },
+        "name": { "type": "string", "default": "" },
+        "margin": { "$ref": "#/$defs/componentMargin" },
+        "label": { "type": ["string", "null"], "default": null },
+        "binding": { "type": ["string", "null"], "default": null }
+      }
+    },
+    "checkBoxComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "checkBox" },
+        "id": { "type": "string", "format": "uuid" },
+        "name": { "type": "string", "default": "" },
+        "margin": { "$ref": "#/$defs/componentMargin" },
+        "label": { "type": ["string", "null"], "default": null },
+        "isChecked": { "type": "boolean", "default": false },
+        "binding": { "type": ["string", "null"], "default": null }
+      }
+    },
+    "groupComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "group" },
+        "id": { "type": "string", "format": "uuid" },
+        "name": { "type": "string", "default": "" },
+        "margin": { "$ref": "#/$defs/componentMargin" },
+        "orientation": {
+          "type": "string",
+          "enum": ["vertical", "horizontal"],
+          "default": "vertical"
+        },
+        "spacing": { "type": "number", "minimum": 0, "default": 0 },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/component" },
+          "default": []
+        }
+      }
+    },
+    "component": {
+      "oneOf": [
+        { "$ref": "#/$defs/textComponent" },
+        { "$ref": "#/$defs/textInputComponent" },
+        { "$ref": "#/$defs/dateInputComponent" },
+        { "$ref": "#/$defs/checkBoxComponent" },
+        { "$ref": "#/$defs/groupComponent" }
+      ]
+    }
+  }
+}
