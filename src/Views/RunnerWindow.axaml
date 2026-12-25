@@ -89,7 +89,7 @@
         </Grid>
 
         <Grid IsVisible="{Binding IsPasswordRequired}"
-              Background="Transparent">
+              Background="{DynamicResource SmokeFillColorDefaultBrush}">
             <Border HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     MaxWidth="340"
@@ -98,8 +98,7 @@
                     CornerRadius="8"
                     BorderThickness="1"
                     Background="{DynamicResource SolidBackgroundFillColorSecondaryBrush}"
-                    BorderBrush="{DynamicResource ControlElevationBorderBrush}"
-                    BoxShadow="{DynamicResource WindowDrawnDecorationsWindowBorderBoxShadow}">
+                    BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}">
                 <StackPanel Spacing="16">
                     <StackPanel Spacing="6">
                         <TextBlock Text="{x:Static res:Strings.Runner_PasswordDialog_Title}"
