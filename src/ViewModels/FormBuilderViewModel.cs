@@ -36,6 +36,7 @@ public partial class FormBuilderViewModel(
         runnerWindowService.ShowDialog(
             WindowProps,
             Connection.ToConnectionProps(),
+            Query,
             [.. Components.Select(c => c.Clone())]);
 
     [RelayCommand]

@@ -10,6 +10,7 @@ public interface IRunnerWindowService
     Task ShowDialog(
         WindowPropsViewModel windowProps,
         ConnectionProps connection,
+        string query,
         ObservableCollection<ComponentViewModel> components);
     void ShowMainWindow(FormDefinition form);
 }

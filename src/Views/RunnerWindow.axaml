@@ -49,7 +49,8 @@
                                         Margin="{Binding Margin}">
                                 <TextBlock Text="{Binding Label}"
                                            IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                                <TextBox PlaceholderText="{Binding Placeholder}" />
+                                <TextBox PlaceholderText="{Binding Placeholder}"
+                                         Text="{Binding Value}" />
                             </StackPanel>
                         </DataTemplate>
                         <DataTemplate DataType="vm:DateInputComponentViewModel">
@@ -57,7 +58,8 @@
                                         Margin="{Binding Margin}">
                                 <TextBlock Text="{Binding Label}"
                                            IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                                <CalendarDatePicker HorizontalAlignment="Stretch" />
+                                <CalendarDatePicker HorizontalAlignment="Stretch"
+                                                    SelectedDate="{Binding SelectedDate}" />
                             </StackPanel>
                         </DataTemplate>
                         <DataTemplate DataType="vm:CheckBoxComponentViewModel">
@@ -85,6 +87,7 @@
                     HorizontalAlignment="Stretch"
                     HorizontalContentAlignment="Center"
                     Margin="12"
+                    Command="{Binding ExecuteQueryCommand}"
                     Content="{x:Static res:Strings.Runner_ExecuteQuery}" />
         </Grid>
 

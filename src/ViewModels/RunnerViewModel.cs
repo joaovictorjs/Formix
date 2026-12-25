@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Threading;
 using System.Threading.Tasks;
@@ -13,19 +14,24 @@ namespace Formix.ViewModels;
 public partial class RunnerViewModel(
     WindowPropsViewModel windowProps,
     ConnectionProps connection,
+    string query,
     ObservableCollection<ComponentViewModel> components,
     IPostgresService postgresService,
+    ICsvFileService csvFileService,
     IMessageBoxService messageBoxService) : ObservableObject
 {
     public RunnerViewModel(
         FormDefinition form,
         IPostgresService postgresService,
+        ICsvFileService csvFileService,
         IMessageBoxService messageBoxService)
         : this(
             FormMapper.ToViewModel(form.Window),
             form.Connection ?? new ConnectionProps(),
+            form.Query,
             ComponentMapper.ToViewModels(form.Components),
             postgresService,
+            csvFileService,
             messageBoxService)
     {
     }
@@ -33,6 +39,8 @@ public partial class RunnerViewModel(
     public WindowPropsViewModel WindowProps { get; } = windowProps;
 
     public ConnectionProps Connection { get; private set; } = connection;
+
+    public string Query { get; } = query;
 
     public ObservableCollection<ComponentViewModel> Components { get; } = components;
 
@@ -75,5 +83,74 @@ public partial class RunnerViewModel(
 
         Connection = props;
         IsPasswordRequired = false;
+    }
+
+    [RelayCommand]
+    private async Task ExecuteQueryAsync(CancellationToken cancellationToken)
+    {
+        var parameters = CollectParameters(Components);
+        var queryResult = await postgresService.ExecuteQueryAsync(
+            Connection,
+            Query,
+            parameters,
+            cancellationToken);
+
+        if (queryResult is Error queryError)
+        {
+            await messageBoxService.ShowErrorAsync(
+                Strings.Runner_ExecuteQuery,
+                queryError.Message);
+            return;
+        }
+
+        if (queryResult is not QueryResult { Csv: var csv })
+        {
+            return;
+        }
+
+        var saveResult = await csvFileService.SaveTempAsync(
+            csv,
+            WindowProps.Title,
+            cancellationToken);
+
+        if (saveResult is Error saveError)
+        {
+            await messageBoxService.ShowErrorAsync(
+                Strings.Runner_ExecuteQuery,
+                saveError.Message);
+            return;
+        }
+
+        if (saveResult is not string filePath)
+        {
+            return;
+        }
+
+        var openResult = csvFileService.TryOpen(filePath);
+        if (openResult is Error openError)
+        {
+            await messageBoxService.ShowErrorAsync(
+                Strings.Runner_ExecuteQuery,
+                openError.Message);
+        }
+    }
+
+    private static IEnumerable<QueryParameter> CollectParameters(IEnumerable<ComponentViewModel> components)
+    {
+        foreach (var component in components)
+        {
+            if (component is InputComponentViewModel input && !string.IsNullOrWhiteSpace(input.Binding))
+            {
+                yield return new QueryParameter(input.Binding, input.GetValue());
+            }
+
+            if (component.Children is { Count: > 0 } children)
+            {
+                foreach (var childParameter in CollectParameters(children))
+                {
+                    yield return childParameter;
+                }
+            }
+        }
     }
 }
