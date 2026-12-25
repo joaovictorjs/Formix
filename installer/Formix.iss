@@ -62,6 +62,7 @@ ArchitecturesInstallIn64BitMode=x64
   #endif
 #endif
 ChangesAssociations=yes
+ChangesEnvironment=yes
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
@@ -100,3 +101,145 @@ Root: HKA; Subkey: "Software\Classes\{#AppAssocKey}\shell\open\command"; ValueTy
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+procedure GetPathRegistryLocation(out RootKey: Integer; out SubKeyName: string);
+begin
+  if IsAdminInstallMode then
+  begin
+    RootKey := HKEY_LOCAL_MACHINE;
+    SubKeyName := 'SYSTEM\CurrentControlSet\Control\Session Manager\Environment';
+  end
+  else
+  begin
+    RootKey := HKEY_CURRENT_USER;
+    SubKeyName := 'Environment';
+  end;
+end;
+
+function PathContainsEntry(const PathValue, TargetDir: string): Boolean;
+var
+  Remaining, Entry: string;
+  SepPos: Integer;
+begin
+  Result := False;
+  Remaining := PathValue;
+
+  while Remaining <> '' do
+  begin
+    SepPos := Pos(';', Remaining);
+    if SepPos > 0 then
+    begin
+      Entry := Copy(Remaining, 1, SepPos - 1);
+      Delete(Remaining, 1, SepPos);
+    end
+    else
+    begin
+      Entry := Remaining;
+      Remaining := '';
+    end;
+
+    Entry := RemoveBackslashUnlessRoot(Trim(Entry));
+    if (Entry <> '') and (CompareText(Entry, TargetDir) = 0) then
+    begin
+      Result := True;
+      Exit;
+    end;
+  end;
+end;
+
+procedure AddAppToPath(const AppDir: string);
+var
+  RootKey: Integer;
+  SubKeyName, TargetDir, CurrentPath, NewPath: string;
+begin
+  TargetDir := RemoveBackslashUnlessRoot(Trim(AppDir));
+  if TargetDir = '' then
+    Exit;
+
+  GetPathRegistryLocation(RootKey, SubKeyName);
+
+  if not RegQueryStringValue(RootKey, SubKeyName, 'Path', CurrentPath) then
+    CurrentPath := '';
+
+  if PathContainsEntry(CurrentPath, TargetDir) then
+    Exit;
+
+  if Trim(CurrentPath) = '' then
+    NewPath := TargetDir
+  else if CurrentPath[Length(CurrentPath)] = ';' then
+    NewPath := CurrentPath + TargetDir
+  else
+    NewPath := CurrentPath + ';' + TargetDir;
+
+  if not RegWriteExpandStringValue(RootKey, SubKeyName, 'Path', NewPath) then
+    Log('Failed to add "' + TargetDir + '" to PATH.');
+end;
+
+procedure RemoveAppFromPath(const AppDir: string);
+var
+  RootKey: Integer;
+  SubKeyName, TargetDir, CurrentPath, Remaining, RawEntry, NormalizedEntry, NewPath: string;
+  SepPos: Integer;
+  Changed: Boolean;
+begin
+  TargetDir := RemoveBackslashUnlessRoot(Trim(AppDir));
+  if TargetDir = '' then
+    Exit;
+
+  GetPathRegistryLocation(RootKey, SubKeyName);
+
+  if not RegQueryStringValue(RootKey, SubKeyName, 'Path', CurrentPath) then
+    Exit;
+
+  Remaining := CurrentPath;
+  NewPath := '';
+  Changed := False;
+
+  while Remaining <> '' do
+  begin
+    SepPos := Pos(';', Remaining);
+    if SepPos > 0 then
+    begin
+      RawEntry := Copy(Remaining, 1, SepPos - 1);
+      Delete(Remaining, 1, SepPos);
+    end
+    else
+    begin
+      RawEntry := Remaining;
+      Remaining := '';
+    end;
+
+    NormalizedEntry := RemoveBackslashUnlessRoot(Trim(RawEntry));
+    if (NormalizedEntry <> '') and (CompareText(NormalizedEntry, TargetDir) = 0) then
+    begin
+      Changed := True;
+    end
+    else if Trim(RawEntry) <> '' then
+    begin
+      if NewPath <> '' then
+        NewPath := NewPath + ';';
+      NewPath := NewPath + RawEntry;
+    end;
+  end;
+
+  if not Changed then
+    Exit;
+
+  if (NewPath = '') and (not IsAdminInstallMode) then
+    RegDeleteValue(RootKey, SubKeyName, 'Path')
+  else if not RegWriteExpandStringValue(RootKey, SubKeyName, 'Path', NewPath) then
+    Log('Failed to remove "' + TargetDir + '" from PATH.');
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    AddAppToPath(ExpandConstant('{app}'));
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usPostUninstall then
+    RemoveAppFromPath(ExpandConstant('{app}'));
+end;
