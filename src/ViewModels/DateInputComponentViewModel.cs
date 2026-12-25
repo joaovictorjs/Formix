@@ -1,9 +1,10 @@
+using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Formix.Resources;
 
 namespace Formix.ViewModels;
 
-public partial class DateInputComponentViewModel : ComponentViewModel
+public partial class DateInputComponentViewModel : InputComponentViewModel
 {
     public DateInputComponentViewModel()
     {
@@ -12,6 +13,11 @@ public partial class DateInputComponentViewModel : ComponentViewModel
 
     [ObservableProperty]
     public partial string? Label { get; set; } = Strings.CommandBar_DateInput;
+
+    [ObservableProperty]
+    public partial DateTime? SelectedDate { get; set; }
+
+    public override object? GetValue() => SelectedDate;
 
     public override ComponentViewModel Clone()
     {

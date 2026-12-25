@@ -3,7 +3,7 @@ using Formix.Resources;
 
 namespace Formix.ViewModels;
 
-public partial class CheckBoxComponentViewModel : ComponentViewModel
+public partial class CheckBoxComponentViewModel : InputComponentViewModel
 {
     public CheckBoxComponentViewModel()
     {
@@ -15,6 +15,8 @@ public partial class CheckBoxComponentViewModel : ComponentViewModel
 
     [ObservableProperty]
     public partial bool IsChecked { get; set; }
+
+    public override object? GetValue() => IsChecked;
 
     public override ComponentViewModel Clone()
     {

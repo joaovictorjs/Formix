@@ -3,7 +3,7 @@ using Formix.Resources;
 
 namespace Formix.ViewModels;
 
-public partial class TextInputComponentViewModel : ComponentViewModel
+public partial class TextInputComponentViewModel : InputComponentViewModel
 {
     public TextInputComponentViewModel()
     {
@@ -15,6 +15,11 @@ public partial class TextInputComponentViewModel : ComponentViewModel
 
     [ObservableProperty]
     public partial string Placeholder { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string? Value { get; set; }
+
+    public override object? GetValue() => Value;
 
     public override ComponentViewModel Clone()
     {
