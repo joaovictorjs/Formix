@@ -914,5 +914,23 @@ namespace Formix.Resources {
                 return ResourceManager.GetString("File_Error_SaveFailed", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Query is required..
+        /// </summary>
+        public static string Query_Error_Empty {
+            get {
+                return ResourceManager.GetString("Query_Error_Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to execute the query..
+        /// </summary>
+        public static string Query_Error_Generic {
+            get {
+                return ResourceManager.GetString("Query_Error_Generic", resourceCulture);
+            }
+        }
     }
 }
