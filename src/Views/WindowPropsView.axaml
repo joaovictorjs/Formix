@@ -1,6 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Formix.ViewModels"
+             xmlns:behaviors="using:Formix.Behaviors"
+             xmlns:conv="using:Formix.Converters"
              xmlns:res="using:Formix.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -27,7 +29,8 @@
                                    ShowButtonSpinner="False"
                                    Minimum="0"
                                    FormatString="0"
-                                   Value="{Binding WindowProps.Width}"
+                                   Value="{Binding WindowProps.Width, Converter={x:Static conv:NumericUpDownDoubleConverter.Instance}}"
+                                   behaviors:NumericUpDownProperties.FallbackToMinimumOnLostFocus="True"
                                    PlaceholderText="{x:Static res:Strings.RightPanel_Window_Width}"
                                    ToolTip.Tip="{x:Static res:Strings.RightPanel_Window_Width}">
                         <NumericUpDown.InnerLeftContent>
@@ -40,7 +43,8 @@
                                    ShowButtonSpinner="False"
                                    Minimum="0"
                                    FormatString="0"
-                                   Value="{Binding WindowProps.Height}"
+                                   Value="{Binding WindowProps.Height, Converter={x:Static conv:NumericUpDownDoubleConverter.Instance}}"
+                                   behaviors:NumericUpDownProperties.FallbackToMinimumOnLostFocus="True"
                                    PlaceholderText="{x:Static res:Strings.RightPanel_Window_Height}"
                                    ToolTip.Tip="{x:Static res:Strings.RightPanel_Window_Height}">
                         <NumericUpDown.InnerLeftContent>

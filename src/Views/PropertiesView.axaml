@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Formix.ViewModels"
+             xmlns:behaviors="using:Formix.Behaviors"
              xmlns:conv="using:Formix.Converters"
              xmlns:res="using:Formix.Resources"
              xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
@@ -40,7 +41,8 @@
                                                        ShowButtonSpinner="False"
                                                        Minimum="1"
                                                        FormatString="0"
-                                                       Value="{Binding FontSize}"
+                                                       Value="{Binding FontSize, Converter={x:Static conv:NumericUpDownDoubleConverter.Instance}}"
+                                                       behaviors:NumericUpDownProperties.FallbackToMinimumOnLostFocus="True"
                                                        PlaceholderText="{x:Static res:Strings.RightPanel_Property_FontSize}"
                                                        ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_FontSize}" />
                                         <ComboBox Grid.Column="1"
@@ -208,7 +210,8 @@
                                                ShowButtonSpinner="False"
                                                Minimum="0"
                                                FormatString="0"
-                                               Value="{Binding Spacing}"
+                                               Value="{Binding Spacing, Converter={x:Static conv:NumericUpDownDoubleConverter.Instance}}"
+                                               behaviors:NumericUpDownProperties.FallbackToMinimumOnLostFocus="True"
                                                PlaceholderText="{x:Static res:Strings.RightPanel_Property_Spacing}"
                                                ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_Spacing}" />
                             </StackPanel>
@@ -234,7 +237,8 @@
                                                ShowButtonSpinner="False"
                                                Minimum="0"
                                                FormatString="0"
-                                               Value="{Binding MarginLeft}"
+                                               Value="{Binding MarginLeft, Converter={x:Static conv:NumericUpDownDoubleConverter.Instance}}"
+                                               behaviors:NumericUpDownProperties.FallbackToMinimumOnLostFocus="True"
                                                PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginLeft}"
                                                ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginLeft}">
                                     <NumericUpDown.InnerLeftContent>
@@ -248,7 +252,8 @@
                                                ShowButtonSpinner="False"
                                                Minimum="0"
                                                FormatString="0"
-                                               Value="{Binding MarginRight}"
+                                               Value="{Binding MarginRight, Converter={x:Static conv:NumericUpDownDoubleConverter.Instance}}"
+                                               behaviors:NumericUpDownProperties.FallbackToMinimumOnLostFocus="True"
                                                PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginRight}"
                                                ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginRight}">
                                     <NumericUpDown.InnerLeftContent>
@@ -262,7 +267,8 @@
                                                ShowButtonSpinner="False"
                                                Minimum="0"
                                                FormatString="0"
-                                               Value="{Binding MarginTop}"
+                                               Value="{Binding MarginTop, Converter={x:Static conv:NumericUpDownDoubleConverter.Instance}}"
+                                               behaviors:NumericUpDownProperties.FallbackToMinimumOnLostFocus="True"
                                                PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginTop}"
                                                ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginTop}">
                                     <NumericUpDown.InnerLeftContent>
@@ -276,7 +282,8 @@
                                                ShowButtonSpinner="False"
                                                Minimum="0"
                                                FormatString="0"
-                                               Value="{Binding MarginBottom}"
+                                               Value="{Binding MarginBottom, Converter={x:Static conv:NumericUpDownDoubleConverter.Instance}}"
+                                               behaviors:NumericUpDownProperties.FallbackToMinimumOnLostFocus="True"
                                                PlaceholderText="{x:Static res:Strings.RightPanel_Property_MarginBottom}"
                                                ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_MarginBottom}">
                                     <NumericUpDown.InnerLeftContent>
