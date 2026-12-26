@@ -50,6 +50,12 @@ public partial class RunnerViewModel(
     [ObservableProperty]
     public partial bool IsPasswordRequired { get; private set; } = string.IsNullOrEmpty(connection.Password);
 
+    [ObservableProperty]
+    public partial bool IsTestingConnection { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsExecutingQuery { get; private set; }
+
     [RelayCommand]
     private async Task TestConnectionAsync(CancellationToken cancellationToken)
     {
@@ -71,7 +77,16 @@ public partial class RunnerViewModel(
             return;
         }
 
-        var result = await postgresService.TestConnectionAsync(props, cancellationToken);
+        Result result;
+        IsTestingConnection = true;
+        try
+        {
+            result = await postgresService.TestConnectionAsync(props, cancellationToken);
+        }
+        finally
+        {
+            IsTestingConnection = false;
+        }
 
         if (result is Error error)
         {
@@ -88,50 +103,61 @@ public partial class RunnerViewModel(
     [RelayCommand]
     private async Task ExecuteQueryAsync(CancellationToken cancellationToken)
     {
-        var parameters = CollectParameters(Components);
-        var queryResult = await postgresService.ExecuteQueryAsync(
-            Connection,
-            Query,
-            parameters,
-            cancellationToken);
-
-        if (queryResult is Error queryError)
+        IsExecutingQuery = true;
+        try
         {
-            await messageBoxService.ShowErrorAsync(
-                Strings.Runner_ExecuteQuery,
-                queryError.Message);
-            return;
+            var parameters = CollectParameters(Components);
+            var queryResult = await postgresService.ExecuteQueryAsync(
+                Connection,
+                Query,
+                parameters,
+                cancellationToken);
+
+            if (queryResult is Error queryError)
+            {
+                IsExecutingQuery = false;
+                await messageBoxService.ShowErrorAsync(
+                    Strings.Runner_ExecuteQuery,
+                    queryError.Message);
+                return;
+            }
+
+            if (queryResult is not QueryResult { Csv: var csv })
+            {
+                return;
+            }
+
+            var saveResult = await csvFileService.SaveTempAsync(
+                csv,
+                WindowProps.Title,
+                cancellationToken);
+
+            if (saveResult is Error saveError)
+            {
+                IsExecutingQuery = false;
+                await messageBoxService.ShowErrorAsync(
+                    Strings.Runner_ExecuteQuery,
+                    saveError.Message);
+                return;
+            }
+
+            if (saveResult is not string filePath)
+            {
+                return;
+            }
+
+            var openResult = csvFileService.TryOpen(filePath);
+            if (openResult is Error openError)
+            {
+                IsExecutingQuery = false;
+                await messageBoxService.ShowErrorAsync(
+                    Strings.Runner_ExecuteQuery,
+                    openError.Message);
+            }
         }
-
-        if (queryResult is not QueryResult { Csv: var csv })
+        finally
         {
-            return;
-        }
-
-        var saveResult = await csvFileService.SaveTempAsync(
-            csv,
-            WindowProps.Title,
-            cancellationToken);
-
-        if (saveResult is Error saveError)
-        {
-            await messageBoxService.ShowErrorAsync(
-                Strings.Runner_ExecuteQuery,
-                saveError.Message);
-            return;
-        }
-
-        if (saveResult is not string filePath)
-        {
-            return;
-        }
-
-        var openResult = csvFileService.TryOpen(filePath);
-        if (openResult is Error openError)
-        {
-            await messageBoxService.ShowErrorAsync(
-                Strings.Runner_ExecuteQuery,
-                openError.Message);
+            IsExecutingQuery = false;
         }
     }
 

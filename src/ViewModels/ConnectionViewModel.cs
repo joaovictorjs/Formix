@@ -30,6 +30,9 @@ public partial class ConnectionViewModel(
     [ObservableProperty]
     public partial bool KeepPassword { get; set; }
 
+    [ObservableProperty]
+    public partial bool IsTestingConnection { get; private set; }
+
     public ConnectionProps ToConnectionProps() => new()
     {
         Host = Host.Trim(),
@@ -52,7 +55,16 @@ public partial class ConnectionViewModel(
             return;
         }
 
-        var result = await postgresService.TestConnectionAsync(props, cancellationToken);
+        Result result;
+        IsTestingConnection = true;
+        try
+        {
+            result = await postgresService.TestConnectionAsync(props, cancellationToken);
+        }
+        finally
+        {
+            IsTestingConnection = false;
+        }
 
         if (result is Error error)
         {
