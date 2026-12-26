@@ -126,7 +126,7 @@ jobs:
         run: |
           $publishDir = Join-Path $env:GITHUB_WORKSPACE "publish\win-x64"
           $outputDir = Join-Path $env:GITHUB_WORKSPACE "dist\windows"
-          $iconPath = Join-Path $env:GITHUB_WORKSPACE "src\Assets\avalonia-logo.ico"
+          $iconPath = Join-Path $env:GITHUB_WORKSPACE "src\Assets\formix.ico"
           $scriptPath = Join-Path $env:GITHUB_WORKSPACE "installer\Formix.iss"
 
           New-Item -ItemType Directory -Path $outputDir -Force | Out-Null

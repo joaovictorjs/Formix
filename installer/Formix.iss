@@ -32,7 +32,7 @@
   #define OutputBaseFilename AppName + "-" + AppVersion + "-win-" + AppArch + "-Setup"
 #endif
 #ifndef SetupIconFile
-  #define SetupIconFile "..\src\Assets\avalonia-logo.ico"
+  #define SetupIconFile "..\src\Assets\formix.ico"
 #endif
 
 [Setup]
