@@ -10,14 +10,13 @@ using Formix.Services;
 namespace Formix.ViewModels;
 
 public partial class ConnectionViewModel(
-    IPostgresService postgresService,
+    IDatabaseService databaseService,
     IMessageBoxService messageBoxService) : ObservableObject
 {
     public static IReadOnlyList<DatabaseProvider> AvailableProviders { get; } =
     [
         DatabaseProvider.PostgreSql,
         DatabaseProvider.MySql,
-        DatabaseProvider.Sqlite,
         DatabaseProvider.SqlServer
     ];
 
@@ -47,6 +46,7 @@ public partial class ConnectionViewModel(
 
     public ConnectionProps ToConnectionProps() => new()
     {
+        Provider = Provider,
         Host = Host.Trim(),
         Port = Port,
         Database = Database.Trim(),
@@ -71,7 +71,7 @@ public partial class ConnectionViewModel(
         IsTestingConnection = true;
         try
         {
-            result = await postgresService.TestConnectionAsync(props, cancellationToken);
+            result = await databaseService.TestConnectionAsync(props, cancellationToken);
         }
         finally
         {

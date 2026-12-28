@@ -16,13 +16,13 @@ public partial class RunnerViewModel(
     ConnectionProps connection,
     string query,
     ObservableCollection<ComponentViewModel> components,
-    IPostgresService postgresService,
+    IDatabaseService databaseService,
     ICsvFileService csvFileService,
     IMessageBoxService messageBoxService) : ObservableObject
 {
     public RunnerViewModel(
         FormDefinition form,
-        IPostgresService postgresService,
+        IDatabaseService databaseService,
         ICsvFileService csvFileService,
         IMessageBoxService messageBoxService)
         : this(
@@ -30,7 +30,7 @@ public partial class RunnerViewModel(
             form.Connection ?? new ConnectionProps(),
             form.Query,
             ComponentMapper.ToViewModels(form.Components),
-            postgresService,
+            databaseService,
             csvFileService,
             messageBoxService)
     {
@@ -81,7 +81,7 @@ public partial class RunnerViewModel(
         IsTestingConnection = true;
         try
         {
-            result = await postgresService.TestConnectionAsync(props, cancellationToken);
+            result = await databaseService.TestConnectionAsync(props, cancellationToken);
         }
         finally
         {
@@ -107,7 +107,7 @@ public partial class RunnerViewModel(
         try
         {
             var parameters = CollectParameters(Components);
-            var queryResult = await postgresService.ExecuteQueryAsync(
+            var queryResult = await databaseService.ExecuteQueryAsync(
                 Connection,
                 Query,
                 parameters,

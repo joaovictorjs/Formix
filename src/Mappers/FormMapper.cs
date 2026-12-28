@@ -16,6 +16,7 @@ public static class FormMapper
 
     public static ConnectionProps ToModel(ConnectionViewModel viewModel) => new()
     {
+        Provider = viewModel.Provider,
         Host = viewModel.Host.Trim(),
         Port = viewModel.Port,
         Database = viewModel.Database.Trim(),
@@ -48,6 +49,7 @@ public static class FormMapper
 
     public static void Apply(ConnectionViewModel viewModel, ConnectionProps model)
     {
+        viewModel.Provider = model.Provider;
         viewModel.Host = model.Host ?? string.Empty;
         viewModel.Port = model.Port;
         viewModel.Database = model.Database ?? string.Empty;

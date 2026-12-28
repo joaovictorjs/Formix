@@ -8,6 +8,7 @@ public sealed record ConnectionProps
     public const int MinPort = 1;
     public const int MaxPort = 65535;
 
+    public DatabaseProvider Provider { get; init; } = DatabaseProvider.PostgreSql;
     public string Host { get; init; } = string.Empty;
     public int? Port { get; init; }
     public string Database { get; init; } = string.Empty;

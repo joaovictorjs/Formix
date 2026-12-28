@@ -5,8 +5,10 @@ using Formix.Models;
 
 namespace Formix.Services;
 
-public interface IPostgresService
+public interface IDatabaseStrategy
 {
+    DatabaseProvider Provider { get; }
+
     Task<Result> TestConnectionAsync(ConnectionProps props, CancellationToken cancellationToken = default);
 
     Task<Result<QueryResult>> ExecuteQueryAsync(

@@ -137,7 +137,10 @@ public partial class App : Application
         services.AddSingleton<IMainWindowService, MainWindowService>();
         services.AddSingleton<IRunnerWindowService, RunnerWindowService>();
         services.AddSingleton<IMessageBoxService, MessageBoxService>();
-        services.AddSingleton<IPostgresService, PostgresService>();
+        services.AddSingleton<IDatabaseStrategy, PostgresStrategy>();
+        services.AddSingleton<IDatabaseStrategy, MySqlStrategy>();
+        services.AddSingleton<IDatabaseStrategy, SqlServerStrategy>();
+        services.AddSingleton<IDatabaseService, DatabaseService>();
         services.AddTransient<WindowPropsViewModel>();
         services.AddTransient<ConnectionViewModel>();
         services.AddTransient<CenterPanelViewModel>();
