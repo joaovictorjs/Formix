@@ -4,6 +4,5 @@ public enum DatabaseProvider
 {
     PostgreSql,
     MySql,
-    Sqlite,
     SqlServer
 }

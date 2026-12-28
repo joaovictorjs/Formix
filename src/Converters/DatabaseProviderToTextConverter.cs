@@ -19,7 +19,6 @@ public sealed class DatabaseProviderToTextConverter : IValueConverter
         {
             DatabaseProvider.PostgreSql => "PostgreSQL",
             DatabaseProvider.MySql => "MySQL / MariaDB",
-            DatabaseProvider.Sqlite => "SQLite",
             DatabaseProvider.SqlServer => "SQL Server",
             _ => provider.ToString()
         };
