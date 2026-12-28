@@ -290,6 +290,9 @@
 	<data name="RightPanel_Connection" xml:space="preserve">
 		<value>Conexão</value>
 	</data>
+	<data name="RightPanel_Connection_Provider" xml:space="preserve">
+		<value>Provedor</value>
+	</data>
 	<data name="RightPanel_Connection_Host" xml:space="preserve">
 		<value>Host</value>
 	</data>

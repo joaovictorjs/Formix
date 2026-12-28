@@ -637,6 +637,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Provider.
+        /// </summary>
+        public static string RightPanel_Connection_Provider {
+            get {
+                return ResourceManager.GetString("RightPanel_Connection_Provider", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Database.
         /// </summary>
         public static string RightPanel_Connection_Database {

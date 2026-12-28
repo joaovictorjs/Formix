@@ -1,6 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Formix.ViewModels"
+             xmlns:models="using:Formix.Models"
+             xmlns:conv="using:Formix.Converters"
              xmlns:res="using:Formix.Resources"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -8,11 +10,30 @@
              x:Class="Formix.Views.ConnectionView"
              x:DataType="vm:FormBuilderViewModel">
 
+    <UserControl.Resources>
+        <conv:DatabaseProviderToTextConverter x:Key="DatabaseProviderToTextConverter" />
+    </UserControl.Resources>
+
     <ScrollViewer>
         <StackPanel Margin="12,8,12,12"
                     Spacing="16">
             <StackPanel Spacing="16"
                         IsEnabled="{Binding !Connection.IsTestingConnection}">
+                <StackPanel Spacing="6">
+                    <TextBlock Classes="label"
+                               Text="{x:Static res:Strings.RightPanel_Connection_Provider}" />
+                    <ComboBox MinWidth="0"
+                              HorizontalAlignment="Stretch"
+                              ItemsSource="{x:Static vm:ConnectionViewModel.AvailableProviders}"
+                              SelectedItem="{Binding Connection.Provider}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:DatabaseProvider">
+                                <TextBlock Text="{Binding Converter={StaticResource DatabaseProviderToTextConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
                 <Grid ColumnDefinitions="2*,*"
                       ColumnSpacing="8">
                     <StackPanel Grid.Column="0"

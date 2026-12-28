@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -12,6 +13,17 @@ public partial class ConnectionViewModel(
     IPostgresService postgresService,
     IMessageBoxService messageBoxService) : ObservableObject
 {
+    public static IReadOnlyList<DatabaseProvider> AvailableProviders { get; } =
+    [
+        DatabaseProvider.PostgreSql,
+        DatabaseProvider.MySql,
+        DatabaseProvider.Sqlite,
+        DatabaseProvider.SqlServer
+    ];
+
+    [ObservableProperty]
+    public partial DatabaseProvider Provider { get; set; } = DatabaseProvider.PostgreSql;
+
     [ObservableProperty]
     public partial string Host { get; set; } = string.Empty;
 
