@@ -26,9 +26,9 @@
 - [Avalonia UI 12](https://avaloniaui.net/)
 - [CommunityToolkit.Mvvm](https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/)
 
-## 📦 Download (Builds de Desenvolvimento)
+## 📦 Download
 
-Builds de desenvolvimento (pré-lançamentos) para **Windows (x64)** e **Linux (x64)** estão disponíveis na página de [Releases do GitHub](https://github.com/joaovictorjs/Formix/releases):
+Instaladores e pacotes para **Windows (x64)** e **Linux (x64)** estão disponíveis na página de [Releases do GitHub](https://github.com/joaovictorjs/Formix/releases) (incluindo builds de desenvolvimento em pré-lançamento):
 
 - **Windows**: Baixe e execute `Formix-*-win-x64-Setup.exe`
 - **Linux**: Baixe e extraia `Formix-*-linux-x64.tar.gz` e execute `./Formix`
