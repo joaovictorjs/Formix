@@ -15,7 +15,7 @@ public sealed class DatabaseService(IEnumerable<IDatabaseStrategy> strategies) :
     public Task<Result> TestConnectionAsync(ConnectionProps props, CancellationToken cancellationToken = default) =>
         GetStrategy(props.Provider).TestConnectionAsync(props, cancellationToken);
 
-    public Task<Result<QueryResult>> ExecuteQueryAsync(
+    public Task<Result<CsvQueryResult>> ExecuteQueryAsync(
         ConnectionProps props,
         string query,
         IEnumerable<QueryParameter> parameters,

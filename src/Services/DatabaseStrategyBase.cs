@@ -53,7 +53,7 @@ public abstract class DatabaseStrategyBase : IDatabaseStrategy
         }
     }
 
-    public async Task<Result<QueryResult>> ExecuteQueryAsync(
+    public async Task<Result<CsvQueryResult>> ExecuteQueryAsync(
         ConnectionProps props,
         string query,
         IEnumerable<QueryParameter> parameters,
@@ -81,7 +81,7 @@ public abstract class DatabaseStrategyBase : IDatabaseStrategy
             await using var reader = await command.ExecuteReaderAsync(cancellationToken);
             var csv = await ReadAsCsvAsync(reader, cancellationToken);
 
-            return new QueryResult(csv);
+            return new CsvQueryResult(csv);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {

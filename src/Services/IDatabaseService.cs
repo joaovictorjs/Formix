@@ -9,7 +9,7 @@ public interface IDatabaseService
 {
     Task<Result> TestConnectionAsync(ConnectionProps props, CancellationToken cancellationToken = default);
 
-    Task<Result<QueryResult>> ExecuteQueryAsync(
+    Task<Result<CsvQueryResult>> ExecuteQueryAsync(
         ConnectionProps props,
         string query,
         IEnumerable<QueryParameter> parameters,

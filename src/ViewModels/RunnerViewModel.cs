@@ -122,7 +122,7 @@ public partial class RunnerViewModel(
                 return;
             }
 
-            if (queryResult is not QueryResult { Csv: var csv })
+            if (queryResult is not CsvQueryResult { Csv: var csv })
             {
                 return;
             }
