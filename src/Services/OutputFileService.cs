@@ -10,22 +10,26 @@ using Formix.Resources;
 
 namespace Formix.Services;
 
-public sealed class CsvFileService : ICsvFileService
+public sealed class OutputFileService : IOutputFileService
 {
     private const string TempFolderName = "Formix";
     private const string DefaultFileName = "export";
-    private const string CsvExtension = ".csv";
     private const int MaxFileNameLength = 64;
 
     private static readonly UTF8Encoding Utf8WithBom = new(encoderShouldEmitUTF8Identifier: true);
+    private static readonly UTF8Encoding Utf8WithoutBom = new(encoderShouldEmitUTF8Identifier: false);
 
     public async Task<Result<string>> SaveTempAsync(
-        string csv,
+        string content,
+        string extension,
         string? fileName = null,
+        bool emitUtf8Bom = false,
         CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(csv);
+        ArgumentNullException.ThrowIfNull(content);
+        ArgumentException.ThrowIfNullOrWhiteSpace(extension);
 
+        var normalizedExtension = NormalizeExtension(extension);
         string? filePath = null;
 
         try
@@ -33,10 +37,10 @@ public sealed class CsvFileService : ICsvFileService
             var tempDirectory = Path.Combine(Path.GetTempPath(), TempFolderName);
             Directory.CreateDirectory(tempDirectory);
 
-            var sanitizedName = SanitizeFileName(fileName);
+            var sanitizedName = SanitizeFileName(fileName, normalizedExtension);
             var timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture);
             var uniqueSuffix = Guid.NewGuid().ToString("N")[..8];
-            filePath = Path.Combine(tempDirectory, $"{sanitizedName}_{timestamp}_{uniqueSuffix}{CsvExtension}");
+            filePath = Path.Combine(tempDirectory, $"{sanitizedName}_{timestamp}_{uniqueSuffix}{normalizedExtension}");
 
             await using var stream = new FileStream(
                 filePath,
@@ -46,8 +50,9 @@ public sealed class CsvFileService : ICsvFileService
                 bufferSize: 4096,
                 useAsync: true);
 
-            await using var writer = new StreamWriter(stream, Utf8WithBom);
-            await writer.WriteAsync(csv.AsMemory(), cancellationToken);
+            var encoding = emitUtf8Bom ? Utf8WithBom : Utf8WithoutBom;
+            await using var writer = new StreamWriter(stream, encoding);
+            await writer.WriteAsync(content.AsMemory(), cancellationToken);
             await writer.FlushAsync(cancellationToken);
 
             return filePath;
@@ -93,7 +98,13 @@ public sealed class CsvFileService : ICsvFileService
         }
     }
 
-    private static string SanitizeFileName(string? fileName)
+    private static string NormalizeExtension(string extension)
+    {
+        var trimmed = extension.Trim();
+        return trimmed.StartsWith('.') ? trimmed : "." + trimmed;
+    }
+
+    private static string SanitizeFileName(string? fileName, string extension)
     {
         if (string.IsNullOrWhiteSpace(fileName))
         {
@@ -101,9 +112,9 @@ public sealed class CsvFileService : ICsvFileService
         }
 
         var trimmed = fileName.Trim();
-        if (trimmed.EndsWith(CsvExtension, StringComparison.OrdinalIgnoreCase))
+        if (trimmed.EndsWith(extension, StringComparison.OrdinalIgnoreCase))
         {
-            trimmed = trimmed[..^CsvExtension.Length];
+            trimmed = trimmed[..^extension.Length];
         }
 
         var invalidChars = Path.GetInvalidFileNameChars();

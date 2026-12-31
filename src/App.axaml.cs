@@ -133,7 +133,7 @@ public partial class App : Application
         services.AddSingleton<IApplicationService, ApplicationService>();
         services.AddSingleton<IFileDialogService, FileDialogService>();
         services.AddSingleton<IFormFileService, FormFileService>();
-        services.AddSingleton<ICsvFileService, CsvFileService>();
+        services.AddSingleton<IOutputFileService, OutputFileService>();
         services.AddSingleton<IMainWindowService, MainWindowService>();
         services.AddSingleton<IRunnerWindowService, RunnerWindowService>();
         services.AddSingleton<IMessageBoxService, MessageBoxService>();

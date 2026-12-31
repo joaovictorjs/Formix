@@ -9,8 +9,10 @@ using Formix.Resources;
 
 namespace Formix.Services;
 
-public sealed class CsvOutputStrategy(ICsvFileService csvFileService) : IOutputStrategy
+public sealed class CsvOutputStrategy(IOutputFileService outputFileService) : IOutputStrategy
 {
+    private const string CsvExtension = ".csv";
+
     public OutputFormat Format => OutputFormat.Csv;
 
     public async Task<Result> GenerateAsync(
@@ -33,7 +35,12 @@ public sealed class CsvOutputStrategy(ICsvFileService csvFileService) : IOutputS
             return new Error(Strings.File_Error_SaveFailed, ex);
         }
 
-        var saveResult = await csvFileService.SaveTempAsync(csv, title, cancellationToken);
+        var saveResult = await outputFileService.SaveTempAsync(
+            csv,
+            CsvExtension,
+            title,
+            emitUtf8Bom: true,
+            cancellationToken);
         if (saveResult is Error saveError)
         {
             return saveError;
@@ -44,7 +51,7 @@ public sealed class CsvOutputStrategy(ICsvFileService csvFileService) : IOutputS
             return new Error(Strings.File_Error_SaveFailed);
         }
 
-        return csvFileService.TryOpen(filePath);
+        return outputFileService.TryOpen(filePath);
     }
 
     private static async Task<string> FormatAsCsvAsync(QueryResult result, CancellationToken cancellationToken)

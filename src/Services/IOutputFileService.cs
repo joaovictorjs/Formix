@@ -4,11 +4,13 @@ using Formix.Models;
 
 namespace Formix.Services;
 
-public interface ICsvFileService
+public interface IOutputFileService
 {
     Task<Result<string>> SaveTempAsync(
-        string csv,
+        string content,
+        string extension,
         string? fileName = null,
+        bool emitUtf8Bom = false,
         CancellationToken cancellationToken = default);
 
     Result TryOpen(string filePath);
