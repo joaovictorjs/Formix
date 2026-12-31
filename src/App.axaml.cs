@@ -142,6 +142,7 @@ public partial class App : Application
         services.AddSingleton<IDatabaseStrategy, SqlServerStrategy>();
         services.AddSingleton<IDatabaseService, DatabaseService>();
         services.AddSingleton<IOutputStrategy, CsvOutputStrategy>();
+        services.AddSingleton<IOutputStrategy, HtmlOutputStrategy>();
         services.AddSingleton<IOutputService, OutputService>();
         services.AddTransient<WindowPropsViewModel>();
         services.AddTransient<OutputPropsViewModel>();

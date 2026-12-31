@@ -986,5 +986,23 @@ namespace Formix.Resources {
                 return ResourceManager.GetString("Query_Error_Generic", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HTML template is required..
+        /// </summary>
+        public static string Output_Error_EmptyHtmlTemplate {
+            get {
+                return ResourceManager.GetString("Output_Error_EmptyHtmlTemplate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to render the HTML template..
+        /// </summary>
+        public static string Output_Error_RenderHtmlFailed {
+            get {
+                return ResourceManager.GetString("Output_Error_RenderHtmlFailed", resourceCulture);
+            }
+        }
     }
 }

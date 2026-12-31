@@ -416,4 +416,10 @@ ORDER BY criado_em DESC;</value>
 	<data name="Query_Error_Generic" xml:space="preserve">
 		<value>Não foi possível executar a consulta.</value>
 	</data>
+	<data name="Output_Error_EmptyHtmlTemplate" xml:space="preserve">
+		<value>O template HTML é obrigatório.</value>
+	</data>
+	<data name="Output_Error_RenderHtmlFailed" xml:space="preserve">
+		<value>Não foi possível renderizar o template HTML.</value>
+	</data>
 </root>

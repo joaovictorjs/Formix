@@ -416,4 +416,10 @@ ORDER BY created_at DESC;</value>
 	<data name="Query_Error_Generic" xml:space="preserve">
 		<value>Failed to execute the query.</value>
 	</data>
+	<data name="Output_Error_EmptyHtmlTemplate" xml:space="preserve">
+		<value>HTML template is required.</value>
+	</data>
+	<data name="Output_Error_RenderHtmlFailed" xml:space="preserve">
+		<value>Failed to render the HTML template.</value>
+	</data>
 </root>

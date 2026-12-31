@@ -34,6 +34,7 @@
     <PackageReference Include="MySqlConnector" Version="3.1.0" />
     <PackageReference Include="Npgsql" Version="11.0.0" />
     <PackageReference Include="PanAndZoom" Version="12.2.0" />
+    <PackageReference Include="Scriban" Version="7.7.0" />
     <PackageReference Include="Xaml.Behaviors.Interactions.DragAndDrop" Version="12.2.0" />
   </ItemGroup>
 
