@@ -1,6 +1,6 @@
 ---
 name: create-formix-form
-description: Create, edit, and validate Formix (.formix) desktop form definitions that connect to PostgreSQL, bind UI inputs to parameterized SQL queries, and export results to CSV. Use when asked to create a Formix form, generate or modify a .formix file, build a PostgreSQL report form for Formix, or debug .formix JSON schema, layout, or SQL parameter bindings.
+description: Create, edit, and validate Formix (.formix) desktop form definitions that connect to databases, bind UI inputs to parameterized SQL queries, and export results to CSV or HTML reports (using Scriban templates). Use when asked to create a Formix form, generate or modify a .formix file, build a CSV or HTML report form for Formix, or debug .formix JSON schema, layout, SQL parameter bindings, or Scriban HTML templates.
 license: MIT
 metadata:
   author: joaovictorjs
@@ -10,19 +10,21 @@ metadata:
 
 # Create a Formix Form
 
-Formix is a desktop application for building and running parameterized PostgreSQL query forms saved as `.formix` JSON files. When a user runs a `.formix` file, Formix renders the form window, prompts for the database password if omitted, binds input values to `@parameter` placeholders in the SQL query, executes the query against PostgreSQL, saves the result set as a UTF-8 CSV file, and opens it automatically.
+Formix is a desktop application for building and running parameterized SQL query forms saved as `.formix` JSON files. When a user runs a `.formix` file, Formix renders the form window, prompts for the database password if omitted, binds input values to `@parameter` placeholders in the SQL query, executes the query, generates the configured output (**CSV** or **HTML** rendered via Scriban), saves it to a temporary file, and opens it automatically.
 
 ## Workflow
 
 1. **Gather requirements** (infer sensible defaults when the user leaves details open):
-   - Form purpose, window title (also used as the exported CSV filename prefix), and language.
+   - Form purpose, window title (also used as the exported filename prefix), and language.
+   - Output format: `"csv"` (default) or `"html"` (with desired report visuals such as tables, KPI cards, charts, formatting, or print layout).
    - Filter/input fields needed (`textInput`, `dateInput`, `checkBox`) and whether any are optional.
-   - PostgreSQL connection info (`host`, `port`, `database`, `username`) — use placeholders like `"localhost"`, `5432`, `"mydb"`, `"postgres"` if not provided.
-   - PostgreSQL `SELECT` query (tables, columns, filters, sorting, and human-friendly column aliases for CSV export).
+   - Database connection info (`provider`, `host`, `port`, `database`, `username`) — default to PostgreSQL placeholders (`"localhost"`, `5432`, `"mydb"`, `"postgres"`) if not provided.
+   - SQL `SELECT` query (tables, columns, filters, sorting, and human-friendly column aliases).
 2. **Design the layout** using a root vertical `group` for outer padding and consistent vertical spacing, and nested `horizontal` groups for side-by-side field pairs (such as start/end dates).
-3. **Write the PostgreSQL query** using `@binding_name` parameters matching each input component's `binding` property, with explicit PostgreSQL type casts for nullable inputs.
-4. **Generate the `.formix` file** as clean, indented UTF-8 JSON following all critical rules below.
-5. **Validate against the checklist** before finishing.
+3. **Write the SQL query** using `@binding_name` parameters matching each input component's `binding` property, with explicit PostgreSQL type casts for nullable inputs when targeting PostgreSQL.
+4. **Write the HTML template** (when `output.format` is `"html"`): create a self-contained HTML document using **Scriban native syntax** (`{{ ... }}`), injecting `{{ report_data }}` into `<script type="application/json" charset="utf-8" id="report-data">` and/or rendering `columns`, `rows`, `title`, and `generated_at` directly.
+5. **Generate the `.formix` file** as clean, indented UTF-8 JSON following all critical rules below.
+6. **Validate against the checklist** before finishing.
 
 For the full property-by-property specification, read [references/schema.md](references/schema.md). For complete ready-to-use `.formix` files and SQL patterns, read [references/examples.md](references/examples.md). For machine-readable validation, see [assets/formix.schema.json](assets/formix.schema.json).
 
@@ -35,6 +37,8 @@ For the full property-by-property specification, read [references/schema.md](ref
    Do not invent unsupported types (such as `"comboBox"`, `"select"`, `"numberInput"`, `"button"`, or `"divider"`). Formix renders the **Execute Query** button automatically at the bottom of the window.
 3. **Use `camelCase` for all JSON keys and enum strings.**
    Enum values are serialized as `camelCase` strings:
+   - `output.format`: `"csv"` | `"html"`
+   - `connection.provider`: `"postgreSql"` | `"mySql"` | `"sqlServer"`
    - `orientation`: `"vertical"` | `"horizontal"`
    - `alignment`: `"left"` | `"center"` | `"right"` | `"justify"`
    - `fontWeight`: `"thin"` | `"extraLight"` | `"light"` | `"normal"` | `"medium"` | `"semiBold"` | `"bold"` | `"extraBold"` | `"black"`
@@ -53,6 +57,20 @@ For the full property-by-property specification, read [references/schema.md](ref
    The Runner's root container has `Spacing="0"` and zero padding. Wrap the form body in a single vertical `group` with `margin: { "left": 16, "top": 16, "right": 16, "bottom": 16 }` and `spacing: 12` (or `14`).
 8. **Respect `GroupPanel` horizontal sizing.**
    A `"horizontal"` group divides available width **equally** across all children. Keep horizontal rows to 2–3 fields and widen `window.width` (e.g., `480`–`640`) when placing fields side by side.
+9. **Follow Scriban native syntax for HTML output reports.**
+   When `output.format` is `"html"`, Formix renders `output.htmlTemplate` using **Scriban native syntax** (`Template.Parse`, **not** Liquid — use `{{ for x in list }}...{{ end }}` and `{{ if cond }}...{{ end }}`, never `{% ... %}`):
+   - `output.htmlTemplate` MUST be non-empty; empty templates fail at runtime.
+   - **Available context variables:**
+     - `report_data` (`string`): HTML-safe `camelCase` JSON string `{ "columns": [...], "rows": [[...]] }` (escapes `<`, `>`, `&` as `\u003C`, `\u003E`, `\u0026` so it is safe inside `<script>`).
+     - `columns` (`string[]`): Ordered list of query column names.
+     - `rows` (`object?[][]`): Query row matrix (`null` for SQL `NULL`).
+     - `title` (`string`): Form window title (`window.title`).
+     - `generated_at` (`DateTimeOffset`): Timestamp when the report was generated.
+   - **Avoid stray `{{` or `}}` in CSS/JS:** Scriban parses `{{ ... }}` everywhere in the template. Never write adjacent braces like `{{` in inline CSS or JS literals; add whitespace (`{ {`) or wrap literal blocks in `{{ raw }}...{{ endraw }}`.
+   - **Prefer self-contained HTML:** Keep CSS and JS inline so the generated temp `.html` file works offline in any browser. Include `@media print` rules for printable reports.
+   - **Choose the right rendering approach:**
+     - For **rich/interactive reports** (KPI cards, aggregations, formatting, sorting/filtering, SVG/Canvas charts), embed `<script type="application/json" charset="utf-8" id="report-data">{{ report_data }}</script>`, parse it in JS via `JSON.parse(document.getElementById('report-data').textContent)`, and populate the DOM safely with `textContent` (avoid `innerHTML` with raw DB values).
+     - For **simple static/printable tables**, render directly with Scriban loops (`{{ for col in columns }}`, `{{ for row in rows }}`) and escape dynamic text with `| html.escape` (e.g., `{{ title | html.escape }}`).
 
 ## Quick Schema Reference
 
@@ -66,7 +84,12 @@ For the full property-by-property specification, read [references/schema.md](ref
     "height": 420,
     "resizable": false
   },
+  "output": {
+    "format": "csv",
+    "htmlTemplate": ""
+  },
   "connection": {
+    "provider": "postgreSql",
     "host": "localhost",
     "port": 5432,
     "database": "app_db",
@@ -108,4 +131,5 @@ Before returning a `.formix` file, verify:
 - [ ] Every enum string uses exact `camelCase` spelling.
 - [ ] `connection.port` is an integer between `1` and `65535` (or `null` if intentionally left blank for the user to fill in Builder), and `"password"` is omitted unless explicitly requested.
 - [ ] Every `@parameter` in `query` matches a unique `binding` on an input component, and every nullable input (`textInput`, `dateInput`) is cast explicitly in SQL.
+- [ ] If `output.format` is `"html"`, `output.htmlTemplate` is a non-empty, self-contained HTML document using valid **Scriban native syntax** (no Liquid `{% %}` tags, no accidental `{{` in JS/CSS), safely escapes dynamic values (`html.escape` / `textContent`), and references only valid context variables (`report_data`, `columns`, `rows`, `title`, `generated_at`).
 - [ ] Every component has a unique UUID v4 `id`, a clear `name`, and clean spacing via a padded root `group`.

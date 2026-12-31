@@ -10,12 +10,15 @@
     "window": {
       "$ref": "#/$defs/windowProps"
     },
+    "output": {
+      "$ref": "#/$defs/outputProps"
+    },
     "connection": {
       "$ref": "#/$defs/connectionProps"
     },
     "query": {
       "type": "string",
-      "description": "PostgreSQL SQL query with @parameter placeholders matching input component bindings."
+      "description": "SQL query with @parameter placeholders matching input component bindings."
     },
     "components": {
       "type": "array",
@@ -49,10 +52,31 @@
         }
       }
     },
+    "outputProps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": ["csv", "html"],
+          "default": "csv"
+        },
+        "htmlTemplate": {
+          "type": "string",
+          "default": "",
+          "description": "Scriban HTML template rendered when format is 'html'. Available variables: report_data, columns, rows, title, generated_at."
+        }
+      }
+    },
     "connectionProps": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["postgreSql", "mySql", "sqlServer"],
+          "default": "postgreSql"
+        },
         "host": {
           "type": "string",
           "default": ""

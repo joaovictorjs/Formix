@@ -17,29 +17,38 @@ This reference documents the exact serialization format, UI rendering behavior, 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `window` | `WindowProps` | `{}` | Runner window title, dimensions, and resize behavior. |
-| `connection` | `ConnectionProps` | `{}` | PostgreSQL connection details. |
-| `query` | `string` | `""` | PostgreSQL SQL query executed on submit. |
+| `output` | `OutputProps` | `{ "format": "csv", "htmlTemplate": "" }` | Output format (`csv` or `html`) and Scriban HTML template. |
+| `connection` | `ConnectionProps` | `{}` | Database connection details. |
+| `query` | `string` | `""` | SQL query executed on submit. |
 | `components` | `Component[]` | `[]` | Ordered list of root UI components rendered top-to-bottom. |
 
 ## 3. `window` (`WindowProps`)
 
 | Property | Type | Default | Constraints & Notes |
 | :--- | :--- | :--- | :--- |
-| `title` | `string` | `"Formix"` | Shown in the Runner window title bar **and** sanitized as the CSV export filename prefix (`%TEMP%/Formix/<Title>_<yyyyMMdd_HHmmss>_<8hex>.csv`, truncated to 64 chars). |
+| `title` | `string` | `"Formix"` | Shown in the Runner window title bar, passed as `title` to HTML templates, **and** sanitized as the exported temp filename prefix (`%TEMP%/Formix/<Title>_<yyyyMMdd_HHmmss>_<8hex>.<ext>`, truncated to 64 chars). |
 | `width` | `number` | `450` | Window width in Avalonia DIPs (`>= 0`). Recommended `420`–`640`. |
 | `height` | `number` | `450` | Window height in Avalonia DIPs (`>= 0`). Must accommodate the scrollable body plus the bottom accent Execute Query button (`Margin="12"`). |
 | `resizable` | `boolean` | `false` | Maps to both `CanResize` and `CanMaximize` on the Runner window. |
 
+## 3.1 `output` (`OutputProps`)
+
+| Property | Type | Default | Constraints & Notes |
+| :--- | :--- | :--- | :--- |
+| `format` | `string` | `"csv"` | `"csv"` or `"html"`. Determines which `IOutputStrategy` processes the `QueryResult`. |
+| `htmlTemplate` | `string` | `""` | Scriban native HTML template used when `format` is `"html"`. Must be non-whitespace when `format` is `"html"` or execution returns an error (`Output_Error_EmptyHtmlTemplate`). Ignored when `format` is `"csv"`. |
+
 ## 4. `connection` (`ConnectionProps`)
 
-Formix connects exclusively to **PostgreSQL** via `Npgsql` (5-second connection timeout, `Pooling = false`).
+Formix supports **PostgreSQL** (`"postgreSql"`, default), **MySQL** (`"mySql"`), and **SQL Server** (`"sqlServer"`) with a 5-second connection timeout (`Pooling = false`).
 
 | Property | Type | Default | Validation & Runtime Behavior |
 | :--- | :--- | :--- | :--- |
+| `provider` | `string` | `"postgreSql"` | Database provider: `"postgreSql"`, `"mySql"`, or `"sqlServer"`. |
 | `host` | `string` | `""` | Required when testing connection or executing query. Whitespace is trimmed. |
-| `port` | `integer \| null` | `null` | Required when testing connection or executing query. Must be `1`..`65535` (PostgreSQL default: `5432`). |
-| `database` | `string` | `""` | PostgreSQL database name. Whitespace is trimmed. |
-| `username` | `string` | `""` | PostgreSQL user/role name. Whitespace is trimmed. |
+| `port` | `integer \| null` | `null` | Required when testing connection or executing query. Must be `1`..`65535` (defaults: PostgreSQL `5432`, MySQL `3306`, SQL Server `1433`). |
+| `database` | `string` | `""` | Database name. Whitespace is trimmed. |
+| `username` | `string` | `""` | Database user/role name. Whitespace is trimmed. |
 | `password` | `string` _(optional)_ | omitted | Serialized only when non-null. When omitted, `null`, or `""`, the Runner dims the form and opens a modal password dialog requiring a successful connection test before the user can interact with the form. **Omit by default for security.** |
 
 ## 5. Components (`Component` hierarchy)
@@ -120,11 +129,35 @@ Renders an `ItemsControl` backed by Formix's custom `GroupPanel`.
   `childWidth = max(0, (availableWidth - spacing * (visibleCount - 1)) / visibleCount)`.
   All children in a horizontal row receive the same height (the tallest child's desired height).
 
-## 6. Query Execution & CSV Export Semantics
+## 6. Query Execution & Output Semantics
 
 1. When the user clicks **Execute Query**, Formix recursively traverses `components` (depth-first, including `group.children`).
-2. For each `InputComponent` with a non-whitespace `binding`, Formix strips any leading `@` and whitespace (`binding.Trim().TrimStart('@')`) and binds `command.Parameters.AddWithValue(name, value ?? DBNull.Value)`.
-3. Formix executes the SQL command via `NpgsqlCommand.ExecuteReaderAsync`.
-4. All columns and rows are written to RFC-4180 CSV using `CultureInfo.InvariantCulture` (comma delimiter, UTF-8 with BOM for Excel compatibility, `DBNull` rendered as an empty field).
-5. The CSV is saved to `%TEMP%/Formix/<SanitizedWindowTitle>_<yyyyMMdd_HHmmss>_<8hex>.csv` and opened via OS shell execution (`UseShellExecute = true`).
-6. If the query returns 0 columns (e.g., non-`SELECT` statement), an empty CSV is written; Formix forms should therefore execute `SELECT` queries (or CTEs terminating in `SELECT`).
+2. For each `InputComponent` with a non-whitespace `binding`, Formix strips any leading `@` and whitespace (`binding.Trim().TrimStart('@')`), prefixes `@`, and binds `dbParameter.Value = value ?? DBNull.Value`.
+3. Formix executes the SQL command via `ExecuteReaderAsync` and materializes a `QueryResult(IReadOnlyList<string> Columns, IReadOnlyList<IReadOnlyList<object?>> Rows)` (`DBNull` becomes `null`; 0 columns returns empty lists).
+4. Formix dispatches the `QueryResult` to the output strategy selected by `output.format`:
+
+### 6.1 CSV Output (`"format": "csv"`)
+
+- Writes all columns and rows to RFC-4180 CSV using `CultureInfo.InvariantCulture` (comma delimiter, `null` rendered as an empty field).
+- Saves to `%TEMP%/Formix/<SanitizedWindowTitle>_<yyyyMMdd_HHmmss>_<8hex>.csv` encoded as **UTF-8 with BOM** (for Excel compatibility) and opens it via OS shell execution (`UseShellExecute = true`).
+- If the query returns 0 columns, an empty CSV is written; Formix forms should execute `SELECT` queries (or CTEs terminating in `SELECT`).
+
+### 6.2 HTML Output (`"format": "html"`)
+
+- Validates that `output.htmlTemplate` is not null/whitespace (otherwise returns `Output_Error_EmptyHtmlTemplate`).
+- Parses `output.htmlTemplate` using **Scriban native syntax** (`Template.Parse`, not Liquid). Any syntax errors are returned directly to the user in an error dialog.
+- Serializes `QueryResult` to JSON (`report_data`) using `System.Text.Json`:
+  - `PropertyNamingPolicy = JsonNamingPolicy.CamelCase` → `{ "columns": ["..."], "rows": [[...]] }`
+  - `JavaScriptEncoder.Default` → escapes `<`, `>`, `&` as `\u003C`, `\u003E`, `\u0026`, preventing `</script>` breakout when embedded inside `<script type="application/json" charset="utf-8" id="report-data">{{ report_data }}</script>`.
+  - `NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals` → supports `NaN`/`Infinity` values without throwing.
+- Renders the template asynchronously with a `ScriptObject` exposing:
+
+| Scriban Variable | .NET Type | Description |
+| :--- | :--- | :--- |
+| `report_data` | `string` | HTML-safe `camelCase` JSON string `{ "columns": [...], "rows": [[...]] }`. |
+| `columns` | `IReadOnlyList<string>` | Ordered column names returned by the query. |
+| `rows` | `IReadOnlyList<IReadOnlyList<object?>>` | Ordered row matrix (`null` for SQL `NULL`). |
+| `title` | `string` | `window.title` (or `""` if null). |
+| `generated_at` | `DateTimeOffset` | Local timestamp (`DateTimeOffset.Now`) when the report was rendered. |
+
+- Saves the rendered HTML to `%TEMP%/Formix/<SanitizedWindowTitle>_<yyyyMMdd_HHmmss>_<8hex>.html` encoded as **UTF-8 without BOM** and opens it in the system's default browser via OS shell execution (`UseShellExecute = true`).

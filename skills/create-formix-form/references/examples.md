@@ -412,6 +412,187 @@ Demonstrates:
 }
 ```
 
+## Example 4: Sales Summary HTML Report (`output.format: "html"` + Scriban + JSON Data Injection)
+
+Demonstrates:
+- Configuring `"output": { "format": "html", "htmlTemplate": "..." }`.
+- Combining Scriban variables (`{{ title | html.escape }}`, `{{ generated_at }}`) with `<script type="application/json" charset="utf-8" id="report-data">{{ report_data }}</script>`.
+- Computing KPI summary cards and rendering the result table safely with `textContent` in self-contained inline JS (no external CDNs, printable with `@media print`).
+
+```json
+{
+  "window": {
+    "title": "Sales Summary Report",
+    "width": 500,
+    "height": 340,
+    "resizable": false
+  },
+  "output": {
+    "format": "html",
+    "htmlTemplate": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n<title>{{ title | html.escape }}</title>\n<style>\n  body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #1f2937; background: #fff; }\n  h1 { margin: 0 0 4px; font-size: 22px; }\n  .meta { color: #6b7280; font-size: 13px; margin-bottom: 20px; }\n  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }\n  .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; background: #f9fafb; }\n  .card-label { font-size: 12px; color: #6b7280; }\n  .card-value { font-size: 20px; font-weight: 600; margin-top: 4px; }\n  table { border-collapse: collapse; width: 100%; font-size: 14px; }\n  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; }\n  th { background: #f3f4f6; font-weight: 600; }\n  tr:nth-child(even) td { background: #fafafa; }\n  @media print { body { margin: 0; } .card { break-inside: avoid; } }\n</style>\n</head>\n<body>\n  <h1>{{ title | html.escape }}</h1>\n  <div class=\"meta\">Generated at: {{ generated_at }}</div>\n  <div class=\"cards\" id=\"summary-cards\"></div>\n  <table id=\"report-table\">\n    <thead><tr id=\"table-head\"></tr></thead>\n    <tbody id=\"table-body\"></tbody>\n  </table>\n  <script type=\"application/json\" charset=\"utf-8\" id=\"report-data\">{{ report_data }}</script>\n  <script>\n    const data = JSON.parse(document.getElementById('report-data').textContent);\n    const totalIdx = data.columns.indexOf('total_amount');\n    const totalAmount = totalIdx >= 0\n      ? data.rows.reduce((sum, row) => sum + (Number(row[totalIdx]) || 0), 0)\n      : 0;\n\n    const cards = [\n      ['Orders', String(data.rows.length)],\n      ['Total Revenue', totalAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })]\n    ];\n    const cardsEl = document.getElementById('summary-cards');\n    for (const [label, value] of cards) {\n      const card = document.createElement('div');\n      card.className = 'card';\n      const l = document.createElement('div');\n      l.className = 'card-label';\n      l.textContent = label;\n      const v = document.createElement('div');\n      v.className = 'card-value';\n      v.textContent = value;\n      card.append(l, v);\n      cardsEl.appendChild(card);\n    }\n\n    const headRow = document.getElementById('table-head');\n    for (const col of data.columns) {\n      const th = document.createElement('th');\n      th.textContent = col;\n      headRow.appendChild(th);\n    }\n\n    const body = document.getElementById('table-body');\n    for (const row of data.rows) {\n      const tr = document.createElement('tr');\n      for (const cell of row) {\n        const td = document.createElement('td');\n        td.textContent = cell ?? '';\n        tr.appendChild(td);\n      }\n      body.appendChild(tr);\n    }\n  </script>\n</body>\n</html>"
+  },
+  "connection": {
+    "provider": "postgreSql",
+    "host": "localhost",
+    "port": 5432,
+    "database": "sales_db",
+    "username": "report_reader"
+  },
+  "query": "SELECT\n    o.id AS order_id,\n    o.created_at AS order_date,\n    c.name AS customer_name,\n    o.status,\n    o.total_amount\nFROM orders o\nINNER JOIN customers c ON c.id = o.customer_id\nWHERE (@start_date::date IS NULL OR o.created_at >= @start_date::date)\n  AND (@end_date::date IS NULL OR o.created_at < (@end_date::date + INTERVAL '1 day'))\nORDER BY o.created_at DESC;",
+  "components": [
+    {
+      "type": "group",
+      "id": "44444444-4444-4444-8444-444444444401",
+      "name": "Form Container",
+      "margin": {
+        "left": 16,
+        "top": 16,
+        "right": 16,
+        "bottom": 16
+      },
+      "orientation": "vertical",
+      "spacing": 12,
+      "children": [
+        {
+          "type": "text",
+          "id": "44444444-4444-4444-8444-444444444402",
+          "name": "Title",
+          "margin": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "text": "Sales Summary Report",
+          "fontSize": 20,
+          "alignment": "left",
+          "fontWeight": "semiBold"
+        },
+        {
+          "type": "text",
+          "id": "44444444-4444-4444-8444-444444444403",
+          "name": "Subtitle",
+          "margin": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 4
+          },
+          "text": "Generate an HTML report with totals and order details.",
+          "fontSize": 12,
+          "alignment": "left",
+          "fontWeight": "normal"
+        },
+        {
+          "type": "group",
+          "id": "44444444-4444-4444-8444-444444444404",
+          "name": "Date Range Row",
+          "margin": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "orientation": "horizontal",
+          "spacing": 12,
+          "children": [
+            {
+              "type": "dateInput",
+              "id": "44444444-4444-4444-8444-444444444405",
+              "name": "Start Date",
+              "margin": {
+                "left": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0
+              },
+              "label": "Start Date",
+              "binding": "start_date"
+            },
+            {
+              "type": "dateInput",
+              "id": "44444444-4444-4444-8444-444444444406",
+              "name": "End Date",
+              "margin": {
+                "left": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0
+              },
+              "label": "End Date",
+              "binding": "end_date"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Reusable Scriban HTML Template Patterns
+
+### Pattern A: Pure Scriban Static Table (Zero JavaScript)
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ title | html.escape }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <h1>{{ title | html.escape }}</h1>
+  <p>Total rows: {{ rows.size }}</p>
+  <table>
+    <thead>
+      <tr>
+        {{ for col in columns }}<th>{{ col | html.escape }}</th>{{ end }}
+      </tr>
+    </thead>
+    <tbody>
+      {{ for row in rows }}
+      <tr>
+        {{ for cell in row }}<td>{{ cell | html.escape }}</td>{{ end }}
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</body>
+</html>
+```
+
+### Pattern B: JSON Data Injection (`report-data`) for Interactive JS Reports
+```html
+<script type="application/json" charset="utf-8" id="report-data">{{ report_data }}</script>
+<script>
+  // Shape: { columns: string[], rows: (string | number | boolean | null)[][] }
+  const { columns, rows } = JSON.parse(
+    document.getElementById('report-data').textContent
+  );
+
+  // Optional: map positional rows into keyed objects by column name
+  const records = rows.map(row =>
+    Object.fromEntries(columns.map((col, i) => [col, row[i]]))
+  );
+</script>
+```
+
+### Pattern C: Escaping Literal `{{` in JS/CSS with `raw`
+If inline script or template strings must contain literal `{{ ... }}`, wrap that block in `{{ raw }}...{{ endraw }}` so Scriban does not parse it:
+```html
+<script>
+{{ raw }}
+  const placeholder = "{{not_a_scriban_expression}}";
+{{ endraw }}
+</script>
+```
+
 ## Reusable PostgreSQL Parameter Patterns
 
 ### Optional Case-Insensitive Contains Search (`textInput`)
