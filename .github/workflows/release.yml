@@ -222,11 +222,18 @@ jobs:
           mkdir -p dist/linux
           tar -czf "dist/linux/${PACKAGE_NAME}.tar.gz" -C publish "${PACKAGE_NAME}"
 
-      - name: Upload Linux archive artifact
+          APP_VERSION="${APP_VERSION}" \
+          PUBLISH_DIR="${PUBLISH_DIR}" \
+          OUTPUT_DIR="dist/linux" \
+          bash installer/linux/build-deb.sh
+
+      - name: Upload Linux artifacts
         uses: actions/upload-artifact@v7
         with:
           name: formix-linux-x64
-          path: dist/linux/Formix-*-linux-x64.tar.gz
+          path: |
+            dist/linux/Formix-*-linux-x64.tar.gz
+            dist/linux/Formix-*-linux-x64.deb
           if-no-files-found: error
           retention-days: 1
 
@@ -313,3 +320,4 @@ jobs:
           files: |
             dist/Formix-*-win-x64-Setup.exe
             dist/Formix-*-linux-x64.tar.gz
+            dist/Formix-*-linux-x64.deb
