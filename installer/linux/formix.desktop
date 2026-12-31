@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Formix
+Comment=Formix
+Exec=/usr/bin/formix %f
+Icon=formix
+Terminal=false
+Type=Application
+Categories=Utility;Development;
+MimeType=application/x-formix;
+StartupWMClass=Formix

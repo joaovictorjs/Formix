@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-formix">
+    <comment>Formix File</comment>
+    <comment xml:lang="pt_BR">Arquivo Formix</comment>
+    <glob pattern="*.formix"/>
+    <icon name="formix"/>
+  </mime-type>
+</mime-info>
