@@ -374,6 +374,40 @@ WHERE name ILIKE '%' || @name || '%'
   AND active = @active
 ORDER BY created_at DESC;</value>
 	</data>
+	<data name="HtmlTemplate_Default" xml:space="preserve">
+		<value>&lt;!-- Available variables: {{ title }}, {{ columns }}, {{ rows }}, {{ report_data }}, {{ generated_at }} --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;title&gt;{{ title }}&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: system-ui, sans-serif; margin: 24px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;{{ title }}&lt;/h1&gt;
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                {{ for col in columns }}&lt;th&gt;{{ col }}&lt;/th&gt;{{ end }}
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            {{ for row in rows }}
+            &lt;tr&gt;
+                {{ for cell in row }}&lt;td&gt;{{ cell }}&lt;/td&gt;{{ end }}
+            &lt;/tr&gt;
+            {{ end }}
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;script type="application/json" charset="utf-8" id="report-data"&gt;{{ report_data }}&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</value>
+	</data>
 	<data name="Menu_File" xml:space="preserve">
 		<value>File</value>
 	</data>

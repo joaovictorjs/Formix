@@ -862,6 +862,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to &lt;!-- Available variables: {{ title }}, {{ columns }}, {{ rows }}, {{ report_data }}, {{ generated_at }} --&gt;.
+        /// </summary>
+        public static string HtmlTemplate_Default {
+            get {
+                return ResourceManager.GetString("HtmlTemplate_Default", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to File.
         /// </summary>
         public static string Menu_File {

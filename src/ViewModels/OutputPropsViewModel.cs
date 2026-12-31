@@ -1,6 +1,7 @@
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Formix.Models;
+using Formix.Resources;
 
 namespace Formix.ViewModels;
 
@@ -13,7 +14,7 @@ public partial class OutputPropsViewModel : ObservableObject
     public partial OutputFormat Format { get; set; } = OutputFormat.Csv;
 
     [ObservableProperty]
-    public partial string HtmlTemplate { get; set; } = string.Empty;
+    public partial string HtmlTemplate { get; set; } = Strings.HtmlTemplate_Default;
 
     public bool IsHtmlFormat => Format == OutputFormat.Html;
 }
