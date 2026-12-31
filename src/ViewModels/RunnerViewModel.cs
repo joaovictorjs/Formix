@@ -13,30 +13,34 @@ namespace Formix.ViewModels;
 
 public partial class RunnerViewModel(
     WindowPropsViewModel windowProps,
+    OutputProps output,
     ConnectionProps connection,
     string query,
     ObservableCollection<ComponentViewModel> components,
     IDatabaseService databaseService,
-    ICsvFileService csvFileService,
+    IOutputService outputService,
     IMessageBoxService messageBoxService) : ObservableObject
 {
     public RunnerViewModel(
         FormDefinition form,
         IDatabaseService databaseService,
-        ICsvFileService csvFileService,
+        IOutputService outputService,
         IMessageBoxService messageBoxService)
         : this(
             FormMapper.ToViewModel(form.Window),
+            form.Output ?? new OutputProps(),
             form.Connection ?? new ConnectionProps(),
             form.Query,
             ComponentMapper.ToViewModels(form.Components),
             databaseService,
-            csvFileService,
+            outputService,
             messageBoxService)
     {
     }
 
     public WindowPropsViewModel WindowProps { get; } = windowProps;
+
+    public OutputProps Output { get; } = output;
 
     public ConnectionProps Connection { get; private set; } = connection;
 
@@ -122,37 +126,23 @@ public partial class RunnerViewModel(
                 return;
             }
 
-            if (queryResult is not CsvQueryResult { Csv: var csv })
+            if (queryResult is not QueryResult result)
             {
                 return;
             }
 
-            var saveResult = await csvFileService.SaveTempAsync(
-                csv,
+            var outputResult = await outputService.GenerateAsync(
+                Output,
+                result,
                 WindowProps.Title,
                 cancellationToken);
 
-            if (saveResult is Error saveError)
+            if (outputResult is Error outputError)
             {
                 IsExecutingQuery = false;
                 await messageBoxService.ShowErrorAsync(
                     Strings.Runner_ExecuteQuery,
-                    saveError.Message);
-                return;
-            }
-
-            if (saveResult is not string filePath)
-            {
-                return;
-            }
-
-            var openResult = csvFileService.TryOpen(filePath);
-            if (openResult is Error openError)
-            {
-                IsExecutingQuery = false;
-                await messageBoxService.ShowErrorAsync(
-                    Strings.Runner_ExecuteQuery,
-                    openError.Message);
+                    outputError.Message);
             }
         }
         finally

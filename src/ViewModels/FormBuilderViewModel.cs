@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Formix.Mappers;
 using Formix.Resources;
 using Formix.Services;
 
@@ -63,6 +64,7 @@ public partial class FormBuilderViewModel : ObservableObject
     private Task RunAsync() =>
         _runnerWindowService.ShowDialog(
             WindowProps,
+            FormMapper.ToModel(OutputProps),
             Connection.ToConnectionProps(),
             Query,
             [.. Components.Select(c => c.Clone())]);

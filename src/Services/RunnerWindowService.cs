@@ -15,6 +15,7 @@ public sealed class RunnerWindowService(
 {
     public Task ShowDialog(
         WindowPropsViewModel windowProps,
+        OutputProps output,
         ConnectionProps connection,
         string query,
         ObservableCollection<ComponentViewModel> components)
@@ -22,6 +23,7 @@ public sealed class RunnerWindowService(
         var viewModel = ActivatorUtilities.CreateInstance<RunnerViewModel>(
             serviceProvider,
             windowProps,
+            output,
             connection,
             query,
             components);

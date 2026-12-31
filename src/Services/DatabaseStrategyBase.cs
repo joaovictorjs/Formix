@@ -1,12 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Data.Common;
-using System.Globalization;
-using System.IO;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
-using CsvHelper;
 using Formix.Models;
 using Formix.Resources;
 
@@ -53,7 +50,7 @@ public abstract class DatabaseStrategyBase : IDatabaseStrategy
         }
     }
 
-    public async Task<Result<CsvQueryResult>> ExecuteQueryAsync(
+    public async Task<Result<QueryResult>> ExecuteQueryAsync(
         ConnectionProps props,
         string query,
         IEnumerable<QueryParameter> parameters,
@@ -79,9 +76,7 @@ public abstract class DatabaseStrategyBase : IDatabaseStrategy
             AddParameters(command, parameters);
 
             await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-            var csv = await ReadAsCsvAsync(reader, cancellationToken);
-
-            return new CsvQueryResult(csv);
+            return await ReadQueryResultAsync(reader, cancellationToken);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -152,45 +147,34 @@ public abstract class DatabaseStrategyBase : IDatabaseStrategy
         return false;
     }
 
-    private static async Task<string> ReadAsCsvAsync(DbDataReader reader, CancellationToken cancellationToken)
+    private static async Task<QueryResult> ReadQueryResultAsync(DbDataReader reader, CancellationToken cancellationToken)
     {
         var fieldCount = reader.FieldCount;
         if (fieldCount == 0)
         {
-            return string.Empty;
+            return new QueryResult([], []);
         }
 
-        await using var writer = new StringWriter(CultureInfo.InvariantCulture);
-        await using var csv = CsvWriter.Create(
-            writer,
-            new CsvWriterOptions { FormatProvider = CultureInfo.InvariantCulture },
-            leaveOpen: true);
-
+        var columns = new string[fieldCount];
         for (var i = 0; i < fieldCount; i++)
         {
-            csv.WriteField(reader.GetName(i));
+            columns[i] = reader.GetName(i);
         }
 
-        await csv.EndRecordAsync(cancellationToken);
-
+        var rows = new List<IReadOnlyList<object?>>();
         while (await reader.ReadAsync(cancellationToken))
         {
+            var row = new object?[fieldCount];
             for (var i = 0; i < fieldCount; i++)
             {
-                if (await reader.IsDBNullAsync(i, cancellationToken))
-                {
-                    csv.WriteField(string.Empty);
-                }
-                else
-                {
-                    csv.WriteField(reader.GetValue(i));
-                }
+                row[i] = await reader.IsDBNullAsync(i, cancellationToken)
+                    ? null
+                    : reader.GetValue(i);
             }
 
-            await csv.EndRecordAsync(cancellationToken);
+            rows.Add(row);
         }
 
-        await csv.FlushAsync(cancellationToken);
-        return writer.ToString();
+        return new QueryResult(columns, rows);
     }
 }

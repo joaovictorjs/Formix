@@ -9,6 +9,7 @@ public interface IRunnerWindowService
 {
     Task ShowDialog(
         WindowPropsViewModel windowProps,
+        OutputProps output,
         ConnectionProps connection,
         string query,
         ObservableCollection<ComponentViewModel> components);
