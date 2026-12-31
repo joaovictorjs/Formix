@@ -2,16 +2,16 @@
 
 English | [Português (Brasil)](README.pt-BR.md)
 
-**Formix** is a desktop application for visually building and running parameterized SQL query forms (`.formix`) and exporting results to CSV.
+**Formix** is a desktop application for visually building and running parameterized SQL query forms (`.formix`) and exporting results to CSV or HTML reports.
 
 <img src="screenshots/screenshot_1.png" alt="Formix Screenshot" width="768" />
 
 ## ✨ Features
 
 - **Visual Form Builder**: Design forms with text, text inputs, date pickers, checkboxes, and vertical/horizontal groups.
-- **SQL Editor**: Write parameterized queries using `@binding` placeholders linked to form inputs.
+- **SQL & HTML Editors**: Write parameterized SQL queries using `@binding` placeholders linked to form inputs, and customize HTML report templates using [Scriban](https://github.com/scriban/scriban).
 - **Multi-Database Support**: Connect to **PostgreSQL**, **MySQL**, and **SQL Server**.
-- **Form Runner & CSV Export**: Run `.formix` files directly (via double-click or `Formix.exe <file.formix>`), execute queries, and automatically open the exported UTF-8 CSV results.
+- **Form Runner & Output Formats**: Run `.formix` files directly (via double-click or `Formix.exe <file.formix>`), execute queries, and automatically open the exported **UTF-8 CSV** or **HTML** report.
 - **Secure Prompt**: Prompts for the database password at runtime when omitted from the `.formix` file.
 
 ## 🗄️ Supported Database Providers
@@ -25,6 +25,7 @@ English | [Português (Brasil)](README.pt-BR.md)
 - [.NET 11](https://dotnet.microsoft.com/)
 - [Avalonia UI 12](https://avaloniaui.net/)
 - [CommunityToolkit.Mvvm](https://learn.microsoft.com/dotnet/communitytoolkit/mvvm/)
+- [Scriban](https://github.com/scriban/scriban)
 
 ## 📦 Download
 
@@ -49,7 +50,7 @@ dotnet run --project src/Formix.csproj
 
 ## 🤖 Agent Skill
 
-This repository includes the [`create-formix-form`](skills/create-formix-form/SKILL.md) skill for AI coding agents, enabling them to create, edit, and validate `.formix` form definitions following the project's JSON schema, layout rules, and SQL parameter bindings.
+This repository includes the [`create-formix-form`](skills/create-formix-form/SKILL.md) skill for AI coding agents, enabling them to create, edit, and validate `.formix` form definitions following the project's JSON schema, layout rules, SQL parameter bindings, and Scriban HTML report templates.
 
 ## 📄 License
 
