@@ -55,7 +55,7 @@ public sealed class HtmlOutputStrategy(IOutputFileService outputFileService) : I
                 ["columns"] = result.Columns,
                 ["rows"] = result.Rows,
                 ["title"] = title ?? string.Empty,
-                ["generated_at"] = DateTimeOffset.Now
+                ["generated_at"] = DateTime.Now
             };
 
             var context = new TemplateContext
