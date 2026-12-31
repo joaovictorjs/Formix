@@ -6,7 +6,7 @@ namespace Formix.ViewModels;
 public enum RightPanelTab
 {
     Properties,
-    Window,
+    General,
     Connection
 }
 
@@ -14,13 +14,13 @@ public partial class RightPanelViewModel : ObservableObject
 {
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsPropertiesTabSelected))]
-    [NotifyPropertyChangedFor(nameof(IsWindowTabSelected))]
+    [NotifyPropertyChangedFor(nameof(IsGeneralTabSelected))]
     [NotifyPropertyChangedFor(nameof(IsConnectionTabSelected))]
     public partial RightPanelTab SelectedTab { get; set; } = RightPanelTab.Properties;
 
     public bool IsPropertiesTabSelected => SelectedTab == RightPanelTab.Properties;
 
-    public bool IsWindowTabSelected => SelectedTab == RightPanelTab.Window;
+    public bool IsGeneralTabSelected => SelectedTab == RightPanelTab.General;
 
     public bool IsConnectionTabSelected => SelectedTab == RightPanelTab.Connection;
 
@@ -28,7 +28,7 @@ public partial class RightPanelViewModel : ObservableObject
     private void SelectPropertiesTab() => SelectedTab = RightPanelTab.Properties;
 
     [RelayCommand]
-    private void SelectWindowTab() => SelectedTab = RightPanelTab.Window;
+    private void SelectGeneralTab() => SelectedTab = RightPanelTab.General;
 
     [RelayCommand]
     private void SelectConnectionTab() => SelectedTab = RightPanelTab.Connection;

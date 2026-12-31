@@ -14,6 +14,12 @@ public static class FormMapper
         Resizable = viewModel.Resizable
     };
 
+    public static OutputProps ToModel(OutputPropsViewModel viewModel) => new()
+    {
+        Format = viewModel.Format,
+        HtmlTemplate = viewModel.HtmlTemplate
+    };
+
     public static ConnectionProps ToModel(ConnectionViewModel viewModel) => new()
     {
         Provider = viewModel.Provider,
@@ -27,6 +33,7 @@ public static class FormMapper
     public static FormDefinition ToModel(FormBuilderViewModel viewModel) => new()
     {
         Window = ToModel(viewModel.WindowProps),
+        Output = ToModel(viewModel.OutputProps),
         Connection = ToModel(viewModel.Connection),
         Query = viewModel.Query,
         Components = [.. viewModel.Components.Select(ComponentMapper.ToModel)]
@@ -47,6 +54,12 @@ public static class FormMapper
         viewModel.Resizable = model.Resizable;
     }
 
+    public static void Apply(OutputPropsViewModel viewModel, OutputProps model)
+    {
+        viewModel.Format = model.Format;
+        viewModel.HtmlTemplate = model.HtmlTemplate ?? string.Empty;
+    }
+
     public static void Apply(ConnectionViewModel viewModel, ConnectionProps model)
     {
         viewModel.Provider = model.Provider;
@@ -61,6 +74,7 @@ public static class FormMapper
     public static void Apply(FormBuilderViewModel viewModel, FormDefinition model)
     {
         Apply(viewModel.WindowProps, model.Window ?? new WindowProps());
+        Apply(viewModel.OutputProps, model.Output ?? new OutputProps());
         Apply(viewModel.Connection, model.Connection ?? new ConnectionProps());
         viewModel.Query = model.Query ?? string.Empty;
 

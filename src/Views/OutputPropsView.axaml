@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Formix.ViewModels"
+             xmlns:res="using:Formix.Resources"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="200"
+             x:Class="Formix.Views.OutputPropsView"
+             x:DataType="vm:FormBuilderViewModel">
+
+    <StackPanel Spacing="16">
+        <TextBlock Text="{x:Static res:Strings.RightPanel_Output}"
+                   FontWeight="SemiBold" />
+
+        <StackPanel Spacing="6">
+            <TextBlock Classes="label"
+                       Text="{x:Static res:Strings.RightPanel_Output_Format}" />
+            <ComboBox MinWidth="0"
+                      HorizontalAlignment="Stretch"
+                      ItemsSource="{x:Static vm:OutputPropsViewModel.AvailableFormats}"
+                      SelectedItem="{Binding OutputProps.Format}" />
+        </StackPanel>
+    </StackPanel>
+
+</UserControl>

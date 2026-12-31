@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -8,22 +9,39 @@ using Formix.Services;
 
 namespace Formix.ViewModels;
 
-public partial class FormBuilderViewModel(
-    WindowPropsViewModel windowProps,
-    ConnectionViewModel connection,
-    CenterPanelViewModel centerPanel,
-    RightPanelViewModel rightPanel,
-    IRunnerWindowService runnerWindowService) : ObservableObject
+public partial class FormBuilderViewModel : ObservableObject
 {
+    private readonly IRunnerWindowService _runnerWindowService;
+
+    public FormBuilderViewModel(
+        WindowPropsViewModel windowProps,
+        OutputPropsViewModel outputProps,
+        ConnectionViewModel connection,
+        CenterPanelViewModel centerPanel,
+        RightPanelViewModel rightPanel,
+        IRunnerWindowService runnerWindowService)
+    {
+        WindowProps = windowProps;
+        OutputProps = outputProps;
+        Connection = connection;
+        CenterPanel = centerPanel;
+        RightPanel = rightPanel;
+        _runnerWindowService = runnerWindowService;
+
+        OutputProps.PropertyChanged += OnOutputPropsPropertyChanged;
+    }
+
     public ObservableCollection<ComponentViewModel> Components { get; } = [];
 
-    public WindowPropsViewModel WindowProps { get; } = windowProps;
+    public WindowPropsViewModel WindowProps { get; }
 
-    public ConnectionViewModel Connection { get; } = connection;
+    public OutputPropsViewModel OutputProps { get; }
 
-    public CenterPanelViewModel CenterPanel { get; } = centerPanel;
+    public ConnectionViewModel Connection { get; }
 
-    public RightPanelViewModel RightPanel { get; } = rightPanel;
+    public CenterPanelViewModel CenterPanel { get; }
+
+    public RightPanelViewModel RightPanel { get; }
 
     [ObservableProperty]
     public partial ComponentViewModel? SelectedComponent { get; set; }
@@ -31,9 +49,19 @@ public partial class FormBuilderViewModel(
     [ObservableProperty]
     public partial string Query { get; set; } = Strings.Query_Default;
 
+    private void OnOutputPropsPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(OutputPropsViewModel.Format)
+            && !OutputProps.IsHtmlFormat
+            && CenterPanel.IsHtmlMode)
+        {
+            CenterPanel.Mode = CenterPanelMode.Preview;
+        }
+    }
+
     [RelayCommand]
     private Task RunAsync() =>
-        runnerWindowService.ShowDialog(
+        _runnerWindowService.ShowDialog(
             WindowProps,
             Connection.ToConnectionProps(),
             Query,

@@ -179,6 +179,9 @@
 	<data name="CenterPanel_Mode_Query" xml:space="preserve">
 		<value>Consulta</value>
 	</data>
+	<data name="CenterPanel_Mode_Html" xml:space="preserve">
+		<value>HTML</value>
+	</data>
 	<data name="RightPanel_Property" xml:space="preserve">
 		<value>Propriedades</value>
 	</data>
@@ -263,6 +266,9 @@
 	<data name="RightPanel_Property_MarginBottomPrefix" xml:space="preserve">
 		<value>I</value>
 	</data>
+	<data name="RightPanel_General" xml:space="preserve">
+		<value>Geral</value>
+	</data>
 	<data name="RightPanel_Window" xml:space="preserve">
 		<value>Janela</value>
 	</data>
@@ -286,6 +292,12 @@
 	</data>
 	<data name="RightPanel_Window_Resizable" xml:space="preserve">
 		<value>Redimensionável</value>
+	</data>
+	<data name="RightPanel_Output" xml:space="preserve">
+		<value>Saída</value>
+	</data>
+	<data name="RightPanel_Output_Format" xml:space="preserve">
+		<value>Formato</value>
 	</data>
 	<data name="RightPanel_Connection" xml:space="preserve">
 		<value>Conexão</value>

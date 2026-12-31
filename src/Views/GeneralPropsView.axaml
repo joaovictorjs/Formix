@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Formix.ViewModels"
+             xmlns:views="using:Formix.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="450"
+             x:Class="Formix.Views.GeneralPropsView"
+             x:DataType="vm:FormBuilderViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="12,8,12,12"
+                    Spacing="16">
+            <views:WindowPropsView />
+            <Border Height="1"
+                    Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+            <views:OutputPropsView />
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

@@ -10,10 +10,11 @@
              x:Class="Formix.Views.WindowPropsView"
              x:DataType="vm:FormBuilderViewModel">
 
-    <ScrollViewer>
-        <StackPanel Margin="12,8,12,12"
-                    Spacing="16">
-            <StackPanel Spacing="6">
+    <StackPanel Spacing="16">
+        <TextBlock Text="{x:Static res:Strings.RightPanel_Window}"
+                   FontWeight="SemiBold" />
+
+        <StackPanel Spacing="6">
                 <TextBlock Classes="label"
                            Text="{x:Static res:Strings.RightPanel_Window_Title}" />
                 <TextBox Text="{Binding WindowProps.Title}" />
@@ -56,8 +57,7 @@
                 <CheckBox Margin="0,4,0,0"
                           IsChecked="{Binding WindowProps.Resizable}"
                           Content="{x:Static res:Strings.RightPanel_Window_Resizable}" />
-            </StackPanel>
         </StackPanel>
-    </ScrollViewer>
+    </StackPanel>
 
 </UserControl>

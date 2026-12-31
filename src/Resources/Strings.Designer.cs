@@ -295,6 +295,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to HTML.
+        /// </summary>
+        public static string CenterPanel_Mode_Html {
+            get {
+                return ResourceManager.GetString("CenterPanel_Mode_Html", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Query.
         /// </summary>
         public static string CenterPanel_Mode_Query {
@@ -552,6 +561,33 @@ namespace Formix.Resources {
         public static string RightPanel_Property_MarginBottomPrefix {
             get {
                 return ResourceManager.GetString("RightPanel_Property_MarginBottomPrefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to General.
+        /// </summary>
+        public static string RightPanel_General {
+            get {
+                return ResourceManager.GetString("RightPanel_General", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Output.
+        /// </summary>
+        public static string RightPanel_Output {
+            get {
+                return ResourceManager.GetString("RightPanel_Output", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Format.
+        /// </summary>
+        public static string RightPanel_Output_Format {
+            get {
+                return ResourceManager.GetString("RightPanel_Output_Format", resourceCulture);
             }
         }
         

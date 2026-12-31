@@ -12,6 +12,7 @@
         <vm:FormBuilderViewModel>
             <x:Arguments>
                 <vm:WindowPropsViewModel />
+                <vm:OutputPropsViewModel />
                 <vm:ConnectionViewModel>
                     <x:Arguments>
                         <x:Null />

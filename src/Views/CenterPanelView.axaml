@@ -22,14 +22,16 @@
         <views:QueryView Name="QueryView"
                          IsVisible="{Binding CenterPanel.IsQueryMode}" />
 
+        <views:HtmlView Name="HtmlView"
+                        IsVisible="{Binding CenterPanel.IsHtmlMode}" />
+
         <Border Classes="radioGroup floating"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top"
                 Margin="16,16,0,0">
-            <Grid ColumnDefinitions="*,*"
-                  ColumnSpacing="2">
-                <RadioButton Grid.Column="0"
-                             Classes="iconSegment"
+            <StackPanel Orientation="Horizontal"
+                        Spacing="2">
+                <RadioButton Classes="iconSegment"
                              GroupName="CenterPanelMode"
                              IsChecked="{Binding CenterPanel.Mode, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:CenterPanelMode.Preview}}">
                     <StackPanel Orientation="Horizontal"
@@ -41,20 +43,32 @@
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </RadioButton>
-                <RadioButton Grid.Column="1"
-                             Classes="iconSegment"
+                <RadioButton Classes="iconSegment"
                              GroupName="CenterPanelMode"
                              IsChecked="{Binding CenterPanel.Mode, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:CenterPanelMode.Query}}">
                     <StackPanel Orientation="Horizontal"
                                 Spacing="6">
-                        <iconPacks:PackIconBootstrapIcons Kind="CodeSlash"
+                        <iconPacks:PackIconBootstrapIcons Kind="FiletypeSql"
                                                           VerticalAlignment="Center" />
                         <TextBlock Text="{x:Static res:Strings.CenterPanel_Mode_Query}"
                                    FontSize="12"
                                    VerticalAlignment="Center" />
                     </StackPanel>
                 </RadioButton>
-            </Grid>
+                <RadioButton Classes="iconSegment"
+                             GroupName="CenterPanelMode"
+                             IsVisible="{Binding OutputProps.IsHtmlFormat}"
+                             IsChecked="{Binding CenterPanel.Mode, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:CenterPanelMode.Html}}">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="6">
+                        <iconPacks:PackIconBootstrapIcons Kind="CodeSlash"
+                                                          VerticalAlignment="Center" />
+                        <TextBlock Text="{x:Static res:Strings.CenterPanel_Mode_Html}"
+                                   FontSize="12"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </RadioButton>
+            </StackPanel>
         </Border>
 
         <Border Classes="commandBar compact"
@@ -91,7 +105,7 @@
                 </StackPanel>
                 <StackPanel Orientation="Horizontal"
                             Spacing="2"
-                            IsVisible="{Binding CenterPanel.IsQueryMode}">
+                            IsVisible="{Binding CenterPanel.IsCodeEditorMode}">
                     <Border Classes="separator" />
                     <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_IncreaseFontSize}"
                             Click="OnIncreaseFontSizeClick">

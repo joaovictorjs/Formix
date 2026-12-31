@@ -49,9 +49,9 @@
                         Command="{Binding RightPanel.SelectPropertiesTabCommand}"
                         Content="{x:Static res:Strings.RightPanel_Property}" />
                 <Button Classes="tab"
-                        Classes.selected="{Binding RightPanel.IsWindowTabSelected}"
-                        Command="{Binding RightPanel.SelectWindowTabCommand}"
-                        Content="{x:Static res:Strings.RightPanel_Window}" />
+                        Classes.selected="{Binding RightPanel.IsGeneralTabSelected}"
+                        Command="{Binding RightPanel.SelectGeneralTabCommand}"
+                        Content="{x:Static res:Strings.RightPanel_General}" />
                 <Button Classes="tab"
                         Classes.selected="{Binding RightPanel.IsConnectionTabSelected}"
                         Command="{Binding RightPanel.SelectConnectionTabCommand}"
@@ -61,8 +61,8 @@
             <views:PropertiesView Grid.Row="1"
                                   IsVisible="{Binding RightPanel.IsPropertiesTabSelected}" />
 
-            <views:WindowPropsView Grid.Row="1"
-                                   IsVisible="{Binding RightPanel.IsWindowTabSelected}" />
+            <views:GeneralPropsView Grid.Row="1"
+                                    IsVisible="{Binding RightPanel.IsGeneralTabSelected}" />
 
             <views:ConnectionView Grid.Row="1"
                                   IsVisible="{Binding RightPanel.IsConnectionTabSelected}" />

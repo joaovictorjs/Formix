@@ -33,11 +33,25 @@ public partial class CenterPanelView : UserControl
 
     private void OnIncreaseFontSizeClick(object? sender, RoutedEventArgs e)
     {
-        QueryView.IncreaseFontSize();
+        if (HtmlView.IsVisible)
+        {
+            HtmlView.IncreaseFontSize();
+        }
+        else
+        {
+            QueryView.IncreaseFontSize();
+        }
     }
 
     private void OnDecreaseFontSizeClick(object? sender, RoutedEventArgs e)
     {
-        QueryView.DecreaseFontSize();
+        if (HtmlView.IsVisible)
+        {
+            HtmlView.DecreaseFontSize();
+        }
+        else
+        {
+            QueryView.DecreaseFontSize();
+        }
     }
 }
