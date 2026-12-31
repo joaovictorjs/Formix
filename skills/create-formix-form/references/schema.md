@@ -158,6 +158,6 @@ Renders an `ItemsControl` backed by Formix's custom `GroupPanel`.
 | `columns` | `IReadOnlyList<string>` | Ordered column names returned by the query. |
 | `rows` | `IReadOnlyList<IReadOnlyList<object?>>` | Ordered row matrix (`null` for SQL `NULL`). |
 | `title` | `string` | `window.title` (or `""` if null). |
-| `generated_at` | `DateTimeOffset` | Local timestamp (`DateTimeOffset.Now`) when the report was rendered. |
+| `generated_at` | `DateTime` | Local timestamp (`DateTime.Now`) when the report was rendered (compatible with Scriban `date.*` functions such as `date.to_string`). |
 
 - Saves the rendered HTML to `%TEMP%/Formix/<SanitizedWindowTitle>_<yyyyMMdd_HHmmss>_<8hex>.html` encoded as **UTF-8 without BOM** and opens it in the system's default browser via OS shell execution (`UseShellExecute = true`).

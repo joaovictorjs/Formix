@@ -65,7 +65,7 @@ For the full property-by-property specification, read [references/schema.md](ref
      - `columns` (`string[]`): Ordered list of query column names.
      - `rows` (`object?[][]`): Query row matrix (`null` for SQL `NULL`).
      - `title` (`string`): Form window title (`window.title`).
-     - `generated_at` (`DateTimeOffset`): Timestamp when the report was generated.
+     - `generated_at` (`DateTime`): Local timestamp when the report was generated (compatible with Scriban `date.to_string`).
    - **Avoid stray `{{` or `}}` in CSS/JS:** Scriban parses `{{ ... }}` everywhere in the template. Never write adjacent braces like `{{` in inline CSS or JS literals; add whitespace (`{ {`) or wrap literal blocks in `{{ raw }}...{{ endraw }}`.
    - **Prefer self-contained HTML:** Keep CSS and JS inline so the generated temp `.html` file works offline in any browser. Include `@media print` rules for printable reports.
    - **Choose the right rendering approach:**
