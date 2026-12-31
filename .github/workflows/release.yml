@@ -17,38 +17,55 @@ jobs:
       tag: ${{ steps.validate.outputs.tag }}
       version: ${{ steps.validate.outputs.version }}
       numeric_version: ${{ steps.validate.outputs.numeric_version }}
+      prerelease: ${{ steps.validate.outputs.prerelease }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Validate tag format and main branch
+      - name: Validate tag format and branch
         id: validate
         shell: bash
         env:
           TAG_NAME: ${{ github.ref_name }}
         run: |
-          if [[ ! "$TAG_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
-            echo "::notice::Tag '$TAG_NAME' does not match vX.X.X; skipping release build."
+          if [[ "$TAG_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)-dev\.([0-9]+)$ ]]; then
+            BASE_VERSION="${BASH_REMATCH[1]}"
+            DEV_NUMBER="${BASH_REMATCH[2]}"
+            FULL_VERSION="${BASE_VERSION}-dev.${DEV_NUMBER}"
+            DEV_INT=$((10#$DEV_NUMBER))
+
+            if (( DEV_INT <= 65535 )); then
+              NUMERIC_VERSION="${BASE_VERSION}.${DEV_INT}"
+            else
+              NUMERIC_VERSION="${BASE_VERSION}.0"
+            fi
+
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+            echo "tag=$TAG_NAME" >> "$GITHUB_OUTPUT"
+            echo "version=$FULL_VERSION" >> "$GITHUB_OUTPUT"
+            echo "numeric_version=$NUMERIC_VERSION" >> "$GITHUB_OUTPUT"
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$TAG_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            git fetch --no-tags origin main:refs/remotes/origin/main
+            if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+              echo "::error::Tag '$TAG_NAME' ($GITHUB_SHA) is not on branch 'main'. Release tags must target 'main'."
+              exit 1
+            fi
+
+            VERSION="${BASH_REMATCH[1]}"
+            NUMERIC_VERSION="${VERSION}.0"
+
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+            echo "tag=$TAG_NAME" >> "$GITHUB_OUTPUT"
+            echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+            echo "numeric_version=$NUMERIC_VERSION" >> "$GITHUB_OUTPUT"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Tag '$TAG_NAME' does not match vX.X.X or vX.X.X-dev.X; skipping build."
             echo "valid=false" >> "$GITHUB_OUTPUT"
-            exit 0
           fi
-
-          git fetch --no-tags origin main:refs/remotes/origin/main
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
-            echo "::notice::Tag '$TAG_NAME' ($GITHUB_SHA) is not on branch 'main'; skipping release build."
-            echo "valid=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          VERSION="${BASH_REMATCH[1]}"
-          NUMERIC_VERSION="${VERSION}.0"
-
-          echo "valid=true" >> "$GITHUB_OUTPUT"
-          echo "tag=$TAG_NAME" >> "$GITHUB_OUTPUT"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "numeric_version=$NUMERIC_VERSION" >> "$GITHUB_OUTPUT"
 
   build-windows:
     name: Build Windows (Inno Setup)
@@ -223,8 +240,29 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Generate changelog with git-cliff
+        if: needs.prepare.outputs.prerelease == 'true'
+        id: git-cliff
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          args: --current --strip header
+        env:
+          OUTPUT: release-notes.md
+
+      - name: Ensure prerelease notes are not empty
+        if: needs.prepare.outputs.prerelease == 'true'
+        shell: bash
+        run: |
+          if [ ! -s release-notes.md ] || ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "No conventional commits recorded for this pre-release." > release-notes.md
+          fi
 
       - name: Extract release notes from CHANGELOG.md
+        if: needs.prepare.outputs.prerelease == 'false'
         shell: bash
         env:
           TAG_NAME: ${{ needs.prepare.outputs.tag }}
@@ -270,7 +308,7 @@ jobs:
           tag_name: ${{ needs.prepare.outputs.tag }}
           name: Formix ${{ needs.prepare.outputs.tag }}
           body_path: release-notes.md
-          prerelease: false
+          prerelease: ${{ needs.prepare.outputs.prerelease == 'true' }}
           fail_on_unmatched_files: true
           files: |
             dist/Formix-*-win-x64-Setup.exe
