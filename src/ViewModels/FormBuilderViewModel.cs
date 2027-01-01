@@ -79,6 +79,9 @@ public partial class FormBuilderViewModel : ObservableObject
     private void AddDateInput() => AddComponent(new DateInputComponentViewModel());
 
     [RelayCommand]
+    private void AddComboBox() => AddComponent(new ComboBoxComponentViewModel());
+
+    [RelayCommand]
     private void AddCheckBox() => AddComponent(new CheckBoxComponentViewModel());
 
     [RelayCommand]

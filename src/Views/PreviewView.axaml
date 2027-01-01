@@ -92,6 +92,22 @@
                                         <CalendarDatePicker HorizontalAlignment="Stretch" />
                                     </StackPanel>
                                 </DataTemplate>
+                                <DataTemplate DataType="vm:ComboBoxComponentViewModel">
+                                    <StackPanel Spacing="6"
+                                                Margin="{Binding Margin}">
+                                        <TextBlock Text="{Binding Label}"
+                                                   IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        <ComboBox HorizontalAlignment="Stretch"
+                                                  PlaceholderText="{Binding Placeholder}"
+                                                  ItemsSource="{Binding Options}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:ComboBoxOptionViewModel">
+                                                    <TextBlock Text="{Binding Label}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </DataTemplate>
                                 <DataTemplate DataType="vm:CheckBoxComponentViewModel">
                                     <CheckBox Content="{Binding Label}"
                                               IsChecked="{Binding IsChecked}"
@@ -142,7 +158,7 @@
                 </Button>
                 <Border Classes="separator" />
                 <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_ComboBox}"
-                        IsEnabled="False">
+                        Command="{Binding AddComboBoxCommand}">
                     <iconPacks:PackIconBootstrapIcons Kind="MenuButtonWide" />
                 </Button>
                 <Button ToolTip.Tip="{x:Static res:Strings.CommandBar_Checkbox}"

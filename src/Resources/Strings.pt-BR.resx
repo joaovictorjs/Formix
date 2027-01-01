@@ -239,6 +239,21 @@
 	<data name="RightPanel_Property_Binding" xml:space="preserve">
 		<value>Vínculo</value>
 	</data>
+	<data name="RightPanel_Property_Options" xml:space="preserve">
+		<value>Opções</value>
+	</data>
+	<data name="RightPanel_Property_AddOption" xml:space="preserve">
+		<value>Adicionar opção</value>
+	</data>
+	<data name="RightPanel_Property_RemoveOption" xml:space="preserve">
+		<value>Remover opção</value>
+	</data>
+	<data name="RightPanel_Property_OptionLabel" xml:space="preserve">
+		<value>Rótulo</value>
+	</data>
+	<data name="RightPanel_Property_OptionValue" xml:space="preserve">
+		<value>Valor</value>
+	</data>
 	<data name="RightPanel_Property_Margin" xml:space="preserve">
 		<value>Margem</value>
 	</data>

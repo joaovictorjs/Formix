@@ -131,6 +131,82 @@
                             </StackPanel>
                         </StackPanel>
                     </DataTemplate>
+                    <DataTemplate DataType="vm:ComboBoxComponentViewModel">
+                        <StackPanel Spacing="16">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Label}" />
+                                <TextBox Text="{Binding Label}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Placeholder}" />
+                                <TextBox Text="{Binding Placeholder}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0"
+                                               Classes="label"
+                                               VerticalAlignment="Center"
+                                               Text="{x:Static res:Strings.RightPanel_Property_Options}" />
+                                    <Button Grid.Column="1"
+                                            Padding="6,4"
+                                            Command="{Binding AddOptionCommand}"
+                                            ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_AddOption}">
+                                        <iconPacks:PackIconBootstrapIcons Kind="Plus"
+                                                                          Width="12"
+                                                                          Height="12" />
+                                    </Button>
+                                </Grid>
+
+                                <ItemsControl ItemsSource="{Binding Options}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Spacing="6" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ComboBoxOptionViewModel">
+                                            <Grid ColumnDefinitions="*,*,Auto"
+                                                  ColumnSpacing="6">
+                                                <TextBox Grid.Column="0"
+                                                         MinWidth="0"
+                                                         Text="{Binding Label}"
+                                                         PlaceholderText="{x:Static res:Strings.RightPanel_Property_OptionLabel}"
+                                                         ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_OptionLabel}" />
+                                                <TextBox Grid.Column="1"
+                                                         MinWidth="0"
+                                                         Text="{Binding Value}"
+                                                         PlaceholderText="{x:Static res:Strings.RightPanel_Property_OptionValue}"
+                                                         ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_OptionValue}" />
+                                                <Button Grid.Column="2"
+                                                        Padding="6"
+                                                        Background="Transparent"
+                                                        BorderThickness="0"
+                                                        VerticalAlignment="Center"
+                                                        Command="{Binding $parent[ItemsControl].((vm:ComboBoxComponentViewModel)DataContext).RemoveOptionCommand}"
+                                                        CommandParameter="{Binding}"
+                                                        ToolTip.Tip="{x:Static res:Strings.RightPanel_Property_RemoveOption}">
+                                                    <iconPacks:PackIconBootstrapIcons Kind="Dash"
+                                                                                      Width="12"
+                                                                                      Height="12"
+                                                                                      Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+                                                </Button>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="label"
+                                           Text="{x:Static res:Strings.RightPanel_Property_Binding}" />
+                                <TextBox Text="{Binding Binding}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </DataTemplate>
                     <DataTemplate DataType="vm:CheckBoxComponentViewModel">
                         <StackPanel Spacing="16">
                             <StackPanel Spacing="6">

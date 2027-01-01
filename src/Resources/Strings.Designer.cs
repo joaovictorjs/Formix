@@ -484,6 +484,51 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Options.
+        /// </summary>
+        public static string RightPanel_Property_Options {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_Options", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add option.
+        /// </summary>
+        public static string RightPanel_Property_AddOption {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_AddOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove option.
+        /// </summary>
+        public static string RightPanel_Property_RemoveOption {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_RemoveOption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Label.
+        /// </summary>
+        public static string RightPanel_Property_OptionLabel {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_OptionLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Value.
+        /// </summary>
+        public static string RightPanel_Property_OptionValue {
+            get {
+                return ResourceManager.GetString("RightPanel_Property_OptionValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Margin.
         /// </summary>
         public static string RightPanel_Property_Margin {

@@ -49,6 +49,20 @@ public static class ComponentMapper
                 Binding = vm.Binding,
                 Label = vm.Label
             },
+            ComboBoxComponentViewModel vm => new ComboBoxComponent
+            {
+                Id = vm.Id,
+                Name = vm.Name,
+                Margin = margin,
+                Binding = vm.Binding,
+                Label = vm.Label,
+                Placeholder = vm.Placeholder,
+                Options = [.. vm.Options.Select(o => new ComboBoxOption
+                {
+                    Label = o.Label,
+                    Value = o.Value
+                })]
+            },
             CheckBoxComponentViewModel vm => new CheckBoxComponent
             {
                 Id = vm.Id,
@@ -96,6 +110,7 @@ public static class ComponentMapper
                 Binding = m.Binding,
                 Label = m.Label
             },
+            ComboBoxComponent m => CreateComboBoxViewModel(m),
             CheckBoxComponent m => new CheckBoxComponentViewModel
             {
                 Id = m.Id,
@@ -131,6 +146,36 @@ public static class ComponentMapper
         }
 
         return components;
+    }
+
+    private static ComboBoxComponentViewModel CreateComboBoxViewModel(ComboBoxComponent model)
+    {
+        var comboBox = new ComboBoxComponentViewModel
+        {
+            Id = model.Id,
+            Binding = model.Binding,
+            Label = model.Label,
+            Placeholder = model.Placeholder ?? string.Empty
+        };
+
+        if (model.Options is not null)
+        {
+            foreach (var option in model.Options)
+            {
+                if (option is null)
+                {
+                    continue;
+                }
+
+                comboBox.Options.Add(new ComboBoxOptionViewModel
+                {
+                    Label = option.Label ?? string.Empty,
+                    Value = option.Value ?? string.Empty
+                });
+            }
+        }
+
+        return comboBox;
     }
 
     private static GroupComponentViewModel CreateGroupViewModel(GroupComponent model)

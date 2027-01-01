@@ -7,6 +7,7 @@ namespace Formix.Models;
 [JsonDerivedType(typeof(TextComponent), "text")]
 [JsonDerivedType(typeof(TextInputComponent), "textInput")]
 [JsonDerivedType(typeof(DateInputComponent), "dateInput")]
+[JsonDerivedType(typeof(ComboBoxComponent), "comboBox")]
 [JsonDerivedType(typeof(CheckBoxComponent), "checkBox")]
 [JsonDerivedType(typeof(GroupComponent), "group")]
 public abstract record Component

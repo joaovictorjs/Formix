@@ -63,6 +63,23 @@
                                                     SelectedDate="{Binding SelectedDate}" />
                             </StackPanel>
                         </DataTemplate>
+                        <DataTemplate DataType="vm:ComboBoxComponentViewModel">
+                            <StackPanel Spacing="6"
+                                        Margin="{Binding Margin}">
+                                <TextBlock Text="{Binding Label}"
+                                           IsVisible="{Binding Label, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                <ComboBox HorizontalAlignment="Stretch"
+                                          PlaceholderText="{Binding Placeholder}"
+                                          ItemsSource="{Binding Options}"
+                                          SelectedItem="{Binding SelectedOption}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ComboBoxOptionViewModel">
+                                            <TextBlock Text="{Binding Label}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                        </DataTemplate>
                         <DataTemplate DataType="vm:CheckBoxComponentViewModel">
                             <CheckBox Content="{Binding Label}"
                                       IsChecked="{Binding IsChecked}"
