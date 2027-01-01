@@ -447,6 +447,12 @@ ORDER BY criado_em DESC;</value>
 	<data name="Menu_File_Exit" xml:space="preserve">
 		<value>Sair</value>
 	</data>
+	<data name="Menu_Help" xml:space="preserve">
+		<value>Ajuda</value>
+	</data>
+	<data name="Menu_Help_Version" xml:space="preserve">
+		<value>Versão {0}</value>
+	</data>
 	<data name="Dialog_OpenForm_Title" xml:space="preserve">
 		<value>Abrir formulário</value>
 	</data>

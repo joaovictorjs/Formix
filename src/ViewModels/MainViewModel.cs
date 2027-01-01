@@ -1,5 +1,6 @@
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -28,6 +29,8 @@ public partial class MainViewModel(
     public string WindowTitle => string.IsNullOrWhiteSpace(CurrentFilePath)
         ? "Formix"
         : $"{Path.GetFileName(CurrentFilePath)} - Formix";
+
+    public string VersionMenuHeader { get; } = string.Format(Strings.Menu_Help_Version, GetAppVersion());
 
     [RelayCommand]
     private void New() => mainWindowService.ShowNewWindow();
@@ -126,5 +129,21 @@ public partial class MainViewModel(
         var invalidChars = Path.GetInvalidFileNameChars();
         var sanitized = new string([.. title.Where(c => !invalidChars.Contains(c))]).Trim();
         return string.IsNullOrWhiteSpace(sanitized) ? "form" : sanitized;
+    }
+
+    private static string GetAppVersion()
+    {
+        var assembly = typeof(MainViewModel).Assembly;
+        var informationalVersion = assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+            ?.InformationalVersion;
+
+        if (!string.IsNullOrWhiteSpace(informationalVersion))
+        {
+            var plusIndex = informationalVersion.IndexOf('+');
+            return plusIndex >= 0 ? informationalVersion[..plusIndex] : informationalVersion;
+        }
+
+        return assembly.GetName().Version?.ToString(3) ?? "0.0.0";
     }
 }

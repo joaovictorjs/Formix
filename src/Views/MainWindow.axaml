@@ -45,6 +45,10 @@
                     <MenuItem Header="{x:Static res:Strings.Menu_File_Exit}"
                               Command="{Binding ExitCommand}" />
                 </MenuItem>
+                <MenuItem Header="{x:Static res:Strings.Menu_Help}">
+                    <MenuItem Header="{Binding VersionMenuHeader}"
+                              IsEnabled="False" />
+                </MenuItem>
             </Menu>
         </Border>
 
