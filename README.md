@@ -8,7 +8,7 @@ English | [Português (Brasil)](README.pt-BR.md)
 
 ## ✨ Features
 
-- **Visual Form Builder**: Design forms with text, text inputs, date pickers, checkboxes, and vertical/horizontal groups.
+- **Visual Form Builder**: Design forms with text, text inputs, date pickers, comboboxes, checkboxes, and vertical/horizontal groups.
 - **SQL & HTML Editors**: Write parameterized SQL queries using `@binding` placeholders linked to form inputs, and customize HTML report templates using [Scriban](https://github.com/scriban/scriban).
 - **Multi-Database Support**: Connect to **PostgreSQL**, **MySQL**, and **SQL Server**.
 - **Form Runner & Output Formats**: Run `.formix` files directly (via double-click or `Formix.exe <file.formix>`), execute queries, and automatically open the exported **UTF-8 CSV** or **HTML** report.

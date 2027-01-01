@@ -8,7 +8,7 @@
 
 ## ✨ Funcionalidades
 
-- **Construtor Visual de Formulários**: Monte formulários com textos, campos de texto, seletores de data, caixas de seleção e grupos verticais/horizontais.
+- **Construtor Visual de Formulários**: Monte formulários com textos, campos de texto, seletores de data, listas suspensas, caixas de seleção e grupos verticais/horizontais.
 - **Editores SQL e HTML**: Escreva consultas SQL parametrizadas usando placeholders `@binding` vinculados aos campos do formulário e personalize templates de relatórios HTML com [Scriban](https://github.com/scriban/scriban).
 - **Suporte Multi-Banco**: Conecte-se a **PostgreSQL**, **MySQL** e **SQL Server**.
 - **Execução e Formatos de Saída**: Execute arquivos `.formix` diretamente (via duplo clique ou `Formix.exe <arquivo.formix>`), rode a consulta e abra automaticamente o resultado exportado em **CSV UTF-8** ou relatório **HTML**.
