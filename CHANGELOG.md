@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.0
+
+### What's New
+
+- **HTML Reports**: In addition to CSV spreadsheets, you can now export query results as HTML reports that open right in your browser, with a ready-to-use default template and an editor to customize the look.
+- **Dropdown Lists**: Added a new dropdown list field to forms so users can choose from predefined options instead of typing everything manually.
+- **Credentials Prompt**: Just like passwords, you can now choose not to save the database username in a `.formix` file. When either is omitted, Formix securely asks for them before running the form.
+- **Linux Installer (`.deb`)**: Added a `.deb` installer for Ubuntu, Debian, and compatible Linux systems, adding Formix to the applications menu and allowing `.formix` files to be opened with a double click.
+- **Help Menu**: Added a Help menu so you can easily check which version of Formix is installed.
+
 ## v1.0.0
 
 First release of **Formix**!
