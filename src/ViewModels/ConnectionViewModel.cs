@@ -39,6 +39,9 @@ public partial class ConnectionViewModel(
     public partial string Password { get; set; } = string.Empty;
 
     [ObservableProperty]
+    public partial bool KeepUsername { get; set; }
+
+    [ObservableProperty]
     public partial bool KeepPassword { get; set; }
 
     [ObservableProperty]

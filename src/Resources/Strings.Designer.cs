@@ -772,6 +772,15 @@ namespace Formix.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Keep username.
+        /// </summary>
+        public static string RightPanel_Connection_KeepUsername {
+            get {
+                return ResourceManager.GetString("RightPanel_Connection_KeepUsername", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Keep password.
         /// </summary>
         public static string RightPanel_Connection_KeepPassword {
@@ -822,6 +831,15 @@ namespace Formix.Resources {
         public static string Connection_Error_InvalidPort {
             get {
                 return ResourceManager.GetString("Connection_Error_InvalidPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Username is required..
+        /// </summary>
+        public static string Connection_Error_UsernameRequired {
+            get {
+                return ResourceManager.GetString("Connection_Error_UsernameRequired", resourceCulture);
             }
         }
         
@@ -880,20 +898,20 @@ namespace Formix.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Password required.
+        ///   Looks up a localized string similar to Credentials required.
         /// </summary>
-        public static string Runner_PasswordDialog_Title {
+        public static string Runner_CredentialsDialog_Title {
             get {
-                return ResourceManager.GetString("Runner_PasswordDialog_Title", resourceCulture);
+                return ResourceManager.GetString("Runner_CredentialsDialog_Title", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You must enter the password to proceed..
+        ///   Looks up a localized string similar to You must enter your username and password to proceed..
         /// </summary>
-        public static string Runner_PasswordDialog_Message {
+        public static string Runner_CredentialsDialog_Message {
             get {
-                return ResourceManager.GetString("Runner_PasswordDialog_Message", resourceCulture);
+                return ResourceManager.GetString("Runner_CredentialsDialog_Message", resourceCulture);
             }
         }
         

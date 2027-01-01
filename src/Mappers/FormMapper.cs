@@ -26,7 +26,7 @@ public static class FormMapper
         Host = viewModel.Host.Trim(),
         Port = viewModel.Port,
         Database = viewModel.Database.Trim(),
-        Username = viewModel.Username.Trim(),
+        Username = viewModel.KeepUsername ? viewModel.Username.Trim() : null,
         Password = viewModel.KeepPassword ? viewModel.Password : null
     };
 
@@ -67,6 +67,7 @@ public static class FormMapper
         viewModel.Port = model.Port;
         viewModel.Database = model.Database ?? string.Empty;
         viewModel.Username = model.Username ?? string.Empty;
+        viewModel.KeepUsername = model.Username is not null;
         viewModel.Password = model.Password ?? string.Empty;
         viewModel.KeepPassword = model.Password is not null;
     }

@@ -62,31 +62,31 @@
                     <TextBox Text="{Binding Connection.Database}" />
                 </StackPanel>
 
-                <StackPanel Spacing="6">
-                    <Grid ColumnDefinitions="*,*"
-                          ColumnSpacing="8">
-                        <StackPanel Grid.Column="0"
-                                    Spacing="6">
-                            <TextBlock Classes="label"
-                                       Text="{x:Static res:Strings.RightPanel_Connection_Username}" />
-                            <TextBox MinWidth="0"
-                                     Text="{Binding Connection.Username}" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="1"
-                                    Spacing="6">
-                            <TextBlock Classes="label"
-                                       Text="{x:Static res:Strings.RightPanel_Connection_Password}" />
-                            <TextBox MinWidth="0"
-                                     Classes="revealPasswordButton"
-                                     PasswordChar="•"
-                                     Text="{Binding Connection.Password}" />
-                        </StackPanel>
-                    </Grid>
-
-                    <CheckBox Margin="0,4,0,0"
-                              IsChecked="{Binding Connection.KeepPassword}"
-                              Content="{x:Static res:Strings.RightPanel_Connection_KeepPassword}" />
-                </StackPanel>
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="8">
+                    <StackPanel Grid.Column="0"
+                                Spacing="6">
+                        <TextBlock Classes="label"
+                                   Text="{x:Static res:Strings.RightPanel_Connection_Username}" />
+                        <TextBox MinWidth="0"
+                                 Text="{Binding Connection.Username}" />
+                        <CheckBox Margin="0,2,0,0"
+                                  IsChecked="{Binding Connection.KeepUsername}"
+                                  Content="{x:Static res:Strings.RightPanel_Connection_KeepUsername}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1"
+                                Spacing="6">
+                        <TextBlock Classes="label"
+                                   Text="{x:Static res:Strings.RightPanel_Connection_Password}" />
+                        <TextBox MinWidth="0"
+                                 Classes="revealPasswordButton"
+                                 PasswordChar="•"
+                                 Text="{Binding Connection.Password}" />
+                        <CheckBox Margin="0,2,0,0"
+                                  IsChecked="{Binding Connection.KeepPassword}"
+                                  Content="{x:Static res:Strings.RightPanel_Connection_KeepPassword}" />
+                    </StackPanel>
+                </Grid>
             </StackPanel>
 
             <Button HorizontalAlignment="Stretch"

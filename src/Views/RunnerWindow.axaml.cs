@@ -21,9 +21,16 @@ public partial class RunnerWindow : Window
     {
         base.OnOpened(e);
 
-        if (DataContext is RunnerViewModel { IsPasswordRequired: true })
+        if (DataContext is RunnerViewModel viewModel)
         {
-            PasswordTextBox.Focus();
+            if (viewModel.IsUsernameRequired)
+            {
+                UsernameTextBox.Focus();
+            }
+            else if (viewModel.IsPasswordRequired)
+            {
+                PasswordTextBox.Focus();
+            }
         }
     }
 

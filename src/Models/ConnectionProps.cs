@@ -12,7 +12,8 @@ public sealed record ConnectionProps
     public string Host { get; init; } = string.Empty;
     public int? Port { get; init; }
     public string Database { get; init; } = string.Empty;
-    public string Username { get; init; } = string.Empty;
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Username { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Password { get; init; }

@@ -24,9 +24,9 @@
 
     <Grid>
         <Grid RowDefinitions="*,Auto"
-              Classes.dimmed="{Binding IsPasswordRequired}"
-              IsEnabled="{Binding !IsPasswordRequired}"
-              IsHitTestVisible="{Binding !IsPasswordRequired}">
+              Classes.dimmed="{Binding IsCredentialsRequired}"
+              IsEnabled="{Binding !IsCredentialsRequired}"
+              IsHitTestVisible="{Binding !IsCredentialsRequired}">
             <ScrollViewer Grid.Row="0">
                 <ItemsControl ItemsSource="{Binding Components}"
                               IsEnabled="{Binding !IsExecutingQuery}">
@@ -116,7 +116,7 @@
             </Button>
         </Grid>
 
-        <Grid IsVisible="{Binding IsPasswordRequired}"
+        <Grid IsVisible="{Binding IsCredentialsRequired}"
               Background="{DynamicResource SmokeFillColorDefaultBrush}">
             <Border HorizontalAlignment="Center"
                     VerticalAlignment="Center"
@@ -129,15 +129,26 @@
                     BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}">
                 <StackPanel Spacing="16">
                     <StackPanel Spacing="6">
-                        <TextBlock Text="{x:Static res:Strings.Runner_PasswordDialog_Title}"
+                        <TextBlock Text="{x:Static res:Strings.Runner_CredentialsDialog_Title}"
                                    FontSize="16"
                                    FontWeight="SemiBold" />
-                        <TextBlock Text="{x:Static res:Strings.Runner_PasswordDialog_Message}"
+                        <TextBlock Text="{x:Static res:Strings.Runner_CredentialsDialog_Message}"
                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                    TextWrapping="Wrap" />
                     </StackPanel>
 
                     <StackPanel Spacing="6"
+                                IsEnabled="{Binding !IsTestingConnection}">
+                        <TextBlock Text="{x:Static res:Strings.RightPanel_Connection_Username}"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                   FontSize="12" />
+                        <TextBox Name="UsernameTextBox"
+                                 MinWidth="0"
+                                 Text="{Binding Username}" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="6"
+                                IsVisible="{Binding IsPasswordRequired}"
                                 IsEnabled="{Binding !IsTestingConnection}">
                         <TextBlock Text="{x:Static res:Strings.RightPanel_Connection_Password}"
                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"

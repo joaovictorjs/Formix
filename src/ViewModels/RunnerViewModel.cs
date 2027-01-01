@@ -49,10 +49,20 @@ public partial class RunnerViewModel(
     public ObservableCollection<ComponentViewModel> Components { get; } = components;
 
     [ObservableProperty]
+    public partial string Username { get; set; } = connection.Username ?? string.Empty;
+
+    [ObservableProperty]
     public partial string Password { get; set; } = connection.Password ?? string.Empty;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsCredentialsRequired))]
+    public partial bool IsUsernameRequired { get; private set; } = string.IsNullOrWhiteSpace(connection.Username);
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsCredentialsRequired))]
     public partial bool IsPasswordRequired { get; private set; } = string.IsNullOrEmpty(connection.Password);
+
+    public bool IsCredentialsRequired => IsUsernameRequired || IsPasswordRequired;
 
     [ObservableProperty]
     public partial bool IsTestingConnection { get; private set; }
@@ -63,7 +73,15 @@ public partial class RunnerViewModel(
     [RelayCommand]
     private async Task TestConnectionAsync(CancellationToken cancellationToken)
     {
-        if (string.IsNullOrEmpty(Password))
+        if (string.IsNullOrWhiteSpace(Username))
+        {
+            await messageBoxService.ShowErrorAsync(
+                Strings.RightPanel_Connection_TestConnection,
+                Strings.Connection_Error_UsernameRequired);
+            return;
+        }
+
+        if (IsPasswordRequired && string.IsNullOrEmpty(Password))
         {
             await messageBoxService.ShowErrorAsync(
                 Strings.RightPanel_Connection_TestConnection,
@@ -71,7 +89,11 @@ public partial class RunnerViewModel(
             return;
         }
 
-        var props = Connection with { Password = Password };
+        var props = Connection with
+        {
+            Username = Username.Trim(),
+            Password = IsPasswordRequired ? Password : Connection.Password
+        };
 
         if (props.Validate() is Error validationError)
         {
@@ -101,6 +123,7 @@ public partial class RunnerViewModel(
         }
 
         Connection = props;
+        IsUsernameRequired = false;
         IsPasswordRequired = false;
     }
 
