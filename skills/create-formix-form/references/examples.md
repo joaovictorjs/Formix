@@ -416,6 +416,7 @@ Demonstrates:
 
 Demonstrates:
 - Configuring `"output": { "format": "html", "htmlTemplate": "..." }`.
+- Using a `"comboBox"` component with `options` (`label`/`value`) and an `"All"` option (`"value": ""`).
 - Combining Scriban variables (`{{ title | html.escape }}`, `{{ generated_at }}`) with `<script type="application/json" charset="utf-8" id="report-data">{{ report_data }}</script>`.
 - Computing KPI summary cards and rendering the result table safely with `textContent` in self-contained inline JS (no external CDNs, printable with `@media print`).
 
@@ -424,7 +425,7 @@ Demonstrates:
   "window": {
     "title": "Sales Summary Report",
     "width": 500,
-    "height": 340,
+    "height": 410,
     "resizable": false
   },
   "output": {
@@ -438,7 +439,7 @@ Demonstrates:
     "database": "sales_db",
     "username": "report_reader"
   },
-  "query": "SELECT\n    o.id AS order_id,\n    o.created_at AS order_date,\n    c.name AS customer_name,\n    o.status,\n    o.total_amount\nFROM orders o\nINNER JOIN customers c ON c.id = o.customer_id\nWHERE (@start_date::date IS NULL OR o.created_at >= @start_date::date)\n  AND (@end_date::date IS NULL OR o.created_at < (@end_date::date + INTERVAL '1 day'))\nORDER BY o.created_at DESC;",
+  "query": "SELECT\n    o.id AS order_id,\n    o.created_at AS order_date,\n    c.name AS customer_name,\n    o.status,\n    o.total_amount\nFROM orders o\nINNER JOIN customers c ON c.id = o.customer_id\nWHERE (@start_date::date IS NULL OR o.created_at >= @start_date::date)\n  AND (@end_date::date IS NULL OR o.created_at < (@end_date::date + INTERVAL '1 day'))\n  AND (\n      NULLIF(TRIM(COALESCE(@status::text, '')), '') IS NULL\n      OR o.status = TRIM(@status::text)\n  )\nORDER BY o.created_at DESC;",
   "components": [
     {
       "type": "group",
@@ -523,6 +524,26 @@ Demonstrates:
               "binding": "end_date"
             }
           ]
+        },
+        {
+          "type": "comboBox",
+          "id": "44444444-4444-4444-8444-444444444407",
+          "name": "Order Status",
+          "margin": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "label": "Status",
+          "placeholder": "Select a status...",
+          "options": [
+            { "label": "All statuses", "value": "" },
+            { "label": "Paid", "value": "paid" },
+            { "label": "Pending", "value": "pending" },
+            { "label": "Canceled", "value": "canceled" }
+          ],
+          "binding": "status"
         }
       ]
     }
@@ -628,6 +649,15 @@ WHERE (@start_date::date IS NULL OR created_at >= @start_date::date)
 WHERE (
     NULLIF(TRIM(COALESCE(@min_amount::text, '')), '') IS NULL
     OR total_amount >= NULLIF(TRIM(@min_amount::text), '')::numeric
+)
+```
+
+### Optional Exact Match (`comboBox`)
+```sql
+-- Handles both untouched combobox (NULL) and an "All" option with value ""
+WHERE (
+    NULLIF(TRIM(COALESCE(@status::text, '')), '') IS NULL
+    OR status = TRIM(@status::text)
 )
 ```
 

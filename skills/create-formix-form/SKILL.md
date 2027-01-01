@@ -17,7 +17,7 @@ Formix is a desktop application for building and running parameterized SQL query
 1. **Gather requirements** (infer sensible defaults when the user leaves details open):
    - Form purpose, window title (also used as the exported filename prefix), and language.
    - Output format: `"csv"` (default) or `"html"` (with desired report visuals such as tables, KPI cards, charts, formatting, or print layout).
-   - Filter/input fields needed (`textInput`, `dateInput`, `checkBox`) and whether any are optional.
+   - Filter/input fields needed (`textInput`, `dateInput`, `comboBox`, `checkBox`) and whether any are optional.
    - Database connection info (`provider`, `host`, `port`, `database`, `username`) — default to PostgreSQL placeholders (`"localhost"`, `5432`, `"mydb"`, `"postgres"`) if not provided.
    - SQL `SELECT` query (tables, columns, filters, sorting, and human-friendly column aliases).
 2. **Design the layout** using a root vertical `group` for outer padding and consistent vertical spacing, and nested `horizontal` groups for side-by-side field pairs (such as start/end dates).
@@ -32,9 +32,9 @@ For the full property-by-property specification, read [references/schema.md](ref
 
 1. **`"type"` MUST be the FIRST property of every component object.**
    Formix uses `System.Text.Json` polymorphic deserialization without out-of-order metadata support. Placing `"id"` or `"name"` before `"type"` causes a `JsonException` on load. This applies to both top-level items in `components` and nested items inside `group.children`.
-2. **Use only the 5 supported component types:**
-   `"text"`, `"textInput"`, `"dateInput"`, `"checkBox"`, `"group"`.
-   Do not invent unsupported types (such as `"comboBox"`, `"select"`, `"numberInput"`, `"button"`, or `"divider"`). Formix renders the **Execute Query** button automatically at the bottom of the window.
+2. **Use only the 6 supported component types:**
+   `"text"`, `"textInput"`, `"dateInput"`, `"comboBox"`, `"checkBox"`, `"group"`.
+   Do not invent unsupported types (such as `"select"`, `"radioGroup"`, `"numberInput"`, `"button"`, or `"divider"`). Formix renders the **Execute Query** button automatically at the bottom of the window.
 3. **Use `camelCase` for all JSON keys and enum strings.**
    Enum values are serialized as `camelCase` strings:
    - `output.format`: `"csv"` | `"html"`
@@ -45,10 +45,11 @@ For the full property-by-property specification, read [references/schema.md](ref
 4. **Omit `"password"` from `connection` by default.**
    When `"password"` is omitted (or `null`/empty), Formix displays a secure password prompt before unlocking the form and tests the connection first. Only include `"password"` if the user explicitly asks to embed one.
 5. **Cast nullable SQL parameters explicitly in PostgreSQL.**
-   Untouched `textInput` and `dateInput` controls send `NULL` (`DBNull.Value`). Without explicit casts, PostgreSQL can fail with `could not determine data type of parameter` when a parameter is `NULL`.
+   Untouched `textInput`, `dateInput`, and `comboBox` controls send `NULL` (`DBNull.Value`). Without explicit casts, PostgreSQL can fail with `could not determine data type of parameter` when a parameter is `NULL`.
    - Optional text filter: `NULLIF(TRIM(COALESCE(@search::text, '')), '') IS NULL OR col ILIKE '%' || TRIM(@search::text) || '%'`
    - Optional date filter: `@start_date::date IS NULL OR created_at >= @start_date::date`
    - Inclusive end date on `timestamp`/`timestamptz`: `@end_date::date IS NULL OR created_at < (@end_date::date + INTERVAL '1 day')`
+   - Optional comboBox filter: `NULLIF(TRIM(COALESCE(@status::text, '')), '') IS NULL OR status = TRIM(@status::text)`
    - Numeric filter from `textInput`: `NULLIF(TRIM(COALESCE(@min_total::text, '')), '') IS NULL OR total >= NULLIF(TRIM(@min_total::text), '')::numeric`
    - Checkbox boolean: `(@only_active::boolean = false OR is_active = true)`
 6. **Ensure unique `binding` names and unique UUID v4 `id`s.**
@@ -107,6 +108,7 @@ For the full property-by-property specification, read [references/schema.md](ref
 | `"text"` | `text`, `fontSize` (`>0`, default `14`), `alignment`, `fontWeight` | _(not an input)_ |
 | `"textInput"` | `label` (`string\|null`), `placeholder`, `binding` | `string?` (`NULL` if untouched, `""` if cleared) |
 | `"dateInput"` | `label` (`string\|null`), `binding` | `DateTime?` (`NULL` if unselected; midnight `00:00:00`) |
+| `"comboBox"` | `label` (`string\|null`), `placeholder`, `options` (`{ label, value }[]`), `binding` | `string?` (`NULL` if unselected; selected option's `value` otherwise) |
 | `"checkBox"` | `label` (`string\|null`), `isChecked` (`bool`), `binding` | `bool` (never `NULL`; defaults to `isChecked`) |
 | `"group"` | `orientation` (`"vertical"\|"horizontal"`), `spacing` (`>=0`), `children` (`Component[]`) | _(container; children are scanned recursively)_ |
 
@@ -119,7 +121,7 @@ All components also accept: `id` (UUID v4 string), `name` (label in the Formix B
   - Form title: `fontSize: 18`–`20`, `fontWeight: "semiBold"` or `"bold"`
   - Subtitle / helper text: `fontSize: 12`–`13`, `fontWeight: "normal"`
   - Section heading: `fontSize: 14`, `fontWeight: "semiBold"`, small `margin.top` (`4`–`8`)
-- **Labels**: Setting `"label": null` or `""` hides the label element on `textInput` and `dateInput` cleanly without leaving extra blank space.
+- **Labels**: Setting `"label": null` or `""` hides the label element on `textInput`, `dateInput`, and `comboBox` cleanly without leaving extra blank space.
 - **File naming**: Save files with the `.formix` extension (e.g., `sales-report.formix`). Users can open them in Formix Builder via **File → Open**, or run them directly via `Formix.exe sales-report.formix` (or double-clicking on Windows).
 
 ## Validation Checklist
@@ -127,9 +129,9 @@ All components also accept: `id` (UUID v4 string), `name` (label in the Formix B
 Before returning a `.formix` file, verify:
 - [ ] Valid UTF-8 JSON with `.formix` extension (no comments or trailing commas).
 - [ ] `"type"` is the **first key** in every component object at every nesting depth.
-- [ ] Only valid component types (`text`, `textInput`, `dateInput`, `checkBox`, `group`) and documented properties are used.
+- [ ] Only valid component types (`text`, `textInput`, `dateInput`, `comboBox`, `checkBox`, `group`) and documented properties are used.
 - [ ] Every enum string uses exact `camelCase` spelling.
 - [ ] `connection.port` is an integer between `1` and `65535` (or `null` if intentionally left blank for the user to fill in Builder), and `"password"` is omitted unless explicitly requested.
-- [ ] Every `@parameter` in `query` matches a unique `binding` on an input component, and every nullable input (`textInput`, `dateInput`) is cast explicitly in SQL.
+- [ ] Every `@parameter` in `query` matches a unique `binding` on an input component, and every nullable input (`textInput`, `dateInput`, `comboBox`) is cast explicitly in SQL.
 - [ ] If `output.format` is `"html"`, `output.htmlTemplate` is a non-empty, self-contained HTML document using valid **Scriban native syntax** (no Liquid `{% %}` tags, no accidental `{{` in JS/CSS), safely escapes dynamic values (`html.escape` / `textContent`), and references only valid context variables (`report_data`, `columns`, `rows`, `title`, `generated_at`).
 - [ ] Every component has a unique UUID v4 `id`, a clear `name`, and clean spacing via a padded root `group`.

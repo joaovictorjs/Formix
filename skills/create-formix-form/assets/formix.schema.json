@@ -173,6 +173,33 @@
         "binding": { "type": ["string", "null"], "default": null }
       }
     },
+    "comboBoxOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "default": "" },
+        "value": { "type": "string", "default": "" }
+      }
+    },
+    "comboBoxComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "comboBox" },
+        "id": { "type": "string", "format": "uuid" },
+        "name": { "type": "string", "default": "" },
+        "margin": { "$ref": "#/$defs/componentMargin" },
+        "label": { "type": ["string", "null"], "default": null },
+        "placeholder": { "type": "string", "default": "" },
+        "options": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/comboBoxOption" },
+          "default": []
+        },
+        "binding": { "type": ["string", "null"], "default": null }
+      }
+    },
     "checkBoxComponent": {
       "type": "object",
       "additionalProperties": false,
@@ -214,6 +241,7 @@
         { "$ref": "#/$defs/textComponent" },
         { "$ref": "#/$defs/textInputComponent" },
         { "$ref": "#/$defs/dateInputComponent" },
+        { "$ref": "#/$defs/comboBoxComponent" },
         { "$ref": "#/$defs/checkBoxComponent" },
         { "$ref": "#/$defs/groupComponent" }
       ]

@@ -57,7 +57,7 @@ Formix supports **PostgreSQL** (`"postgreSql"`, default), **MySQL** (`"mySql"`),
 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `type` | `string` | _(required)_ | **Must be the first JSON key.** One of `"text"`, `"textInput"`, `"dateInput"`, `"checkBox"`, `"group"`. |
+| `type` | `string` | _(required)_ | **Must be the first JSON key.** One of `"text"`, `"textInput"`, `"dateInput"`, `"comboBox"`, `"checkBox"`, `"group"`. |
 | `id` | `string` (UUID) | auto-generated | Unique GUID v4 (e.g., `"3f2504e0-4f89-41d3-9a0c-0305e82c3301"`). |
 | `name` | `string` | `""` | Component name displayed in the Formix Builder component tree. |
 | `margin` | `ComponentMargin` | `{ "left": 0, "top": 0, "right": 0, "bottom": 0 }` | Outer margin around the component in DIPs. All 4 sides (`left`, `top`, `right`, `bottom`) are non-negative numbers. |
@@ -102,7 +102,23 @@ Renders a vertical `StackPanel` (`Spacing="6"`) containing an optional label `Te
   - Selected → `DateTime` with `DateTimeKind.Unspecified` at `00:00:00`. Cast to `::date` or `::timestamp` in PostgreSQL.
 - **Note**: `DateInputComponent` has no `placeholder` or `defaultDate` property.
 
-### 5.5 `"type": "checkBox"` (`CheckBoxComponent`)
+### 5.5 `"type": "comboBox"` (`ComboBoxComponent`)
+
+Renders a vertical `StackPanel` (`Spacing="6"`) containing an optional label `TextBlock` and a full-width `ComboBox`.
+
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `label` | `string \| null` | `null` | Text shown above the combobox. Hidden when `null` or `""`. |
+| `placeholder` | `string` | `""` | Watermark text shown when no option is selected (`PlaceholderText`). |
+| `options` | `ComboBoxOption[]` | `[]` | Selectable items (`{ "label": string, "value": string }`). `label` is displayed in the dropdown; `value` is bound to the SQL parameter. |
+| `binding` | `string \| null` | `null` | SQL parameter name (without `@`, e.g., `"status"`). |
+
+- **Runtime parameter value**: `string?`
+  - Unselected → `null` → sent as `DBNull.Value` (`SQL NULL`).
+  - Selected → the selected option's `value` string (an option with `"value": ""` sends `""`).
+- **Note**: `ComboBoxComponent` has no pre-selected option property (`selectedOption` starts as `null` when the form opens). Include an explicit `"All"` option with `"value": ""` (and treat both `NULL` and `""` as unfiltered in SQL) when users should be able to clear the selection.
+
+### 5.6 `"type": "checkBox"` (`CheckBoxComponent`)
 
 Renders an Avalonia `CheckBox` with inline text.
 
@@ -114,7 +130,7 @@ Renders an Avalonia `CheckBox` with inline text.
 
 - **Runtime parameter value**: `bool` (never `NULL`; maps directly to PostgreSQL `boolean`).
 
-### 5.6 `"type": "group"` (`GroupComponent`)
+### 5.7 `"type": "group"` (`GroupComponent`)
 
 Renders an `ItemsControl` backed by Formix's custom `GroupPanel`.
 
